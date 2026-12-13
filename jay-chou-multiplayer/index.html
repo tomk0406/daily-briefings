@@ -263,6 +263,7 @@ var questionCount=10;
 var S=null;
 var audio=$("audio");
 var curClip=null, clipStart=0, clipEnd=0, clipDur=0, endGuard=null, wantPlay=false, pendingSeek=false, playTimer=null, countTimer=null, answerTick=null;
+var pausedForBuzz=false, optimisticBuzzTimer=null;
 
 function showScreen(id){["home","lobby","game","final"].forEach(function(s){$(s).classList.toggle("on",s===id);});}
 function showErr(id,msg){var e=$(id);e.textContent=msg;e.classList.add("on");}
@@ -278,16 +279,44 @@ function unlockAudio(){try{audio.muted=true;var p=audio.play();if(p&&p.catch)p.c
 
 function spriteFile(s){return "assets/sprite-"+(s<10?"0":"")+s+".mp3";}
 function prepareClip(clip){
-  curClip=clip;clipStart=clip.o;clipDur=clip.d;clipEnd=clip.o+clip.d;wantPlay=false;
-  clearTimeout(endGuard);audio.pause();audio.muted=false;audio.volume=1;
+  curClip=clip;clipStart=clip.o;clipDur=clip.d;clipEnd=clip.o+clip.d;wantPlay=false;pausedForBuzz=false;
+  clearTimeout(endGuard);clearTimeout(optimisticBuzzTimer);audio.pause();audio.muted=false;audio.volume=1;
   var f=spriteFile(clip.s);
   if(audio.dataset.src!==f){audio.dataset.src=f;audio.preload="auto";audio.src=f;audio.load();pendingSeek=true;}
   else if(audio.readyState>=1){try{audio.currentTime=clipStart;}catch(e){pendingSeek=true;}}
   else pendingSeek=true;
 }
 function rawPlay(){var p;try{p=audio.play();}catch(e){p=null;}if(p&&p.catch)p.catch(function(){});}
+/* 搶答即刻完全停歌（唔係細聲播）：記住停喺邊，答錯／逾時先由嗰個位復播 */
+function pauseForBuzz(){
+  pausedForBuzz=true;wantPlay=false;
+  clearTimeout(endGuard);clearTimeout(playTimer);clearTimeout(optimisticBuzzTimer);
+  audio.volume=1;audio.pause();
+}
+function stopPlayback(){
+  pausedForBuzz=false;wantPlay=false;
+  clearTimeout(endGuard);clearTimeout(playTimer);clearTimeout(optimisticBuzzTimer);
+  audio.volume=1;audio.pause();
+}
+function resumePlayback(){
+  if(!curClip)return;
+  pausedForBuzz=false;audio.muted=false;audio.volume=1;
+  /* 片段已經播完／停喺尾段就唔好復播，費事衝過界播到 sprite 入面下一段 */
+  if(audio.currentTime>=clipEnd-0.12){
+    wantPlay=false;clearTimeout(endGuard);audio.pause();
+    $("progress-bar").style.width="100%";return;
+  }
+  if(audio.currentTime<clipStart-0.05){
+    if(audio.readyState>=1){try{audio.currentTime=clipStart;}catch(e){pendingSeek=true;}}
+    else pendingSeek=true;
+  }
+  wantPlay=true;rawPlay();armEndGuard();
+}
 function startPlayback(){
-  if(!curClip)return;wantPlay=true;audio.volume=(S&&S.phase==="answering")?0.1:1;
+  if(!curClip)return;
+  if(S&&S.phase==="answering"){pauseForBuzz();return;}
+  if(S&&(S.phase==="revealed"||S.phase==="final"||S.phase==="lobby")){stopPlayback();return;}
+  pausedForBuzz=false;wantPlay=true;audio.muted=false;audio.volume=1;
   if(audio.readyState>=1&&Math.abs(audio.currentTime-clipStart)>0.4){try{audio.currentTime=clipStart;}catch(e){}}
   rawPlay();armEndGuard();
 }
@@ -303,7 +332,10 @@ function armEndGuard(){
   },remain+80);
 }
 audio.addEventListener("loadedmetadata",function(){
-  if(pendingSeek&&curClip){pendingSeek=false;try{audio.currentTime=clipStart;}catch(e){}}
+  if(pendingSeek&&curClip){
+    pendingSeek=false;try{audio.currentTime=clipStart;}catch(e){}
+    if(wantPlay&&(!S||S.phase==="listening")){rawPlay();armEndGuard();}
+  }
 });
 audio.addEventListener("timeupdate",function(){
   if(curClip&&clipDur){
@@ -330,7 +362,8 @@ function scheduleQuestion(clip,playInMs,qLabel){
 }
 function scheduleReplay(playInMs){
   if(!curClip)return;
-  clearTimeout(playTimer);
+  clearTimeout(playTimer);clearTimeout(endGuard);
+  wantPlay=false;audio.pause();audio.volume=1;
   try{audio.currentTime=clipStart;}catch(e){pendingSeek=true;}
   playTimer=setTimeout(startPlayback,Math.max(0,playInMs));
 }
@@ -338,8 +371,8 @@ function scheduleReplay(playInMs){
 function playerById(id){if(!S)return null;for(var i=0;i<S.players.length;i++)if(S.players[i].id===id)return S.players[i];return null;}
 function render(){
   if(!S)return;
-  if(S.phase==="lobby"){renderLobby();showScreen("lobby");return;}
-  if(S.phase==="final"){renderFinal();showScreen("final");return;}
+  if(S.phase==="lobby"){stopPlayback();renderLobby();showScreen("lobby");return;}
+  if(S.phase==="final"){stopPlayback();renderFinal();showScreen("final");return;}
   showScreen("game");
   $("q-label").textContent="第 "+(S.qIndex+1)+" / "+S.total+" 題";
   $("level-badge").textContent="Level "+S.level;
@@ -410,9 +443,11 @@ function render(){
     $("replay-btn").style.display=(S.phase==="listening")?"":"none";
     $("giveup-btn").style.display=(S.phase==="listening"||S.phase==="answering")?"":"none";
   }
-  if(S.phase==="answering")audio.volume=0.1;
-  else if(S.phase==="listening")audio.volume=1;
-  else if(S.phase==="revealed"){audio.volume=1;audio.pause();clearTimeout(playTimer);}
+  /* 停歌／復播跟 phase 行：answering 完全停；由 answering 返 listening
+     （答錯／逾時）先由停低嗰個位復播；revealed（答中／放棄／全員鎖定）保持停 */
+  if(S.phase==="answering")pauseForBuzz();
+  else if(S.phase==="listening"){audio.volume=1;if(pausedForBuzz)resumePlayback();}
+  else if(S.phase==="revealed")stopPlayback();
   clearInterval(answerTick);
   if(S.phase==="answering"&&S.answerRemainMs!=null){
     var deadline=performance.now()+S.answerRemainMs;
@@ -467,6 +502,8 @@ function renderFinal(){
 var H=null;
 function hostBroadcast(extra){
   if(!H)return;
+  if(S.phase==="answering"&&H.answerDeadline)
+    S.answerRemainMs=Math.max(0,H.answerDeadline-performance.now());
   var msg={t:"state",state:S};
   if(extra)for(var k in extra)msg[k]=extra[k];
   Object.keys(H.conns).forEach(function(id){
@@ -699,6 +736,7 @@ function joinRoom(){
     hostConn.on("close",function(){
       if(!settled){clearTimeout(joinTimer);fail("連唔到間房：房號可能打錯，或者房主已經離開。");}
       else{
+        stopPlayback();
         showErr("lobby-err","同房主斷咗線（房主可能閂咗頁）。用返同一個名同房號重新入房，可以接返你個位同分數。");
         showScreen("lobby");
         $("lobby-code").textContent=roomCode;
@@ -719,7 +757,12 @@ function joinRoom(){
 function sendBuzz(){
   if(!S||S.phase!=="listening"||S.locked.indexOf(myId)>=0)return;
   $("buzz-btn").disabled=true;
-  audio.volume=0.1;
+  /* 自己部機即刻停歌，唔等房主確認；其他人就喺房主收到 request 廣播 answering 時停。
+     如果 request 冇被接受（例如已經鎖定）而狀態一直係 listening，就自動復播，唔好卡死喺停歌。 */
+  pauseForBuzz();
+  optimisticBuzzTimer=setTimeout(function(){
+    if(S&&S.phase==="listening"&&pausedForBuzz)resumePlayback();
+  },1500);
   if(role==="host"){
     var me=H.players[0];
     var handicap=hostMedianOneWay();
@@ -768,7 +811,7 @@ $("again-btn").onclick=function(){
 function leaveRoom(){
   try{if(peer)peer.destroy();}catch(e){}
   peer=null;hostConn=null;role=null;S=null;H=null;myId=null;
-  audio.pause();clearTimeout(playTimer);clearInterval(countTimer);
+  stopPlayback();clearInterval(countTimer);
   $("countdown").classList.remove("on");
   hideErr("home-err");hideErr("lobby-err");
   showScreen("home");
