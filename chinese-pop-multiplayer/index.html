@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070b1d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
+<title>華語金曲估歌大賽 · 多人房間版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<script src="assets/peerjs.min.js?v=20261214-cp1"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#070b1d;--panel:#111936;--panel2:#18224a;--line:#2c3a73;--ink:#fff;--dim:#aebadd;--gold:#ffd166;--red:#e63946;--green:#06d6a0;--blue:#4cc9f0}
+html,body{height:100%}
+body{background:radial-gradient(120% 120% at 50% 0%,#16215c 0%,var(--bg) 60%);color:var(--ink);
+ font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden;
+ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#app{height:100dvh;max-width:1150px;margin:0 auto;display:flex;flex-direction:column;padding:10px 12px;gap:8px}
+.screen{display:none;flex:1;min-height:0;flex-direction:column}
+.screen.on{display:flex}
+.center{align-items:center;justify-content:safe center;overflow-y:auto;text-align:center;gap:14px;padding:12px 0}
+.kicker{color:var(--gold);font-weight:900;letter-spacing:.3em;font-size:13px}
+h1{font-size:clamp(30px,7vw,56px);font-weight:900;line-height:1.12}
+h1 .gold{color:var(--gold)}
+.sub{color:var(--dim);font-weight:700;font-size:15px;line-height:1.6;max-width:640px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px;width:min(520px,100%);text-align:left}
+.card h2{font-size:19px;font-weight:900;margin-bottom:10px}
+label.lbl{display:block;color:var(--dim);font-weight:700;font-size:14px;margin:10px 0 5px}
+input[type=text]{width:100%;background:var(--panel2);border:2px solid var(--line);border-radius:10px;color:var(--ink);
+ font-size:19px;font-weight:700;padding:11px 13px;font-family:inherit}
+input#join-code{text-transform:uppercase;letter-spacing:.35em;text-align:center;font-size:26px;font-weight:900}
+.seg{display:flex;gap:7px;flex-wrap:wrap}
+.seg button{background:var(--panel2);border:2px solid var(--line);border-radius:10px;padding:10px 16px;font-size:16px;font-weight:900;min-height:44px}
+.seg button.sel{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+.big-btn{width:100%;border:0;border-radius:13px;padding:15px;font-size:20px;font-weight:900;min-height:56px;margin-top:14px}
+.btn-green{background:var(--green);color:#003325}.btn-gold{background:var(--gold);color:#1a1400}
+.big-btn:disabled{opacity:.45;cursor:default}
+.err{display:none;background:#3d0f18;border:2px solid var(--red);color:#ffb3ba;border-radius:11px;padding:10px 13px;font-weight:700;line-height:1.5;width:min(520px,100%)}
+.err.on{display:block}
+.room-code{font-size:clamp(44px,11vw,72px);font-weight:900;letter-spacing:.22em;color:var(--gold);line-height:1.1}
+.plist{display:flex;flex-direction:column;gap:8px;width:min(520px,100%)}
+.prow{display:flex;align-items:center;gap:10px;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:900;font-size:17px;text-align:left}
+.prow .dot{width:12px;height:12px;border-radius:50%;background:var(--green);flex:none}
+.prow.off{opacity:.45}.prow.off .dot{background:#888}
+.prow .tag{color:var(--gold);font-size:13px;border:1.5px solid var(--gold);border-radius:99px;padding:1px 9px}
+.prow .ping{margin-left:auto;color:var(--dim);font-size:13px;font-weight:700}
+.warn{color:#ffb3ba;font-weight:700;font-size:14px;line-height:1.6;max-width:560px}
+.hint{color:var(--dim);font-weight:700;font-size:14px;line-height:1.6}
+#topbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#q-label{font-size:19px;font-weight:900}
+.badge{background:var(--gold);color:#1a1400;font-weight:900;border-radius:99px;padding:2px 12px;font-size:14px}
+#room-tag{margin-left:auto;color:var(--dim);font-weight:900;font-size:14px}
+#scoreboard{display:flex;gap:7px;flex-wrap:wrap}
+.chip{flex:1 1 90px;min-width:82px;background:var(--panel);border:2px solid var(--line);border-top:5px solid var(--line);
+ border-radius:11px;padding:5px 9px;text-align:center}
+.chip .nm{font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip .sc{font-size:21px;font-weight:900;line-height:1.15}
+.chip .pg{font-size:11px;color:var(--dim);font-weight:700}
+.chip.me{border-color:var(--gold)}
+.chip.locked{opacity:.42}.chip.winner{border-color:var(--red);background:#33101f}
+.chip.off{opacity:.4}
+#status{font-size:clamp(17px,3.4vw,24px);font-weight:900;text-align:center;min-height:1.35em;line-height:1.35}
+#status .who{color:var(--gold)}
+#timer-wrap{display:none;align-items:center;gap:12px;justify-content:center}
+#timer-wrap.on{display:flex}
+#timer-num{font-size:40px;font-weight:900;color:var(--gold);min-width:52px;text-align:center;line-height:1}
+#timer-num.urgent{color:var(--red)}
+#timer-bar-bg{flex:1;max-width:520px;height:14px;background:var(--panel2);border-radius:99px;overflow:hidden}
+#timer-bar{height:100%;background:var(--gold);border-radius:99px;transition:width .1s linear}
+#progress-bg{height:9px;background:var(--panel2);border-radius:99px;overflow:hidden}
+#progress-bar{height:100%;width:0;background:var(--green);border-radius:99px}
+#mid{display:flex;gap:12px;align-items:stretch;flex:1;min-height:0}
+#buzz-col{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;flex:0 0 30%}
+#buzz-btn{width:min(210px,52vw);aspect-ratio:1;border-radius:50%;border:5px solid #ff8fa3;background:radial-gradient(circle at 35% 30%,#ff6b7d,var(--red) 65%);
+ font-size:clamp(30px,7vw,46px);font-weight:900;box-shadow:0 0 34px rgba(230,57,70,.55)}
+#buzz-btn:active{transform:scale(.96)}
+#buzz-btn:disabled{background:#3a4166;border-color:#565f8f;box-shadow:none;color:#9aa3c7;cursor:default;transform:none}
+#buzz-note{color:var(--dim);font-weight:700;font-size:13px;text-align:center;line-height:1.5}
+#options{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);gap:8px;min-height:0}
+.opt{display:flex;align-items:center;gap:10px;background:var(--panel);border:2px solid var(--line);border-radius:13px;
+ padding:8px 13px;font-size:clamp(16px,3.2vw,23px);font-weight:900;text-align:left;min-height:44px}
+.opt .letter{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--dim)}
+.opt:disabled{cursor:default;opacity:.92}
+.opt.pickable{border-color:var(--gold)}
+.opt.wrong{background:#3d0f18;border-color:var(--red);opacity:.55;text-decoration:line-through}
+.opt.correct{background:#053b2c;border-color:var(--green)}
+.opt.none{border-style:dashed;border-color:var(--gold);color:var(--gold);background:#2a2305}
+.opt.none .letter{border-color:var(--gold);color:var(--gold)}
+.opt.none.wrong{background:#3d0f18;border-color:var(--red);color:#ffb3ba}
+#options .placeholder{grid-column:1/-1;grid-row:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+ background:var(--panel);border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;min-height:0}
+#options .placeholder .note{font-size:clamp(38px,7vw,64px);color:var(--gold);line-height:1;font-weight:900}
+#options .placeholder .big{font-size:clamp(19px,3.6vw,27px);font-weight:900}
+#options .placeholder .small{color:var(--dim);font-weight:700;font-size:14px;line-height:1.65;max-width:460px}
+#buzz-panel{display:none;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700;font-size:14px;line-height:1.65}
+#buzz-panel.on{display:block}
+#buzz-panel .first{color:var(--gold);font-weight:900}
+#host-bar{display:none;gap:9px;flex-wrap:wrap}
+#host-bar.on{display:flex}
+#host-bar button{flex:1;background:var(--panel2);border:2px solid var(--line);border-radius:11px;padding:12px;font-size:16px;font-weight:900;min-height:48px}
+#host-bar button.primary{background:var(--green);color:#003325;border-color:var(--green)}
+#reveal{display:none;text-align:center;background:var(--panel);border:2px solid var(--gold);border-radius:14px;padding:12px}
+#reveal.on{display:block}
+#reveal .song{font-size:clamp(24px,5vw,38px);font-weight:900;color:var(--gold)}
+#reveal .cd{color:var(--dim);font-weight:700;margin-top:2px}
+#reveal a{color:var(--blue);font-weight:900;display:inline-block;padding:9px 6px}
+#countdown{display:none;position:fixed;inset:0;background:rgba(4,6,20,.82);z-index:50;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+#countdown.on{display:flex}
+#count-num{font-size:clamp(90px,26vw,190px);font-weight:900;color:var(--gold);line-height:1}
+#count-txt{font-size:20px;font-weight:900;color:var(--dim)}
+.rank-row{display:flex;align-items:center;gap:13px;background:var(--panel);border:2px solid var(--line);border-radius:13px;padding:13px 17px;width:min(520px,100%);font-weight:900;font-size:19px;text-align:left}
+.rank-row .pos{font-size:26px;min-width:44px}
+.rank-row .pts{margin-left:auto;color:var(--gold);font-size:24px}
+#sound-bar{display:flex;align-items:center;justify-content:center;gap:10px;flex:none;padding-bottom:env(safe-area-inset-bottom,0px)}
+#sound-btn{background:var(--panel2);border:2px solid var(--gold);color:var(--gold);border-radius:11px;padding:12px 16px;font-size:16px;font-weight:900;min-height:48px}
+#yt-wrap{position:relative;width:min(200px,52vw);aspect-ratio:16/9;margin:0 auto;background:#000;border:2px solid var(--line);border-radius:12px;overflow:hidden;flex:none}
+#yt-player,#yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%}
+#yt-cover{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,#2a356e,#0a0f2a 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;z-index:2;text-align:center;padding:8px}
+#yt-cover .yt-note{font-size:44px;color:var(--gold);font-weight:900;line-height:1}
+#yt-state{font-weight:900;font-size:14px;color:var(--dim);line-height:1.5}
+#yt-wrap.revealed #yt-cover{display:none}
+@media (orientation:landscape) and (max-height:560px){ #yt-wrap{width:180px} }
+@media (orientation:landscape) and (max-height:560px){
+ #options{grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr}
+ #buzz-col{flex-basis:19%}#buzz-btn{width:min(150px,30vh);font-size:30px}
+ .chip .sc{font-size:17px}#status{font-size:18px}#timer-num{font-size:30px}
+}
+@media (orientation:portrait){
+ #mid{flex-direction:column}
+ #buzz-col{flex:none;flex-direction:row;justify-content:center}
+ #buzz-btn{width:128px;font-size:30px}
+ #buzz-note{max-width:150px;text-align:left}
+}
+</style>
+</head>
+<body>
+<div id="app">
+ <section class="screen center on" id="home">
+  <div class="kicker">140 首華語金曲 · 香港／台灣／內地</div>
+  <h1>華語金曲<span class="gold">估歌</span>大賽</h1>
+  <p class="sub">每人用自己部手機入同一間房搶答。播歌期間唔出選項，靠耳仔聽；搶中之後先出第 1 批：9 首歌＋「以上皆非，換另一批」，<b>10 秒</b>內揀。答案有 50% 喺第 1 批、50% 喺第 2 批；啱揀「以上皆非」會出第 2 批 10 首歌，再俾 10 秒，揀錯「以上皆非」就當答錯鎖定。</p>
+  <div class="err" id="home-err"></div>
+  <div class="card">
+   <h2>開房（房主）</h2>
+   <label class="lbl" for="host-name">你個名</label>
+   <input type="text" id="host-name" maxlength="12" placeholder="例如：阿明" autocomplete="off">
+   <label class="lbl">題數</label>
+   <div class="seg" id="count-seg"></div>
+   <button class="big-btn btn-gold" id="create-btn">開房間</button>
+  </div>
+  <div class="card">
+   <h2>入房（玩家）</h2>
+   <label class="lbl" for="join-code">房號（6 位）</label>
+   <input type="text" id="join-code" maxlength="6" placeholder="ABC234" autocomplete="off" autocapitalize="characters">
+   <label class="lbl" for="join-name">你個名</label>
+   <input type="text" id="join-name" maxlength="12" placeholder="例如：小華" autocomplete="off">
+   <button class="big-btn btn-green" id="join-btn">入房間</button>
+  </div>
+  <p class="hint">唔使開帳號。房主部機係主機，成場都要開住呢頁唔好閂；房主離開，間房就會完。<br>版本 2026-12-14 · 140 首歌 · 題數 10／20／30／50 · 每部手機各自播歌，請開聲</p>
+ </section>
+
+ <section class="screen center" id="lobby">
+  <div class="kicker">房號</div>
+  <div class="room-code" id="lobby-code">------</div>
+  <p class="sub" id="lobby-sub"></p>
+  <div class="err" id="lobby-err"></div>
+  <div class="plist" id="lobby-players"></div>
+  <button class="big-btn btn-green" id="start-btn" style="width:min(520px,100%);display:none">開始遊戲</button>
+  <p class="hint" id="lobby-hint"></p>
+  <p class="warn" id="host-warn" style="display:none">⚠ 你係房主：成場遊戲唔好閂呢頁、唔好 refresh，唔係間房會即刻完。</p>
+  <button class="big-btn" id="leave-btn" style="width:min(520px,100%);background:var(--panel2);border:2px solid var(--line)">離開房間</button>
+ </section>
+
+ <section class="screen" id="game">
+  <div id="topbar">
+   <span id="q-label">第 1 / 10 題</span>
+   <span class="badge" id="level-badge">華語金曲</span>
+   <span id="room-tag"></span>
+  </div>
+  <div id="scoreboard"></div>
+  <div id="status">準備…</div>
+  <div id="timer-wrap"><div id="timer-num">10</div><div id="timer-bar-bg"><div id="timer-bar"></div></div></div>
+  <div id="progress-bg"><div id="progress-bar"></div></div>
+  <div id="mid">
+   <div id="buzz-col">
+    <button id="buzz-btn" disabled>搶答</button>
+    <div id="buzz-note">聽到知答案即撳！<br>搶答後先出選項 · 10 秒作答<br>以房主部機收到嘅先後為準</div>
+   </div>
+   <div id="options"></div>
+  </div>
+  <div id="buzz-panel"></div>
+  <div id="reveal"><div class="song"></div><div class="cd"></div><a target="_blank" rel="noopener" style="display:none">▶ YouTube 聽原曲</a></div>
+  <div id="host-bar">
+   <button id="replay-btn">↻ 全房重播</button>
+   <button id="giveup-btn">放棄呢題</button>
+   <button id="skip-btn">跳過呢題（播唔到）</button>
+   <button id="next-btn" class="primary" style="display:none">下一題 →</button>
+  </div>
+ </section>
+
+ <section class="screen center" id="final">
+  <div class="kicker">比賽完結</div>
+  <h1>🏆 <span class="gold">排名</span></h1>
+  <div class="plist" id="final-list"></div>
+  <button class="big-btn btn-green" id="again-btn" style="width:min(520px,100%);display:none">再玩一局（同房）</button>
+  <p class="hint" id="final-hint"></p>
+  <button class="big-btn" id="final-leave-btn" style="width:min(520px,100%);background:var(--panel2);border:2px solid var(--line)">離開房間</button>
+ </section>
+ <div id="sound-bar"><div id="yt-wrap"><div id="yt-player"></div><div id="yt-cover"><div class="yt-note">♪</div><div id="yt-state">華語金曲估歌大賽</div></div></div><button id="sound-btn" type="button">🔊 開聲測試</button></div>
+</div>
+
+<div id="countdown"><div id="count-num">3</div><div id="count-txt">準備聽歌…</div></div>
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+"use strict";
+var DATASET_MARKER="chinese-pop-140-songs";
+var DATA=JSON.parse(decodeURIComponent(escape(atob("eyJzb25ncyI6W3siaWQiOjEsInQiOiLmhJvlvpflpKrpgbIiLCJhIjoi5Y+k5beo5Z+6IiwieSI6MjAwNiwiYiI6ImhrIiwidiI6Ink1azhwM0JxejNZIiwicyI6MH0seyJpZCI6MiwidCI6IuWvjOWjq+WxseS4iyIsImEiOiLpmbPlpZXov4UiLCJ5IjoyMDA2LCJiIjoiaGsiLCJ2IjoiN3FlU2hTbW1zTmciLCJzIjowfSx7ImlkIjozLCJ0Ijoi57SF57ag54eIIiwiYSI6IumEreiejSIsInkiOjIwMDYsImIiOiJoayIsInYiOiItb0pLNU5seTkzUSIsInMiOjB9LHsiaWQiOjQsInQiOiLphbfmhJsiLCJhIjoi5by15pWs6LuSIiwieSI6MjAwNywiYiI6ImhrIiwidiI6IkNhcm0wUmlqSndvIiwicyI6MH0seyJpZCI6NSwidCI6Iumbu+eHiOiGvSIsImEiOiLphKfpupfmrKMiLCJ5IjoyMDA3LCJiIjoiaGsiLCJ2IjoibXBZZ3VnVjVsRG8iLCJzIjowfSx7ImlkIjo2LCJ0Ijoi5ZuN5biW6KGXIiwiYSI6IuisneWuieeQqiIsInkiOjIwMDgsImIiOiJoayIsInYiOiI0MFJhUkVSNElhSSIsInMiOjB9LHsiaWQiOjcsInQiOiLmq7voirHmqLnkuIsiLCJhIjoi5by15pWs6LuSIiwieSI6MjAwOCwiYiI6ImhrIiwidiI6IjV3SkZaQnVsenNJIiwicyI6MH0seyJpZCI6OCwidCI6IuS9oOeenuaIkeeeniIsImEiOiLpmbPmn4/lrociLCJ5IjoyMDA5LCJiIjoiaGsiLCJ2IjoiSldjdVVIVkQ0TmciLCJzIjowfSx7ImlkIjo5LCJ0Ijoi5aSp5qKvIiwiYSI6IkMgQWxsU3RhciIsInkiOjIwMTAsImIiOiJoayIsInYiOiJlQnZhcnozRFkwMCIsInMiOjE1fSx7ImlkIjoxMCwidCI6IumZgOmjm+i8qiIsImEiOiLpmbPlpZXov4UiLCJ5IjoyMDEwLCJiIjoiaGsiLCJ2IjoiVVJVSWNZRHEzX0kiLCJzIjowfSx7ImlkIjoxMSwidCI6IuWIsOatpOeCuuatoiIsImEiOiLpgKPoqanpm4UiLCJ5IjoyMDEyLCJiIjoiaGsiLCJ2IjoiVG1wRmxGTi1FT0EiLCJzIjowfSx7ImlkIjoxMiwidCI6IuS4jeioseS9oOazqOWumuS4gOS6uiIsImEiOiJEZWFyIEphbmUiLCJ5IjoyMDEzLCJiIjoiaGsiLCJ2IjoiVXBwQmlLOHhwZWciLCJzIjowfSx7ImlkIjoxMywidCI6IuaIkeeahOWuo+iogCIsImEiOiLlkajmn4/osaoiLCJ5IjoyMDEzLCJiIjoiaGsiLCJ2IjoieGJ0YWVxcDlqUjAiLCJzIjowfSx7ImlkIjoxNCwidCI6IumrmOWxseS9juiwtyIsImEiOiLmnpflpZXljKEiLCJ5IjoyMDE0LCJiIjoiaGsiLCJ2IjoiVnFucExicjF6SnMiLCJzIjowfSx7ImlkIjoxNSwidCI6IuWWnOatoeS9oCIsImEiOiJHLkUuTS4g6YSn57Sr5qOLIiwieSI6MjAxNCwiYiI6ImhrIiwidiI6IjRPcVhXemVrVnc0IiwicyI6MH0seyJpZCI6MTYsInQiOiLotorpm6PotormhJsiLCJhIjoi5ZCz6Iul5biMIiwieSI6MjAxNCwiYiI6ImhrIiwidiI6ImZVaXdpcXM1SmpNIiwicyI6MH0seyJpZCI6MTcsInQiOiLpnZLmmKXluLjpp5AiLCJhIjoi5by15pWs6LuSIiwieSI6MjAxNCwiYiI6ImhrIiwidiI6InNGakxzRl9vQTNFIiwicyI6MH0seyJpZCI6MTgsInQiOiLlv7Xlv7XkuI3lv5giLCJhIjoi6bql5rWa6b6NIiwieSI6MjAxNSwiYiI6ImhrIiwidiI6ImJvMVlKTXk0ZC1NIiwicyI6MH0seyJpZCI6MTksInQiOiLnvoXnlJ/ploAiLCJhIjoi6bql5rWa6b6N77yP6Kyd5a6J55CqIiwieSI6MjAxNSwiYiI6ImhrIiwidiI6Ik9mbmhEVUJXVmw0IiwicyI6MH0seyJpZCI6MjAsInQiOiLlpbPnpZ4iLCJhIjoi6YSt5qyj5a6cIiwieSI6MjAxNiwiYiI6ImhrIiwidiI6IkViSmhjdF9IVHU4IiwicyI6MH0seyJpZCI6MjEsInQiOiLlk6roo6Hlj6rlvpfmiJHlhbHkvaAiLCJhIjoiRGVhciBKYW5lIiwieSI6MjAxNiwiYiI6ImhrIiwidiI6IndQR0NJcXRfa2x3IiwicyI6MH0seyJpZCI6MjIsInQiOiLlv4PkuYvnp5HlrbgiLCJhIjoi5a6556WW5YWSIiwieSI6MjAxOCwiYiI6ImhrIiwidiI6Il9VTGpkYjc1V0p3IiwicyI6MH0seyJpZCI6MjMsInQiOiLkuIDkurrkuYvlooMiLCJhIjoi5p6X5a626KyZIiwieSI6MjAyMCwiYiI6ImhrIiwidiI6InFXaGF2RFZzTVJjIiwicyI6MH0seyJpZCI6MjQsInQiOiLpioDmsrPkv67nkIblk6EiLCJhIjoiRGVhciBKYW5lIiwieSI6MjAyMCwiYiI6ImhrIiwidiI6InNnOFY1QkxNRWhFIiwicyI6MH0seyJpZCI6MjUsInQiOiJF5YWI55SfIOmAo+eSsOS4jeW5uOS6i+S7tiIsImEiOiLlkYLniLXlrokiLCJ5IjoyMDIxLCJiIjoiaGsiLCJ2IjoiN0ZQTDREUml6Z2siLCJzIjowfSx7ImlkIjoyNiwidCI6IuiomOaGtuajiSIsImEiOiJNQyDlvLXlpKnos6YiLCJ5IjoyMDIxLCJiIjoiaGsiLCJ2IjoiWVpQRmJua19SUzAiLCJzIjowfSx7ImlkIjoyNywidCI6IuWHoeaYnyIsImEiOiLpmbPolb4iLCJ5IjoyMDIxLCJiIjoiaGsiLCJ2IjoiT3lBdkU5YUpjckUiLCJzIjowfSx7ImlkIjoyOCwidCI6IuiAgea0vue0hOacg+S5i+W/heimgSIsImEiOiJNQyDlvLXlpKnos6YiLCJ5IjoyMDIyLCJiIjoiaGsiLCJ2IjoidTE0cnJjeEVORHciLCJzIjowfSx7ImlkIjoyOSwidCI6IuafkOeoruiAgeaci+WPiyIsImEiOiLmnpflrrborJkiLCJ5IjoyMDIyLCJiIjoiaGsiLCJ2IjoiYnZoYk0wSkdzeDQiLCJzIjowfSx7ImlkIjozMCwidCI6IumaseW9oumBiuaoguWgtCIsImEiOiLlvLXmlazou5IiLCJ5IjoyMDIzLCJiIjoiaGsiLCJ2IjoieTludG5IdkQ0dFEiLCJzIjowfSx7ImlkIjozMSwidCI6Iue3iuaApeiBr+e1oeS6uiIsImEiOiJHYXJldGguVCDmua/ku6TlsbEiLCJ5IjoyMDIzLCJiIjoiaGsiLCJ2IjoibXQ1NkhFYWZlV1UiLCJzIjowfSx7ImlkIjozMiwidCI6Ium7keeOu+eSgyIsImEiOiLmtKrlmInosaoiLCJ5IjoyMDI0LCJiIjoiaGsiLCJ2IjoiUnA0aUhwVHZCWTgiLCJzIjowfSx7ImlkIjozMywidCI6IuiqquisiuiAhSIsImEiOiJNQyDlvLXlpKnos6YiLCJ5IjoyMDI0LCJiIjoiaGsiLCJ2IjoiMDdyd3lCdWgyTWciLCJzIjowfSx7ImlkIjozNCwidCI6IueUqOiDjOiEiuWUseaDheatjCIsImEiOiJHYXJldGguVCDmua/ku6TlsbEiLCJ5IjoyMDI1LCJiIjoiaGsiLCJ2IjoiZmFscTBHcjNyYzAiLCJzIjowfSx7ImlkIjozNSwidCI6IuWFieW5tOS5i+WkliIsImEiOiJHLkUuTS4g6YSn57Sr5qOLIiwieSI6MjAxNiwiYiI6ImhrIiwidiI6IlQ0U2ltbmFpa3RVIiwicyI6MH0seyJpZCI6MzYsInQiOiLms6HmsqsiLCJhIjoiRy5FLk0uIOmEp+e0q+ajiyIsInkiOjIwMTIsImIiOiJoayIsInYiOiJtR2VpQUJCQjVmOCIsInMiOjB9LHsiaWQiOjM3LCJ0Ijoi5a2k5YuH6ICFIiwiYSI6IumZs+Wllei/hSIsInkiOjIwMjEsImIiOiJoayIsInYiOiJIbHA4WEQwUjVxbyIsInMiOjB9LHsiaWQiOjM4LCJ0Ijoi5b+D5rehIiwiYSI6IuWuueelluWFkiIsInkiOjIwMDQsImIiOiJoayIsInYiOiJFNGpQaWF6em5rWSIsInMiOjB9LHsiaWQiOjM5LCJ0Ijoi5bCR5aWz55qE56WI56axIiwiYSI6IualiuWNg+WshSIsInkiOjIwMDAsImIiOiJoayIsInYiOiJDdkt2WE5pWFFaYyIsInMiOjB9LHsiaWQiOjQwLCJ0Ijoi5q2y5pyI5aaC5q2MIiwiYSI6IumZs+Wllei/hSIsInkiOjIwMDMsImIiOiJoayIsInYiOiJmVHU3MHJ2QXVwTSIsInMiOjB9LHsiaWQiOjQxLCJ0Ijoi5pm05aSpIiwiYSI6IuWRqOadsOWAqyIsInkiOjIwMDMsImIiOiJ0dyIsInYiOiJEWXB0Z1Z2a1ZMUSIsInMiOjB9LHsiaWQiOjQyLCJ0Ijoi6Z2S6Iqx55O3IiwiYSI6IuWRqOadsOWAqyIsInkiOjIwMDcsImIiOiJ0dyIsInYiOiJaOE1xdzBiOUFEcyIsInMiOjB9LHsiaWQiOjQzLCJ0Ijoi5ZGK55m95rCj55CDIiwiYSI6IuWRqOadsOWAqyIsInkiOjIwMTYsImIiOiJ0dyIsInYiOiJidTduVTlNaHB5byIsInMiOjYyfSx7ImlkIjo0NCwidCI6IuiqquWlveS4jeWTrSIsImEiOiLlkajmnbDlgKsiLCJ5IjoyMDE5LCJiIjoidHciLCJ2IjoiSEs3U1BuR1N4TE0iLCJzIjo1NH0seyJpZCI6NDUsInQiOiLlgJTlvLciLCJhIjoi5LqU5pyI5aSpIiwieSI6MjAwNCwiYiI6InR3IiwidiI6IlIycy1IX2NyWWtjIiwicyI6NjV9LHsiaWQiOjQ2LCJ0Ijoi56qB54S25aW95oOz5L2gIiwiYSI6IuS6lOaciOWkqSIsInkiOjIwMDgsImIiOiJ0dyIsInYiOiJHdERSY1h0RGctNCIsInMiOjY4fSx7ImlkIjo0NywidCI6IuS5vuadryIsImEiOiLkupTmnIjlpKkiLCJ5IjoyMDExLCJiIjoidHciLCJ2IjoicVgyR3NNajcxNTQiLCJzIjowfSx7ImlkIjo0OCwidCI6IuW+jOS+hueahOaIkeWAkSIsImEiOiLkupTmnIjlpKkiLCJ5IjoyMDE2LCJiIjoidHciLCJ2IjoicGQzZVYtU0cyM0UiLCJzIjowfSx7ImlkIjo0OSwidCI6IuS7peW+jOWIpeWBmuaci+WPiyIsImEiOiLlkajoiIjlk7IiLCJ5IjoyMDE0LCJiIjoidHciLCJ2IjoiRXc0VnZGMERQTWMiLCJzIjo1NX0seyJpZCI6NTAsInQiOiLkvaDvvIzlpb3kuI3lpb3vvJ8iLCJhIjoi5ZGo6IiI5ZOyIiwieSI6MjAxNiwiYiI6InR3IiwidiI6IndTQlhmemdxSHRFIiwicyI6NjB9LHsiaWQiOjUxLCJ0Ijoi5oCO6bq85LqGIiwiYSI6IuWRqOiIiOWTsiIsInkiOjIwMTksImIiOiJ0dyIsInYiOiJZMmdlM0tyZGVXcyIsInMiOjcwfSx7ImlkIjo1MiwidCI6IuWwj+W5uOmBiyIsImEiOiLnlLDppqXnlIQiLCJ5IjoyMDE1LCJiIjoidHciLCJ2IjoiX3NRU1h3ZHR4bFkiLCJzIjo2MH0seyJpZCI6NTMsInQiOiLlpoLmnpzlj6/ku6UiLCJhIjoi6Z+L56au5a6JIiwieSI6MjAyMSwiYiI6InR3IiwidiI6IjhNRy0tV3VOVzFZIiwicyI6NTV9LHsiaWQiOjU0LCJ0Ijoi5pel5LiN6JC9IiwiYSI6IuiUoeS+neaelyIsInkiOjIwMDcsImIiOiJ0dyIsInYiOiIxR0E4ei1XbGlldyIsInMiOjQ4fSx7ImlkIjo1NSwidCI6IueOq+eRsOWwkeW5tCIsImEiOiLolKHkvp3mnpciLCJ5IjoyMDE4LCJiIjoidHciLCJ2IjoiZmVPcTZNV2VVWEEiLCJzIjo1NX0seyJpZCI6NTYsInQiOiLpgKPlkI3luLblp5MiLCJhIjoi5by15oOg5aa5IiwieSI6MjAxNywiYiI6InR3IiwidiI6InFmMDlIMnhGcTJzIiwicyI6OTB9LHsiaWQiOjU3LCJ0Ijoi5pyJ5LiA56iu5oKy5YK3IiwiYSI6IkEtTGluIiwieSI6MjAxOCwiYiI6InR3IiwidiI6IkJSY3VkcEp6eTFJIiwicyI6NjV9LHsiaWQiOjU4LCJ0Ijoi5b6M5L6GIiwiYSI6IuWKieiLpeiLsSIsInkiOjIwMDAsImIiOiJ0dyIsInYiOiJ0MGlnUHVEallVRSIsInMiOjB9LHsiaWQiOjU5LCJ0Ijoi5Yi75Zyo5oiR5b+D5bqV55qE5ZCN5a2XIiwiYSI6Iuebp+W7o+S7siIsInkiOjIwMjAsImIiOiJ0dyIsInYiOiJtNzhsSnV6ZnRjYyIsInMiOjYwfSx7ImlkIjo2MCwidCI6IuaDs+imi+S9oOaDs+imi+S9oOaDs+imi+S9oCIsImEiOiLlhavkuInlpK0iLCJ5IjoyMDE5LCJiIjoidHciLCJ2IjoiNGlSdXB1TmV0M1EiLCJzIjo1N30seyJpZCI6NjEsInQiOiLlsI/mg4XmrYwiLCJhIjoi6JiH5omT57agIiwieSI6MjAwNiwiYiI6InR3IiwidiI6ImluOE5OendGYS1zIiwicyI6MTB9LHsiaWQiOjYyLCJ0Ijoi6Kqq6KyKIiwiYSI6Iuael+WupeWYiSIsInkiOjIwMDksImIiOiJ0dyIsInYiOiJmdGZKUnpXME1QbyIsInMiOjY1fSx7ImlkIjo2MywidCI6IueOi+WmgyIsImEiOiLola3mlazpqLAiLCJ5IjoyMDA5LCJiIjoidHciLCJ2IjoicW5EbEhfUzRGYWsiLCJzIjo0OH0seyJpZCI6NjQsInQiOiLntabmiJHkuIDlgIvnkIbnlLHlv5joqJgiLCJhIjoiQS1MaW4iLCJ5IjoyMDEwLCJiIjoidHciLCJ2IjoiRjVGbE4tTkJHbzgiLCJzIjo1OH0seyJpZCI6NjUsInQiOiLmhJvkvaAiLCJhIjoi546L5b+D5YeMIiwieSI6MjAwNCwiYiI6InR3IiwidiI6Ik5BT0RjUFFjeTlVIiwicyI6MzB9LHsiaWQiOjY2LCJ0Ijoi6YKj5Lqb5bm0IiwiYSI6IuiDoeWkjyIsInkiOjIwMTEsImIiOiJtbCIsInYiOiJ4V3psd0dWUTZfUSIsInMiOjcwfSx7ImlkIjo2NywidCI6IuaIkeeahOatjOiBsuijoSIsImEiOiLmm7LlqYnlqbciLCJ5IjoyMDEyLCJiIjoibWwiLCJ2IjoidzBkTXo4UkJHN2ciLCJzIjo1fSx7ImlkIjo2OCwidCI6Iua8lOWToSIsImEiOiLolpvkuYvorJkiLCJ5IjoyMDE1LCJiIjoibWwiLCJ2IjoiWGFOM2tVejRLU3ciLCJzIjo2MH0seyJpZCI6NjksInQiOiLphpzlhavmgKoiLCJhIjoi6Jab5LmL6KyZIiwieSI6MjAxMywiYiI6Im1sIiwidiI6Im1DZGktVzJSX0FZIiwicyI6NTV9LHsiaWQiOjcwLCJ0Ijoi5bm05bCR5pyJ54K6IiwiYSI6Iuadjuamrua1qSIsInkiOjIwMTgsImIiOiJtbCIsInYiOiJEbmo1VGNwZXYwUSIsInMiOjcyfSx7ImlkIjo3MSwidCI6IuS4jeWwh+WwsSIsImEiOiLmnY7mpq7mtakiLCJ5IjoyMDE1LCJiIjoibWwiLCJ2IjoiYTlvdC1GYTlLSGsiLCJzIjo2M30seyJpZCI6NzIsInQiOiLmtojmhIEiLCJhIjoi5q+b5LiN5piTIiwieSI6MjAxNywiYiI6Im1sIiwidiI6IjU0QU4ySWtsamZvIiwicyI6ODV9LHsiaWQiOjczLCJ0Ijoi5aSn6a2aIiwiYSI6IuWRqOa3sSIsInkiOjIwMTYsImIiOiJtbCIsInYiOiJNUnlwbDNCMUNqNCIsInMiOjkwfSx7ImlkIjo3NCwidCI6IuS4gOeskeWCvuWfjiIsImEiOiLmsaromIfngKciLCJ5IjoyMDE2LCJiIjoibWwiLCJ2IjoiQllQOEQ0TGNxb2siLCJzIjo1Mn0seyJpZCI6NzUsInQiOiLlg4/mmbTlpKnlg4/pm6jlpKkiLCJhIjoi5rGq6JiH54CnIiwieSI6MjAyNSwiYiI6Im1sIiwidiI6ImRoX0xVd2ROMTJRIiwicyI6NDh9LHsiaWQiOjc2LCJ0Ijoi5oiQ6YO9IiwiYSI6Iui2membtyIsInkiOjIwMTYsImIiOiJtbCIsInYiOiJFUHlGZVFjRFNVWSIsInMiOjkyfSx7ImlkIjo3NywidCI6IuW5s+WHoeS5i+i3ryIsImEiOiLmnLTmqLkiLCJ5IjoyMDE0LCJiIjoibWwiLCJ2IjoiSURFdDRZQmE3aXMiLCJzIjoxMDB9LHsiaWQiOjc4LCJ0Ijoi6Z2S5pil5L+u54WJ5omL5YaKIiwiYSI6IlRGQk9ZUyIsInkiOjIwMTQsImIiOiJtbCIsInYiOiJ2RkM4b1FBY19fZyIsInMiOjV9LHsiaWQiOjc5LCJ0Ijoi6aOb6bOl5ZKM6J+sIiwiYSI6IuS7u+eEtiIsInkiOjIwMjAsImIiOiJtbCIsInYiOiJTZGgxNllsaW5ORSIsInMiOjYyfSx7ImlkIjo4MCwidCI6Iui3s+aok+apnyIsImEiOiJMQknliKnmr5QiLCJ5IjoyMDI1LCJiIjoibWwiLCJ2IjoiSGVnU0JvdmwyNEkiLCJzIjo0Mn0seyJpZCI6ODEsInQiOiLmtbfpl4rlpKnnqboiLCJhIjoiQmV5b25kIiwieSI6MTk5MywiYiI6ImNsIiwidiI6InF1X0ZTcHRqUmljIiwicyI6Njh9LHsiaWQiOjgyLCJ0Ijoi5YWJ6Lyd5q2y5pyIIiwiYSI6IkJleW9uZCIsInkiOjE5OTAsImIiOiJjbCIsInYiOiJQckdzQU1iZ1VoNCIsInMiOjU4fSx7ImlkIjo4MywidCI6Iui/vSIsImEiOiLlvLXlnIvmpq4iLCJ5IjoxOTk0LCJiIjoiY2wiLCJ2IjoiSGNTRTNjUUgtSWMiLCJzIjo2NX0seyJpZCI6ODQsInQiOiJNb25pY2EiLCJhIjoi5by15ZyL5qauIiwieSI6MTk4NCwiYiI6ImNsIiwidiI6InczTjV0aXNnMjBJIiwicyI6NTJ9LHsiaWQiOjg1LCJ0Ijoi6aKo57m857qM5ZC5IiwiYSI6IuW8teWci+amriIsInkiOjE5ODMsImIiOiJjbCIsInYiOiJVbVRCNkU1bVU1dyIsInMiOjYyfSx7ImlkIjo4NiwidCI6IuWklemZveS5i+atjCIsImEiOiLmooXoibfoirMiLCJ5IjoxOTg5LCJiIjoiY2wiLCJ2IjoiWG5OSVBYVDlZdkUiLCJzIjozMn0seyJpZCI6ODcsInQiOiLlpbPkurroirEiLCJhIjoi5qKF6Im36IqzIiwieSI6MTk5NywiYiI6ImNsIiwidiI6ImdDdm9FUWZncTljIiwicyI6MH0seyJpZCI6ODgsInQiOiLlkLvliKUiLCJhIjoi5by15a245Y+LIiwieSI6MTk5MywiYiI6ImNsIiwidiI6ImJabjFQYjJFaTY0IiwicyI6NzJ9LHsiaWQiOjg5LCJ0Ijoi5b+Y5oOF5rC0IiwiYSI6IuWKieW+t+iPryIsInkiOjE5OTQsImIiOiJjbCIsInYiOiJwUnhvc1g4ODZMTSIsInMiOjc4fSx7ImlkIjo5MCwidCI6IuWuueaYk+WPl+WCt+eahOWls+S6uiIsImEiOiLnjovoj7IiLCJ5IjoxOTkyLCJiIjoiY2wiLCJ2IjoiVFllNlRoWWpySnciLCJzIjo1OH0seyJpZCI6OTEsInQiOiLljYPljYPpl5XmrYwiLCJhIjoi6Zmz5oWn5au7IiwieSI6MTk4OSwiYiI6ImNsIiwidiI6ImQ0NHUyVy12b3RZIiwicyI6Mzh9LHsiaWQiOjkyLCJ0Ijoi57SF5pelIiwiYSI6IuadjuWFi+WLpCIsInkiOjE5OTIsImIiOiJjbCIsInYiOiJ6TjZxQzNjR2dwayIsInMiOjUyfSx7ImlkIjo5MywidCI6IuWPi+aDheatsuaciCIsImEiOiLphK3kvIrlgaUiLCJ5IjoxOTk4LCJiIjoiY2wiLCJ2IjoiUVNfOGVCV281TVEiLCJzIjo1OH0seyJpZCI6OTQsInQiOiLkuIDnlJ/miYDmhJsiLCJhIjoi55un5Yag5bu3IiwieSI6MTk5NSwiYiI6ImNsIiwidiI6Imk2SkZEVzBWd3U0IiwicyI6MjB9LHsiaWQiOjk1LCJ0Ijoi5LiL5LiA56uZ5aSp5ZCOIiwiYSI6IlR3aW5zIiwieSI6MjAwMywiYiI6ImNsIiwidiI6ImNQS2ZVV0RtTmJvIiwicyI6MTB9LHsiaWQiOjk2LCJ0Ijoi5rWu6KqHIiwiYSI6IumZs+Wllei/hSIsInkiOjIwMDUsImIiOiJjbCIsInYiOiIweEZGR3pacTc1dyIsInMiOjkyfSx7ImlkIjo5NywidCI6IuaciOS6ruS7o+ihqOaIkeeahOW/gyIsImEiOiLphKfpupflkJsiLCJ5IjoxOTc3LCJiIjoiY2wiLCJ2IjoiZU90QVRNZnZmZzgiLCJzIjoxNX0seyJpZCI6OTgsInQiOiLmnIvlj4siLCJhIjoi5ZGo6I+v5YGlIiwieSI6MTk5NywiYiI6ImNsIiwidiI6IjZsYlBnZktLN200IiwicyI6NjJ9LHsiaWQiOjk5LCJ0Ijoi5LiA5Ymq5qKFIiwiYSI6Iuiyu+eOiea4hSIsInkiOjE5ODMsImIiOiJjbCIsInYiOiJlOVUyNDlFUHFfTSIsInMiOjY4fSx7ImlkIjoxMDAsInQiOiLkuIrmtbfngZgiLCJhIjoi6JGJ6bqX5YSAIiwieSI6MTk4MCwiYiI6ImNsIiwidiI6IjBUTVFHUF9YUWxBIiwicyI6MjB9LHsiaWQiOjEwMSwidCI6IuS4gOS6i+eEoeaIkCIsImEiOiLphK3ono3vvI/lkajmn4/osaoiLCJ5IjoyMDA4LCJiIjoiaGsiLCJ2IjoiNzJzNTNTbGtTUEEiLCJzIjo1MH0seyJpZCI6MTAyLCJ0Ijoi5bm05bCR54Sh55+lIiwiYSI6Iuael+S/neaAoe+8j+mZs+ixqu+8j+m7g+W+t+aWjCIsInkiOjIwMTIsImIiOiJoayIsInYiOiIyNXNjWmp2WkNwQSIsInMiOjEwMH0seyJpZCI6MTAzLCJ0Ijoi5Lu75oiR6KGMIiwiYSI6IumZs+Wllei/hSIsInkiOjIwMTMsImIiOiJoayIsInYiOiJvWXc0dUg4MGdjdyIsInMiOjc4fSx7ImlkIjoxMDQsInQiOiLnn5vnm77kuIDnlJ8iLCJhIjoiSlcg546L54Gd5YWSIiwieSI6MjAxNSwiYiI6ImhrIiwidiI6InYwX2NYZXBDVmdnIiwicyI6NjJ9LHsiaWQiOjEwNSwidCI6IumVt+ebuOW7neWuiCIsImEiOiJUb05pY2siLCJ5IjoyMDE3LCJiIjoiaGsiLCJ2Ijoic0VOTFFNc1lwSEUiLCJzIjo1Mn0seyJpZCI6MTA2LCJ0Ijoi5oiR5YCR6YO95piv6YCZ5qij6ZW35aSn55qEIiwiYSI6IumEreengOaWhyIsInkiOjIwMTksImIiOiJoayIsInYiOiJrVHpVd2hQdUl3ZyIsInMiOjY4fSx7ImlkIjoxMDcsInQiOiLlr4Llr57lr4Llr57lsLHlpb0iLCJhIjoi55Sw6aal55SEIiwieSI6MjAxMCwiYiI6InR3IiwidiI6IkR5Rkl6S1lRUVlFIiwicyI6NTh9LHsiaWQiOjEwOCwidCI6IuWkp+iXneihk+WutiIsImEiOiLolKHkvp3mnpciLCJ5IjoyMDEyLCJiIjoidHciLCJ2IjoiYld4LXZ0Q1NnMHciLCJzIjo4fSx7ImlkIjoxMDksInQiOiLoqJjlvpciLCJhIjoi5by15oOg5aa5IiwieSI6MjAwMSwiYiI6InR3IiwidiI6InFtM3dJUVduWHhnIiwicyI6MTB9LHsiaWQiOjExMCwidCI6IuS4reWci+ipsSIsImEiOiJTLkguRSIsInkiOjIwMDcsImIiOiJ0dyIsInYiOiJ0Q0tHb05EMHBTMCIsInMiOjEyfSx7ImlkIjoxMTEsInQiOiLpm6jmhJsiLCJhIjoi5qWK5Lie55CzIiwieSI6MjAxMCwiYiI6InR3IiwidiI6IkFRSHRwS2p0SGh3IiwicyI6NjJ9LHsiaWQiOjExMiwidCI6IuaEm++8iui9ieinkiIsImEiOiLnvoXlv5fnpaUiLCJ5IjoyMDA2LCJiIjoidHciLCJ2IjoiZmlRcWZlMUVuM3ciLCJzIjo1OH0seyJpZCI6MTEzLCJ0Ijoi5oqr5pif5oi05pyI55qE5oOz5L2gIiwiYSI6IuWRiuS6lOS6uiIsInkiOjIwMTksImIiOiJ0dyIsInYiOiJWcHdBcTdoaWlqMCIsInMiOjE1MH0seyJpZCI6MTE0LCJ0Ijoi5aW95LiN5a655piTIiwiYSI6IuWRiuS6lOS6uiIsInkiOjIwMjEsImIiOiJ0dyIsInYiOiJjYXhpT21TV1dFTSIsInMiOjcwfSx7ImlkIjoxMTUsInQiOiJMYXN0IERhbmNlIiwiYSI6IuS8jeS9sCAmIENoaW5hIEJsdWUiLCJ5IjoxOTk2LCJiIjoidHciLCJ2IjoiN2pZRFlvbjRzR1EiLCJzIjo1OH0seyJpZCI6MTE2LCJ0Ijoi5L2g6YKE6KaB5oiR5oCO5qijIiwiYSI6IuiWm+S5i+ismSIsInkiOjIwMTUsImIiOiJtbCIsInYiOiJqd2tkOXdoNTl1cyIsInMiOjc1fSx7ImlkIjoxMTcsInQiOiLmnY7nmb0iLCJhIjoi5p2O5qau5rWpIiwieSI6MjAxMywiYiI6Im1sIiwidiI6IjJ4S2MtckF5QWRRIiwicyI6Njh9LHsiaWQiOjExOCwidCI6IuWDj+aIkemAmeaoo+eahOS6uiIsImEiOiLmr5vkuI3mmJMiLCJ5IjoyMDE3LCJiIjoibWwiLCJ2IjoiNVY1ZzZrVXFmWFkiLCJzIjowfSx7ImlkIjoxMTksInQiOiLkuI3mn5MiLCJhIjoi5q+b5LiN5piTIiwieSI6MjAxOCwiYiI6Im1sIiwidiI6ImREVjM2R21GUDIwIiwicyI6MTV9LHsiaWQiOjEyMCwidCI6IuS4jeWIhuaJi+eahOaIgOaEmyIsImEiOiLmsaromIfngKciLCJ5IjoyMDEwLCJiIjoibWwiLCJ2IjoiemhXX1d1WkpuZVkiLCJzIjo0OH0seyJpZCI6MTIxLCJ0Ijoi5pyJ5L2V5LiN5Y+vIiwiYSI6IuioseW1qSIsInkiOjIwMDksImIiOiJtbCIsInYiOiJqNndOQlJhb0J0YyIsInMiOjB9LHsiaWQiOjEyMiwidCI6IumbheS/l+WFseizniIsImEiOiLoqLHltakiLCJ5IjoyMDE2LCJiIjoibWwiLCJ2IjoiZUhuTXppMFcwekEiLCJzIjo1NX0seyJpZCI6MTIzLCJ0Ijoi5LiJ55Sf5LiJ5LiWIiwiYSI6IuW8teadsCIsInkiOjIwMTcsImIiOiJtbCIsInYiOiJrWDlRbzVfSFJvOCIsInMiOjYwfSx7ImlkIjoxMjQsInQiOiLlubTovKoiLCJhIjoi5by156Kn5pmoIiwieSI6MjAxNSwiYiI6Im1sIiwidiI6IjJnRXctVGE4YzI0IiwicyI6NzB9LHsiaWQiOjEyNSwidCI6IuaZgumWk+eFrumbqCIsImEiOiLpg4Hlj6/llK8iLCJ5IjoyMDEzLCJiIjoibWwiLCJ2IjoiNTJseXVKcDc4cFkiLCJzIjo3NX0seyJpZCI6MTI2LCJ0Ijoi6buYIiwiYSI6IumCo+iLsSIsInkiOjIwMTUsImIiOiJtbCIsInYiOiJYSlZ1S1JNb2dmRSIsInMiOjc1fSx7ImlkIjoxMjcsInQiOiLmsLTmmJ/oqJgiLCJhIjoi6YOt6aCCIiwieSI6MjAxNiwiYiI6Im1sIiwidiI6IkVOS0ZUbUp4QmFZIiwicyI6MTI1fSx7ImlkIjoxMjgsInQiOiLlsI/nvo7mu78iLCJhIjoi5ZGo5rexIiwieSI6MjAyNCwiYiI6Im1sIiwidiI6Ijl2VDVuaTVXRENZIiwicyI6NTV9LHsiaWQiOjEyOSwidCI6IuWWnOatoeS9oCIsImEiOiJCZXlvbmQiLCJ5IjoxOTg4LCJiIjoiY2wiLCJ2IjoiVS1idnBfaHNpbnciLCJzIjo3MH0seyJpZCI6MTMwLCJ0Ijoi5Ly85rC05rWB5bm0IiwiYSI6IuaiheiJt+iKsyIsInkiOjE5ODUsImIiOiJjbCIsInYiOiJnbllwbDJFZjNmNCIsInMiOjk1fSx7ImlkIjoxMzEsInQiOiLnpYfmg7PkuIDnlJ/ot5/kvaDotbAiLCJhIjoi5by15a245Y+LIiwieSI6MTk5MywiYiI6ImNsIiwidiI6Ilg5WnlGeER3UjBzIiwicyI6MTAwfSx7ImlkIjoxMzIsInQiOiLkuIDotbfotbDpgY7nmoTml6XlrZAiLCJhIjoi5YqJ5b636I+vIiwieSI6MTk5MSwiYiI6ImNsIiwidiI6IkkyS1pVTGJlTTVNIiwicyI6ODB9LHsiaWQiOjEzMywidCI6Iue0heixhiIsImEiOiLnjovoj7IiLCJ5IjoxOTk4LCJiIjoiY2wiLCJ2IjoiNXdtZlh2ZTExck0iLCJzIjo2NX0seyJpZCI6MTM0LCJ0Ijoi5YGP5YGP5Zac5q2h5L2gIiwiYSI6IumZs+eZvuW8tyIsInkiOjE5ODMsImIiOiJjbCIsInYiOiJSbVRBVURsY1BTayIsInMiOjYwfSx7ImlkIjoxMzUsInQiOiLntYLouqvnvo7pupciLCJhIjoi6YSt56eA5paHIiwieSI6MjAwMSwiYiI6ImNsIiwidiI6IktLOXZpRlR2SUlrIiwicyI6NjB9LHsiaWQiOjEzNiwidCI6IuaIkeeahOmpleWCsiIsImEiOiLlrrnnpZblhZIiLCJ5IjoyMDAzLCJiIjoiY2wiLCJ2Ijoib25aak1KcTRMaFUiLCJzIjo1NX0seyJpZCI6MTM3LCJ0Ijoi5piO5bm05LuK5pelIiwiYSI6IumZs+Wllei/hSIsInkiOjIwMDIsImIiOiJjbCIsInYiOiI4TkpWTmt6aEpNNCIsInMiOjU1fSx7ImlkIjoxMzgsInQiOiLogb3mtbciLCJhIjoi5by15oOg5aa5IiwieSI6MTk5NywiYiI6ImNsIiwidiI6Im1MazYxcGZpSFEwIiwicyI6NzV9LHsiaWQiOjEzOSwidCI6IuW/g+Wkqui7nyIsImEiOiLku7vos6LpvYoiLCJ5IjoxOTk3LCJiIjoiY2wiLCJ2IjoiWlNXZXVyYzF5TXciLCJzIjoyMH0seyJpZCI6MTQwLCJ0Ijoi5b6B5pyNIiwiYSI6IumCo+iLsSIsInkiOjE5OTgsImIiOiJjbCIsInYiOiJqckxpbDMteF85WSIsInMiOjU1fV19"))));
+var $=function(id){return document.getElementById(id);};
+var COLORS=["#ffd166","#06d6a0","#4cc9f0","#f72585","#ff9e00","#b388ff","#80ed99","#ff6b6b","#64dfdf","#f9c74f","#90be6d","#f3722c"];
+var PREFIX="cp-quiz-";
+var MAX_PLAYERS=12, ANSWER_MS=10000;
+var NONE_LABEL="以上皆非，換另一批", NONE_IDX=9;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(v){var n=Number(v);return isFinite(n)?n:0;}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function baseTitle(t){return t.replace(/\s*\(.*?\)\s*/g,"").replace(/Remix.*$/,"").trim();}
+function titleLen(t){return baseTitle(t).replace(/\s+/g,"").length;}
+var BUCKET_LABEL={hk:"香港",tw:"台灣",ml:"內地",cl:"經典"};
+var SONG_BY_ID={}; DATA.songs.forEach(function(x){SONG_BY_ID[x.id]=x;});
+function songLabel(id){var x=SONG_BY_ID[id];return x?(x.t+" — "+x.a):"";}
+function makeDistractors(c,count,exclude){
+  /* 干擾項分層抽：同歌手（最多4）→ 同地區＋字數同＋年份±2 → 同地區 →
+     年份±4／字數±1 → 隨機補。exclude 唔再出現（第2批唔重覆第1批）。
+     同歌名一律排除：〈喜歡你〉G.E.M.版同 Beyond 原版永不同批。 */
+  var ansLen=titleLen(c.t), excluded={}, picks=[], used={};
+  (exclude||[]).forEach(function(id){excluded[id]=1;});
+  var cand=DATA.songs.filter(function(x){
+    return x.id!==c.id&&baseTitle(x.t)!==baseTitle(c.t)&&!excluded[x.id];
+  });
+  function take(list,limit){
+    for(var i=0;i<list.length&&picks.length<count&&limit>0;i++){
+      if(used[list[i].id])continue;
+      used[list[i].id]=1;picks.push(list[i]);limit--;
+    }
+  }
+  function lenDiff(x){return Math.abs(titleLen(x.t)-ansLen);}
+  function yearDiff(x){return Math.abs((x.y||0)-(c.y||0));}
+  take(shuffle(cand.filter(function(x){return x.a===c.a;})),4);
+  take(shuffle(cand.filter(function(x){return x.b===c.b&&lenDiff(x)===0&&yearDiff(x)<=2;})),count);
+  take(shuffle(cand.filter(function(x){return x.b===c.b;})),count);
+  var tier=cand.filter(function(x){return yearDiff(x)<=4||lenDiff(x)<=1;})
+    .map(function(x){
+      var score=Math.random();
+      score+=lenDiff(x)===0?3:(lenDiff(x)===1?2:0);
+      score+=yearDiff(x)<=2?3:(yearDiff(x)<=4?2:0);
+      return {x:x,score:score};
+    }).sort(function(a,b){return b.score-a.score;}).map(function(p){return p.x;});
+  take(tier,count);
+  take(shuffle(cand.slice()),count);
+  return picks;
+}
+/* 第 1 批：9 首歌 + 第 10 項「以上皆非，換另一批」(id 0)。
+   50% 正確答案喺嗰 9 首入面，50% 唔喺度、要去第 2 批先有。 */
+function makeBatch1(c){
+  var inBatch=Math.random()<0.5;
+  var songs=inBatch
+    ? shuffle(makeDistractors(c,8,[]).concat([c]))
+    : shuffle(makeDistractors(c,9,[]));
+  var ids=songs.map(function(x){return x.id;});
+  return {options:ids.concat([0]),songs:ids,inBatch:inBatch,
+          correctIdx:inBatch?ids.indexOf(c.id):-1};
+}
+/* 第 2 批：10 首歌，正確答案一定喺入面，冇「以上皆非」，
+   干擾項唔重覆第 1 批嗰 9 首。 */
+function makeBatch2(c,batch1Ids){
+  var songs=shuffle(makeDistractors(c,9,batch1Ids||[]).concat([c]));
+  var ids=songs.map(function(x){return x.id;});
+  return {options:ids,songs:ids,inBatch:true,correctIdx:ids.indexOf(c.id)};
+}
+var myToken="";
+try{
+  myToken=localStorage.getItem("cpq-token")||"";
+  if(!myToken){myToken="t"+Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem("cpq-token",myToken);}
+}catch(e){myToken="t"+Math.random().toString(36).slice(2,12);}
+
+var role=null, peer=null, hostConn=null, roomCode="", myId=null, myName="";
+var questionCount=10;
+var S=null;
+var ytPlayer=null, ytReady=false, ytError=false, ytWanted=false;
+var curClip=null, clipStart=0, wantPlay=false, playTimer=null, countTimer=null, answerTick=null;
+var pausedForBuzz=false, optimisticBuzzTimer=null, progressTimer=null;
+function ytCall(fn){try{if(ytPlayer&&ytReady&&ytPlayer[fn])return ytPlayer[fn].apply(ytPlayer,[].slice.call(arguments,1));}catch(e){}return null;}
+function showScreen(id){["home","lobby","game","final"].forEach(function(s){$(s).classList.toggle("on",s===id);});}
+function showErr(id,msg){var e=$(id);e.textContent=msg;e.classList.add("on");}
+function hideErr(id){$(id).classList.remove("on");}
+function ensurePlayer(){
+  if(ytPlayer||typeof YT==="undefined"||!YT.Player)return;
+  try{
+    ytPlayer=new YT.Player("yt-player",{
+      width:"100%",height:"100%",
+      playerVars:{autoplay:0,controls:0,disablekb:1,fs:0,modestbranding:1,rel:0,playsinline:1,iv_load_policy:3},
+      events:{
+        onReady:function(){ytReady=true;if(curClip)cueClip();if(wantPlay)startPlayback();},
+        onError:function(){ytError=true;onEmbedError();}
+      }});
+  }catch(e){ytError=true;}
+}
+function onYouTubeIframeAPIReady(){ensurePlayer();}
+function playWithSound(){
+  /* 明確開聲：唔用 mute 參數，每次播放都 unMute + 音量 100 */
+  ytCall("unMute");ytCall("setVolume",100);ytCall("playVideo");
+}
+function onEmbedError(){
+  var st=$("yt-state");if(st)st.textContent="呢首喺你部機播唔到";
+  if(role==="host"){var b=$("skip-btn");if(b)b.style.display="";}
+  else if(hostConn&&hostConn.open){try{hostConn.send({t:"embed-error"});}catch(e){}}
+}
+function validVideoId(v){return typeof v==="string"&&/^[A-Za-z0-9_-]{11}$/.test(v);}
+function cueClip(){
+  if(!curClip||!validVideoId(curClip.v))return;
+  ytCall("cueVideoById",{videoId:curClip.v,startSeconds:clipStart});
+}
+function unlockAudio(){
+  /* 喺用戶手勢（開房／入房／開始／開聲測試）入面建立 player 並開聲，
+     之後自動播放先唔會被瀏覽器靜音政策擋。絕不 mute。 */
+  ensurePlayer();
+  ytCall("unMute");ytCall("setVolume",100);
+}
+var soundTesting=false, soundTestTimer=null;
+function soundTest(){
+  unlockAudio();
+  if(S&&(S.phase==="countdown"||S.phase==="listening"||S.phase==="answering"))return;
+  if(soundTesting){soundTesting=false;clearTimeout(soundTestTimer);ytCall("pauseVideo");
+    $("sound-btn").textContent="🔊 開聲測試";return;}
+  if(!ytReady){$("yt-state").textContent="播放器載入緊，等一陣再撳";setTimeout(soundTest,600);return;}
+  var t=DATA.songs[0];
+  ytCall("loadVideoById",{videoId:t.v,startSeconds:0});
+  playWithSound();
+  soundTesting=true;$("sound-btn").textContent="⏹ 停止測試";
+  $("yt-state").textContent="聽唔聽到聲？聽唔到檢查手機音量／靜音掣";
+  soundTestTimer=setTimeout(function(){if(soundTesting)soundTest();},10000);
+}
+[10,20,30,50].forEach(function(n){
+  var b=document.createElement("button");b.type="button";b.textContent=n+" 題";
+  if(n===questionCount)b.className="sel";
+  b.onclick=function(){questionCount=n;Array.prototype.forEach.call($("count-seg").children,function(x){x.classList.remove("sel");});b.classList.add("sel");};
+  $("count-seg").appendChild(b);
+});
+
+
+function prepareClip(clip){
+  if(!clip||!validVideoId(clip.v))return;
+  curClip={id:Math.round(num(clip.id)),v:clip.v,s:Math.max(0,Math.min(3600,num(clip.s)))};
+  clipStart=curClip.s;wantPlay=false;pausedForBuzz=false;ytError=false;
+  clearTimeout(optimisticBuzzTimer);
+  $("yt-wrap").classList.remove("revealed");
+  $("yt-state").textContent="準備聽歌…";
+  $("progress-bar").style.width="0%";
+  cueClip();
+}
+/* 搶答即刻完全停歌（唔係細聲播）：YouTube pause，答錯／逾時由停低位置復播 */
+function pauseForBuzz(){
+  pausedForBuzz=true;wantPlay=false;
+  clearTimeout(playTimer);clearTimeout(optimisticBuzzTimer);
+  ytCall("pauseVideo");
+}
+function stopPlayback(){
+  pausedForBuzz=false;wantPlay=false;
+  clearTimeout(playTimer);clearTimeout(optimisticBuzzTimer);
+  ytCall("pauseVideo");
+}
+function resumePlayback(){
+  if(!curClip)return;
+  pausedForBuzz=false;wantPlay=true;
+  playWithSound();armProgress();
+}
+function startPlayback(){
+  if(!curClip)return;
+  if(S&&S.phase==="answering"){pauseForBuzz();return;}
+  if(S&&(S.phase==="revealed"||S.phase==="final"||S.phase==="lobby")){stopPlayback();return;}
+  pausedForBuzz=false;wantPlay=true;
+  var t=ytCall("getCurrentTime");
+  if(t==null||Math.abs(t-clipStart)>1.2)ytCall("seekTo",clipStart,true);
+  playWithSound();armProgress();
+}
+function armProgress(){
+  clearInterval(progressTimer);
+  progressTimer=setInterval(function(){
+    if(!curClip||!wantPlay)return;
+    var t=ytCall("getCurrentTime");
+    if(t!=null)$("progress-bar").style.width=Math.min(100,Math.max(0,(t-clipStart)/45*100))+"%";
+  },400);
+}
+function scheduleQuestion(clip,playInMs,qLabel){
+  prepareClip(clip);
+  clearTimeout(playTimer);clearInterval(countTimer);
+  var startAt=performance.now()+playInMs;
+  $("countdown").classList.add("on");
+  $("count-txt").textContent=qLabel||"準備聽歌…";
+  function tick(){
+    var remain=startAt-performance.now();
+    if(remain<=0){clearInterval(countTimer);$("countdown").classList.remove("on");return;}
+    $("count-num").textContent=Math.ceil(remain/1000);
+  }
+  tick();countTimer=setInterval(tick,100);
+  playTimer=setTimeout(function(){$("countdown").classList.remove("on");startPlayback();},Math.max(0,playInMs));
+}
+function scheduleReplay(playInMs){
+  if(!curClip)return;
+  clearTimeout(playTimer);
+  wantPlay=false;ytCall("pauseVideo");
+  ytCall("seekTo",clipStart,true);
+  playTimer=setTimeout(startPlayback,Math.max(0,playInMs));
+}
+
+function playerById(id){if(!S)return null;for(var i=0;i<S.players.length;i++)if(S.players[i].id===id)return S.players[i];return null;}
+function render(){
+  if(!S)return;
+  if(S.phase==="lobby"){stopPlayback();renderLobby();showScreen("lobby");return;}
+  if(S.phase==="final"){stopPlayback();renderFinal();showScreen("final");return;}
+  showScreen("game");
+  $("q-label").textContent="第 "+(S.qIndex+1)+" / "+S.total+" 題";
+  $("level-badge").textContent=S.badge||"華語金曲";
+  $("room-tag").textContent="房號 "+roomCode;
+  var sb=$("scoreboard");sb.innerHTML="";
+  S.players.forEach(function(p,i){
+    var d=document.createElement("div");
+    d.className="chip"+(p.id===myId?" me":"")+(S.locked.indexOf(p.id)>=0?" locked":"")+(S.buzzWinner===p.id?" winner":"")+(p.online?"":" off");
+    d.style.borderTopColor=COLORS[i%COLORS.length];
+    d.innerHTML='<div class="nm"></div><div class="sc">'+Math.round(num(p.score))+'</div><div class="pg">'+
+      (p.online?(p.isHost?"房主":(p.ping!=null?Math.round(num(p.ping))+" ms":"連線中")):"離線")+
+      (S.locked.indexOf(p.id)>=0?" · 已鎖定":"")+'</div>';
+    d.querySelector(".nm").textContent=p.name+(p.id===myId?"（你）":"");
+    sb.appendChild(d);
+  });
+  var st=$("status"), winner=playerById(S.buzzWinner);
+  if(S.phase==="countdown")st.textContent="第 "+(S.qIndex+1)+" 題 — 準備聽歌…";
+  else if(S.phase==="listening"){
+    if(S.note)st.textContent=S.note;
+    else if(S.locked.indexOf(myId)>=0)st.innerHTML="你呢題已鎖定，等其他人搶答…";
+    else st.innerHTML="聽緊…知答案即刻撳<span class='who'>搶答</span>！";
+  }
+  else if(S.phase==="answering"&&winner){
+    st.innerHTML="<span class='who'></span> 搶到！第 "+(S.batch===2?2:1)+" 批：10 秒內揀答案！"+
+      (S.batch===2?"（答案一定喺呢 10 首入面）":"（9 首歌＋以上皆非）");
+    st.querySelector(".who").textContent=winner.name+(winner.id===myId?"（你）":"");
+  }
+  else if(S.phase==="revealed"){
+    st.innerHTML=S.reveal&&S.reveal.winnerName?("<span class='who'></span> 答中 +1 分！"):"呢題冇人答中";
+    if(S.reveal&&S.reveal.winnerName)st.querySelector(".who").textContent=S.reveal.winnerName;
+  }
+  var canBuzz=S.phase==="listening"&&S.locked.indexOf(myId)<0;
+  $("buzz-btn").disabled=!canBuzz;
+  $("buzz-btn").textContent=S.locked.indexOf(myId)>=0?"已鎖定":"搶答";
+  var box=$("options");box.innerHTML="";
+  var iAmWinner=S.phase==="answering"&&S.buzzWinner===myId;
+  if(!S.options||!S.options.length){
+    /* 播歌／倒數期間唔出選項：搶答判定贏家之後，房主先廣播第 1 批 */
+    var ph=document.createElement("div");ph.className="placeholder";
+    if(S.phase==="revealed")
+      ph.innerHTML='<div class="note">♪</div><div class="big">答案揭曉</div><div class="small">睇下面揭曉卡。</div>';
+    else
+      ph.innerHTML='<div class="note">♪</div><div class="big">選項未出，專心聽歌</div>'+
+        '<div class="small">撳搶答、搶中之後先出第 1 批（9 首歌＋「以上皆非，換另一批」），有 10 秒揀；'+
+        '啱揀「以上皆非」會出第 2 批 10 首歌，再俾 10 秒。</div>';
+    box.appendChild(ph);
+  }
+  (S.options||[]).forEach(function(optId,i){
+    var name=(optId===0)?NONE_LABEL:songLabel(optId);
+    var b=document.createElement("button");b.type="button";b.className="opt";
+    if(S.batch===1&&i===NONE_IDX)b.classList.add("none");
+    if(S.wrongOptions.indexOf(i)>=0)b.classList.add("wrong");
+    if(S.phase==="revealed"&&S.reveal&&i===S.reveal.correctIdx)b.classList.add("correct");
+    if(iAmWinner&&S.wrongOptions.indexOf(i)<0)b.classList.add("pickable");
+    b.disabled=!iAmWinner||S.wrongOptions.indexOf(i)>=0;
+    b.innerHTML='<span class="letter">'+"ABCDEFGHIJ"[i]+'</span><span class="nm"></span>';
+    b.querySelector(".nm").textContent=name;
+    b.onclick=function(){sendAnswer(i);};
+    box.appendChild(b);
+  });
+  var bp=$("buzz-panel");
+  if(S.buzzList&&S.buzzList.length){
+    var first=S.buzzList[0];
+    bp.innerHTML=S.buzzList.map(function(z,i){
+      var rel=Math.round(num(z.ms)-num(first.ms));
+      return '<div class="'+(i===0?"first":"")+'">'+(i===0?"⚡ ":"")+"<b>"+esc(z.name)+"</b> 反應 "+(num(z.ms)/1000).toFixed(2)+" 秒"+
+        (i===0?"（最快）":"（慢 "+rel+" ms）")+"</div>";
+    }).join("");
+    bp.classList.add("on");
+  }else{bp.classList.remove("on");bp.innerHTML="";}
+  var rv=$("reveal");
+  if(S.phase==="revealed"&&S.reveal){
+    rv.querySelector(".song").textContent=S.reveal.song;
+    rv.querySelector(".cd").textContent=S.reveal.cd;
+    $("yt-wrap").classList.add("revealed");
+    var a=rv.querySelector("a");
+    if(S.reveal.youtube&&/^https:\/\/(youtu\.be|www\.youtube\.com)\//.test(S.reveal.youtube)){a.href=S.reveal.youtube;a.style.display="inline-block";}else a.style.display="none";
+    rv.classList.add("on");
+  }else{rv.classList.remove("on");if(S.phase!=="revealed")$("yt-wrap").classList.remove("revealed");}
+  $("host-bar").classList.toggle("on",role==="host");
+  if(role==="host"){
+    $("next-btn").style.display=S.phase==="revealed"?"":"none";
+    $("next-btn").textContent=(S.qIndex+1>=S.total)?"睇排名 →":"下一題 →";
+    $("replay-btn").style.display=(S.phase==="listening")?"":"none";
+    $("giveup-btn").style.display=(S.phase==="listening"||S.phase==="answering")?"":"none";
+    $("skip-btn").style.display=(S.phase==="listening"||S.phase==="answering"||S.phase==="countdown")?"":"none";
+  }
+  /* 停歌／復播跟 phase 行：answering 完全停；由 answering 返 listening
+     （答錯／逾時）先由停低嗰個位復播；revealed（答中／放棄／全員鎖定）保持停 */
+  if(S.phase==="answering")pauseForBuzz();
+  else if(S.phase==="listening"){if(pausedForBuzz)resumePlayback();}
+  else if(S.phase==="revealed")stopPlayback();
+  clearInterval(answerTick);
+  if(S.phase==="answering"&&S.answerRemainMs!=null){
+    var deadline=performance.now()+num(S.answerRemainMs);
+    $("timer-wrap").classList.add("on");
+    var tick=function(){
+      var remain=Math.max(0,deadline-performance.now());
+      $("timer-num").textContent=Math.ceil(remain/1000);
+      $("timer-num").className=remain<=2000?"urgent":"";
+      $("timer-bar").style.width=(remain/ANSWER_MS*100)+"%";
+      if(remain<=0)clearInterval(answerTick);
+    };
+    tick();answerTick=setInterval(tick,80);
+  }else $("timer-wrap").classList.remove("on");
+}
+function renderLobby(){
+  $("lobby-code").textContent=roomCode;
+  $("lobby-sub").textContent="叫朋友開呢頁，入房號 "+roomCode+" 同自己個名就入到房（"+S.total+" 題）。";
+  var box=$("lobby-players");box.innerHTML="";
+  S.players.forEach(function(p,i){
+    var d=document.createElement("div");
+    d.className="prow"+(p.online?"":" off");
+    d.innerHTML='<span class="dot"></span><span class="nm"></span>'+
+      (p.isHost?'<span class="tag">房主</span>':"")+
+      '<span class="ping">'+(p.online?(p.isHost?"":(p.ping!=null?Math.round(num(p.ping))+" ms":"連線中")):"離線")+"</span>";
+    d.querySelector(".nm").textContent=p.name+(p.id===myId?"（你）":"");
+    d.style.borderLeft="6px solid "+COLORS[i%COLORS.length];
+    box.appendChild(d);
+  });
+  var isHost=role==="host";
+  $("start-btn").style.display=isHost?"":"none";
+  $("start-btn").disabled=S.players.filter(function(p){return p.online;}).length<1;
+  $("host-warn").style.display=isHost?"":"none";
+  $("lobby-hint").textContent=isHost
+    ?(S.players.length<2?"而家得你一個人，可以先自己試玩；正式玩建議等埋朋友入齊先開始（最多 12 人）。":"人齊就撳開始，全部手機會同步播歌。")
+    :"等房主開始…入齊人房主就會撳開始。";
+}
+function renderFinal(){
+  var sorted=S.players.slice().sort(function(a,b){return b.score-a.score;});
+  var box=$("final-list");box.innerHTML="";
+  var medals=["🥇","🥈","🥉"];
+  sorted.forEach(function(p,i){
+    var d=document.createElement("div");d.className="rank-row";
+    d.innerHTML='<span class="pos">'+(medals[i]||(i+1))+'</span><span class="nm"></span><span class="pts">'+Math.round(num(p.score))+' 分</span>';
+    d.querySelector(".nm").textContent=p.name+(p.id===myId?"（你）":"");
+    box.appendChild(d);
+  });
+  $("again-btn").style.display=role==="host"?"":"none";
+  $("final-hint").textContent=role==="host"?"再玩一局會用同一間房、重新洗牌計分。":"等房主決定再玩定完場。";
+}
+
+/* HOST */
+var H=null;
+function hostBroadcast(extra){
+  if(!H)return;
+  if(S.phase==="answering"&&H.answerDeadline)
+    S.answerRemainMs=Math.max(0,H.answerDeadline-performance.now());
+  var msg={t:"state",state:S};
+  if(extra)for(var k in extra)msg[k]=extra[k];
+  Object.keys(H.conns).forEach(function(id){
+    var c=H.conns[id];
+    if(c&&c.open){try{c.send(msg);}catch(e){}}
+  });
+  render();
+}
+function publicPlayers(){
+  return H.players.map(function(p){return{id:p.id,name:p.name,score:p.score,online:p.online,ping:p.ping,isHost:!!p.isHost};});
+}
+function syncPlayers(){S.players=publicPlayers();}
+function clipMsg(){return H&&H.clip?{id:H.clip.id,v:H.clip.v,s:H.clip.s}:null;}
+function hostSkipQuestion(){
+  if(role!=="host"||!H)return;
+  clearTimeout(H.answerTimer);clearTimeout(H.phaseTimer);
+  H.answerSeq=(H.answerSeq||0)+1;
+  if(S.qIndex+1>=S.total){S.phase="final";S.options=[];syncPlayers();hostBroadcast();}
+  else{S.qIndex++;hostStartQuestion();}
+}
+function hostNewGame(total){
+  H.deck=shuffle(DATA.songs.slice());
+  H.players.forEach(function(p){p.score=0;});
+  S={phase:"lobby",qIndex:0,total:total,badge:"華語金曲",options:[],batch:0,locked:[],wrongOptions:[],
+     buzzWinner:null,buzzList:[],answerRemainMs:null,reveal:null,players:publicPlayers()};
+}
+function hostStartQuestion(){
+  var clip=H.deck[S.qIndex];
+  H.clip=clip;
+  /* 選項唔預先生成：播歌期間全房都唔出選項，搶答判定贏家嗰刻先生成新一批 */
+  S.options=[];S.batch=0;
+  H.correctIdx=-1;H.answerInBatch=false;H.batch1Songs=[];
+  S.badge=BUCKET_LABEL[clip.b]||"華語金曲";S.locked=[];S.wrongOptions=[];S.buzzWinner=null;S.buzzList=[];
+  S.answerRemainMs=null;S.reveal=null;S.note=null;S.phase="countdown";
+  syncPlayers();
+  var playIn=3000;
+  H.questionStartAt=performance.now()+playIn;
+  hostBroadcast({clip:clipMsg(),playInMs:playIn});
+  scheduleQuestion(clipMsg(),playIn,"第 "+(S.qIndex+1)+" 題");
+  clearTimeout(H.phaseTimer);
+  H.phaseTimer=setTimeout(function(){
+    if(S.phase!=="countdown")return;
+    S.phase="listening";hostBroadcast();
+  },playIn);
+}
+function hostReveal(winner){
+  clearTimeout(H.answerTimer);clearTimeout(H.phaseTimer);
+  H.answerSeq=(H.answerSeq||0)+1;
+  S.phase="revealed";S.answerRemainMs=null;
+  S.reveal={song:H.clip.t,cd:H.clip.a+" · "+H.clip.y+" 年 · "+(BUCKET_LABEL[H.clip.b]||""),
+            youtube:validVideoId(H.clip.v)?("https://www.youtube.com/watch?v="+H.clip.v):null,
+            correctIdx:(S.options&&H.correctIdx>=0&&H.correctIdx<S.options.length)?H.correctIdx:-1,
+            winnerName:winner?winner.name:null};
+  syncPlayers();hostBroadcast();
+}
+/* 作答計時由房主強制執行：選項廣播嗰刻起計 10 秒（第 1、2 批各自重新計）。
+   answerSeq 防止第 1 批嘅舊 timer 誤殺第 2 批。 */
+function hostArmAnswerTimer(player){
+  H.answerSeq=(H.answerSeq||0)+1;
+  var seq=H.answerSeq;
+  H.answerDeadline=performance.now()+ANSWER_MS;
+  S.answerRemainMs=ANSWER_MS;
+  clearTimeout(H.answerTimer);
+  H.answerTimer=setTimeout(function(){if(H.answerSeq===seq)hostAnswerTimeout(player);},ANSWER_MS);
+}
+function hostRegisterBuzz(player){
+  var now=performance.now();
+  if(S.phase!=="listening"&&S.phase!=="answering")return;
+  if(S.locked.indexOf(player.id)>=0)return;
+  for(var i=0;i<S.buzzList.length;i++)if(S.buzzList[i].id===player.id)return;
+  var reaction=Math.max(0,Math.round(now-H.questionStartAt));
+  S.buzzList.push({id:player.id,name:player.name,ms:reaction});
+  S.buzzList.sort(function(a,b){return a.ms-b.ms;});
+  if(S.phase==="listening"){
+    S.phase="answering";S.buzzWinner=player.id;
+    /* 判定贏家先生成全新第 1 批（每次再搶都重新擲 50/50），全房一齊見到 */
+    var b1=makeBatch1(H.clip);
+    S.batch=1;S.options=b1.options;S.wrongOptions=[];
+    H.correctIdx=b1.correctIdx;H.answerInBatch=b1.inBatch;H.batch1Songs=b1.songs;
+    hostArmAnswerTimer(player);
+  }
+  syncPlayers();hostBroadcast();
+}
+function hostFailAnswer(player,wrongIdx){
+  clearTimeout(H.answerTimer);
+  H.answerSeq=(H.answerSeq||0)+1;
+  if(wrongIdx!=null&&S.wrongOptions.indexOf(wrongIdx)<0)S.wrongOptions.push(wrongIdx);
+  if(S.locked.indexOf(player.id)<0)S.locked.push(player.id);
+  S.buzzWinner=null;S.buzzList=[];S.answerRemainMs=null;
+  var alive=H.players.filter(function(p){return p.online&&S.locked.indexOf(p.id)<0;});
+  if(alive.length===0){hostReveal(null);return;}
+  /* 返去聽歌再搶：選項即刻收埋，下一個贏家攞全新第 1 批 */
+  S.options=[];S.batch=0;S.wrongOptions=[];
+  H.correctIdx=-1;H.answerInBatch=false;H.batch1Songs=[];
+  S.phase="listening";
+  H.questionStartAt=performance.now();
+  syncPlayers();hostBroadcast();
+}
+function hostAnswerTimeout(player){
+  if(S.phase!=="answering"||S.buzzWinner!==player.id)return;
+  hostFailAnswer(player,null);
+}
+function hostHandleAnswer(player,idx){
+  if(S.phase!=="answering"||S.buzzWinner!==player.id)return;
+  if(typeof idx!=="number"||idx<0||!S.options||idx>=S.options.length)return;
+  if(performance.now()>H.answerDeadline+200){hostAnswerTimeout(player);return;}
+  if(S.batch===1&&idx===NONE_IDX){
+    if(!H.answerInBatch){
+      /* 啱揀「以上皆非」：出第 2 批（10 首歌、答案一定喺入面），重新俾足 10 秒 */
+      var b2=makeBatch2(H.clip,H.batch1Songs);
+      S.batch=2;S.options=b2.options;S.wrongOptions=[];
+      H.correctIdx=b2.correctIdx;H.answerInBatch=true;
+      hostArmAnswerTimer(player);
+      syncPlayers();hostBroadcast();
+    }else{
+      /* 答案其實喺第 1 批：揀「以上皆非」當答錯 */
+      hostFailAnswer(player,idx);
+    }
+    return;
+  }
+  if(idx===H.correctIdx){player.score+=1;hostReveal(player);}
+  else hostFailAnswer(player,idx);
+}
+function hostMedianOneWay(){
+  var rtts=H.players.filter(function(p){return !p.isHost&&p.online&&p.ping!=null;})
+                    .map(function(p){return p.ping;}).sort(function(a,b){return a-b;});
+  if(!rtts.length)return 0;
+  var med=rtts[Math.floor(rtts.length/2)];
+  return Math.min(150,Math.round(med/2));
+}
+function hostPingLoop(){
+  clearInterval(H.pingTimer);
+  H.pingTimer=setInterval(function(){
+    Object.keys(H.conns).forEach(function(id){
+      var c=H.conns[id];
+      if(c&&c.open){try{c.send({t:"ping",ts:performance.now()});}catch(e){}}
+    });
+  },3000);
+}
+function hostOnGuestMessage(player,conn,msg){
+  if(!msg||!msg.t)return;
+  if(msg.t==="buzz")hostRegisterBuzz(player);
+  else if(msg.t==="answer")hostHandleAnswer(player,msg.idx);
+  else if(msg.t==="embed-error"){
+    S.note=player.name+" 部機播唔到呢首，房主可撳「跳過呢題」。";
+    syncPlayers();hostBroadcast();
+  }
+  else if(msg.t==="pong"){
+    player.ping=Math.max(1,Math.round(performance.now()-msg.ts));
+    syncPlayers();
+    Object.keys(H.conns).forEach(function(id){var c=H.conns[id];if(c&&c.open){try{c.send({t:"pings",players:S.players});}catch(e){}}});
+    if(S.phase==="lobby")render();
+  }
+}
+function hostAcceptGuest(conn,msg){
+  var name=String(msg.name||"").trim().slice(0,12);
+  var token=String(msg.token||"");
+  function reject(reason){try{conn.send({t:"reject",reason:reason});}catch(e){}setTimeout(function(){try{conn.close();}catch(e){}},400);}
+  if(!name)return reject("請輸入你個名。");
+  var existing=null;
+  H.players.forEach(function(p){if(p.name===name&&p.token===token&&token)existing=p;});
+  function wire(player){
+    H.conns[player.id]=conn;
+    conn.on("data",function(m){hostOnGuestMessage(player,conn,m);});
+    conn.on("close",function(){player.online=false;syncPlayers();hostBroadcast();});
+    conn.on("error",function(){player.online=false;syncPlayers();hostBroadcast();});
+    try{conn.send({t:"welcome",yourId:player.id,roomCode:roomCode});}catch(e){}
+  }
+  if(existing){
+    existing.online=true;
+    wire(existing);
+    syncPlayers();
+    hostBroadcast();
+    if(S.phase!=="lobby"&&S.phase!=="final"&&H.clip){
+      try{conn.send({t:"state",state:S,clip:clipMsg(),playInMs:600,resume:true});}catch(e){}
+    }
+    return;
+  }
+  if(H.players.some(function(p){return p.name===name;}))
+    return reject("呢個名已經有人用緊，請改個名再入（如果係你自己斷線重入，要用返同一部機同同一個名）。");
+  if(S.phase!=="lobby")
+    return reject("遊戲已經開始咗，唔可以中途加入新玩家。等呢局完咗，房主再開新局先入啦。");
+  if(H.players.length>=MAX_PLAYERS)
+    return reject("間房已經滿咗（最多 "+MAX_PLAYERS+" 人）。");
+  var player={id:"p"+Math.random().toString(36).slice(2,9),name:name,token:token,score:0,online:true,ping:null,isHost:false};
+  H.players.push(player);
+  wire(player);
+  syncPlayers();hostBroadcast();
+}
+function genCode(){
+  var alphabet="ABCDEFGHJKMNPQRSTUVWXYZ23456789",code="";
+  for(var i=0;i<6;i++)code+=alphabet[Math.floor(Math.random()*alphabet.length)];
+  return code;
+}
+function createRoom(){
+  var name=$("host-name").value.trim().slice(0,12);
+  hideErr("home-err");
+  if(!name){showErr("home-err","請先輸入你個名。");return;}
+  if(typeof Peer==="undefined"){showErr("home-err","連線元件載入唔到，請檢查網絡再 refresh。");return;}
+  unlockAudio();
+  myName=name;role="host";
+  $("create-btn").disabled=true;$("create-btn").textContent="開房中…";
+  var attempts=0;
+  function attempt(){
+    attempts++;
+    roomCode=genCode();
+    peer=new Peer(PREFIX+roomCode.toLowerCase());
+    peer.on("open",function(){
+      myId="host";
+      H={players:[{id:"host",name:myName,token:myToken,score:0,online:true,ping:null,isHost:true}],
+         conns:{},deck:[],clip:null,correctIdx:-1,answerInBatch:false,batch1Songs:[],answerSeq:0,questionStartAt:0,answerDeadline:0,
+         phaseTimer:null,answerTimer:null,pingTimer:null};
+      hostNewGame(questionCount);
+      peer.on("connection",function(conn){
+        conn.on("data",function first(m){
+          if(m&&m.t==="join"){conn.off("data",first);hostAcceptGuest(conn,m);}
+        });
+      });
+      hostPingLoop();
+      $("create-btn").disabled=false;$("create-btn").textContent="開房間";
+      render();
+    });
+    peer.on("error",function(err){
+      if(err&&err.type==="unavailable-id"&&attempts<6){try{peer.destroy();}catch(e){}attempt();return;}
+      $("create-btn").disabled=false;$("create-btn").textContent="開房間";
+      showErr("home-err","開房失敗（"+(err&&err.type?err.type:"網絡問題")+"），請再試一次。");
+      role=null;
+    });
+  }
+  attempt();
+}
+
+/* GUEST */
+function joinRoom(){
+  var code=$("join-code").value.trim().toUpperCase();
+  var name=$("join-name").value.trim().slice(0,12);
+  hideErr("home-err");
+  if(code.length!==6){showErr("home-err","請輸入 6 位房號。");return;}
+  if(!name){showErr("home-err","請輸入你個名。");return;}
+  if(typeof Peer==="undefined"){showErr("home-err","連線元件載入唔到，請檢查網絡再 refresh。");return;}
+  unlockAudio();
+  myName=name;role="guest";roomCode=code;
+  $("join-btn").disabled=true;$("join-btn").textContent="連線中…";
+  peer=new Peer();
+  var settled=false;
+  function fail(msg){
+    if(settled)return;settled=true;
+    $("join-btn").disabled=false;$("join-btn").textContent="入房間";
+    showErr("home-err",msg);showScreen("home");role=null;
+    try{peer.destroy();}catch(e){}
+  }
+  peer.on("open",function(){
+    hostConn=peer.connect(PREFIX+code.toLowerCase(),{reliable:true});
+    var joinTimer=setTimeout(function(){fail("連唔到間房：房號可能打錯，或者房主已經離開。請核對房號再試。");},12000);
+    hostConn.on("open",function(){
+      try{hostConn.send({t:"join",name:myName,token:myToken});}catch(e){}
+    });
+    hostConn.on("data",function(msg){
+      if(!msg||!msg.t)return;
+      if(msg.t==="reject"){clearTimeout(joinTimer);fail(msg.reason||"入唔到房。");}
+      else if(msg.t==="welcome"){
+        clearTimeout(joinTimer);settled=true;myId=msg.yourId;
+        $("join-btn").disabled=false;$("join-btn").textContent="入房間";
+      }
+      else if(msg.t==="ping"){try{hostConn.send({t:"pong",ts:msg.ts});}catch(e){}}
+      else if(msg.t==="pings"){if(S&&Array.isArray(msg.players)){S.players=sanitizeState({players:msg.players}).players;if(S.phase==="lobby")render();}}
+      else if(msg.t==="state"){
+        S=sanitizeState(msg.state);if(!S)return;
+        if(msg.clip&&msg.playInMs!=null){
+          if(msg.resume){prepareClip(msg.clip);scheduleReplay(msg.playInMs);}
+          else scheduleQuestion(msg.clip,msg.playInMs,"第 "+(S.qIndex+1)+" 題");
+        }
+        render();
+      }
+    });
+    hostConn.on("close",function(){
+      if(!settled){clearTimeout(joinTimer);fail("連唔到間房：房號可能打錯，或者房主已經離開。");}
+      else{
+        stopPlayback();
+        showErr("lobby-err","同房主斷咗線（房主可能閂咗頁）。用返同一個名同房號重新入房，可以接返你個位同分數。");
+        showScreen("lobby");
+        $("lobby-code").textContent=roomCode;
+        $("lobby-sub").textContent="已斷線";
+        $("start-btn").style.display="none";$("host-warn").style.display="none";
+        $("lobby-hint").textContent="撳「離開房間」返主頁，再用同名入返同一房號。";
+        $("lobby-players").innerHTML="";
+      }
+    });
+    hostConn.on("error",function(){if(!settled){clearTimeout(joinTimer);fail("連線失敗，請檢查網絡再試。");}});
+  });
+  peer.on("error",function(err){
+    if(err&&err.type==="peer-unavailable")fail("搵唔到呢間房：房號打錯，或者房主未開房／已經離開。");
+    else fail("連線失敗（"+(err&&err.type?err.type:"網絡問題")+"），請再試一次。");
+  });
+}
+
+function sanitizeState(raw){
+  if(!raw||typeof raw!=="object")return null;
+  var phases={lobby:1,countdown:1,listening:1,answering:1,revealed:1,final:1};
+  var s={};
+  s.phase=phases[raw.phase]?raw.phase:"lobby";
+  s.qIndex=Math.max(0,Math.min(999,Math.round(num(raw.qIndex))));
+  s.total=Math.max(1,Math.min(999,Math.round(num(raw.total))||10));
+  s.badge=String(raw.badge||"華語金曲").slice(0,20);
+  s.batch=[0,1,2].indexOf(raw.batch)>=0?raw.batch:0;
+  s.options=Array.isArray(raw.options)?raw.options.slice(0,10).map(function(x){return Math.round(num(x));}):[];
+  s.locked=Array.isArray(raw.locked)?raw.locked.slice(0,12).map(String):[];
+  s.wrongOptions=Array.isArray(raw.wrongOptions)?raw.wrongOptions.slice(0,10).map(function(x){return Math.round(num(x));}):[];
+  s.buzzWinner=raw.buzzWinner?String(raw.buzzWinner):null;
+  s.buzzList=Array.isArray(raw.buzzList)?raw.buzzList.slice(0,12).map(function(z){
+    return {id:String(z&&z.id||""),name:String(z&&z.name||"").slice(0,12),ms:Math.max(0,num(z&&z.ms))};}):[];
+  s.answerRemainMs=raw.answerRemainMs==null?null:Math.max(0,Math.min(ANSWER_MS,num(raw.answerRemainMs)));
+  s.note=raw.note?String(raw.note).slice(0,80):null;
+  s.players=Array.isArray(raw.players)?raw.players.slice(0,12).map(function(p){
+    return {id:String(p&&p.id||""),name:String(p&&p.name||"").slice(0,12),
+      score:Math.round(num(p&&p.score)),online:!!(p&&p.online),
+      ping:(p&&p.ping!=null)?Math.max(0,num(p.ping)):null,isHost:!!(p&&p.isHost)};}):[];
+  if(raw.reveal&&typeof raw.reveal==="object"){
+    var yt=String(raw.reveal.youtube||"");
+    s.reveal={song:String(raw.reveal.song||"").slice(0,60),
+      cd:String(raw.reveal.cd||"").slice(0,80),
+      youtube:/^https:\/\/(youtu\.be|www\.youtube\.com)\//.test(yt)?yt:null,
+      correctIdx:Math.round(num(raw.reveal.correctIdx)),
+      winnerName:raw.reveal.winnerName?String(raw.reveal.winnerName).slice(0,12):null};
+  }else s.reveal=null;
+  return s;
+}
+function sendBuzz(){
+  if(!S||(S.phase!=="listening"&&S.phase!=="answering")||S.buzzWinner===myId||S.locked.indexOf(myId)>=0)return;
+  $("buzz-btn").disabled=true;
+  /* 自己部機即刻停歌，唔等房主確認；其他人就喺房主收到 request 廣播 answering 時停。
+     如果 request 冇被接受（例如已經鎖定）而狀態一直係 listening，就自動復播，唔好卡死喺停歌。 */
+  pauseForBuzz();
+  optimisticBuzzTimer=setTimeout(function(){
+    if(S&&S.phase==="listening"&&pausedForBuzz)resumePlayback();
+  },1500);
+  if(role==="host"){
+    var me=H.players[0];
+    var handicap=hostMedianOneWay();
+    if(handicap>0)setTimeout(function(){hostRegisterBuzz(me);},handicap);
+    else hostRegisterBuzz(me);
+  }else if(hostConn&&hostConn.open){
+    try{hostConn.send({t:"buzz"});}catch(e){}
+  }
+}
+function sendAnswer(idx){
+  if(!S||S.phase!=="answering"||S.buzzWinner!==myId)return;
+  Array.prototype.forEach.call($("options").children,function(b){b.disabled=true;});
+  if(role==="host")hostHandleAnswer(H.players[0],idx);
+  else if(hostConn&&hostConn.open){try{hostConn.send({t:"answer",idx:idx});}catch(e){}}
+}
+$("create-btn").onclick=createRoom;
+$("sound-btn").onclick=soundTest;
+$("join-btn").onclick=joinRoom;
+$("buzz-btn").onclick=sendBuzz;
+document.addEventListener("keydown",function(e){
+  if(e.code==="Space"&&S&&S.phase==="listening"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+    e.preventDefault();sendBuzz();
+  }
+});
+$("start-btn").onclick=function(){
+  if(role!=="host"||!H)return;
+  unlockAudio();
+  S.qIndex=0;hostStartQuestion();
+};
+$("next-btn").onclick=function(){
+  if(role!=="host")return;
+  if(S.qIndex+1>=S.total){S.phase="final";syncPlayers();hostBroadcast();}
+  else{S.qIndex++;hostStartQuestion();}
+};
+$("replay-btn").onclick=function(){
+  if(role!=="host"||S.phase!=="listening")return;
+  H.questionStartAt=performance.now()+700;
+  hostBroadcast({clip:clipMsg(),playInMs:700,resume:true});
+  scheduleReplay(700);
+};
+$("giveup-btn").onclick=function(){if(role==="host")hostReveal(null);};
+$("skip-btn").onclick=function(){hostSkipQuestion();};
+$("again-btn").onclick=function(){
+  if(role!=="host")return;
+  hostNewGame(S.total);
+  hostBroadcast();
+};
+function leaveRoom(){
+  try{if(peer)peer.destroy();}catch(e){}
+  peer=null;hostConn=null;role=null;S=null;H=null;myId=null;
+  stopPlayback();clearInterval(countTimer);
+  $("countdown").classList.remove("on");
+  hideErr("home-err");hideErr("lobby-err");
+  showScreen("home");
+}
+$("leave-btn").onclick=leaveRoom;
+$("final-leave-btn").onclick=leaveRoom;
+window.addEventListener("beforeunload",function(e){
+  if(S&&(S.phase==="countdown"||S.phase==="listening"||S.phase==="answering")){e.preventDefault();e.returnValue=role==="host"?"你係房主，離開會即刻完結間房。":"離開會退出呢局。";}
+});
+try{
+  var m=/[?&]room=([A-Za-z0-9]{6})/.exec(location.search);
+  if(m)$("join-code").value=m[1].toUpperCase();
+}catch(e){}
+</script>
+</body>
+</html>
