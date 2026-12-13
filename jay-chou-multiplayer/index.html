@@ -14,7 +14,7 @@
 <title>周杰倫估歌大賽 · 多人房間版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
-<script src="assets/peerjs.min.js?v=20261214-897"></script>
+<script src="assets/peerjs.min.js?v=20261214-5050"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#070b1d;--panel:#111936;--panel2:#18224a;--line:#2c3a73;--ink:#fff;--dim:#aebadd;--gold:#ffd166;--red:#e63946;--green:#06d6a0;--blue:#4cc9f0}
@@ -138,7 +138,7 @@ input#join-code{text-transform:uppercase;letter-spacing:.35em;text-align:center;
  <section class="screen center on" id="home">
   <div class="kicker">897 段片段 · 196 首歌</div>
   <h1>周杰倫<span class="gold">估歌</span>大賽</h1>
-  <p class="sub">每人用自己部手機入同一間房搶答。播歌期間唔出選項，靠耳仔聽；搶中之後先出第 1 批：9 首歌＋「以上皆非，換另一批」，<b>10 秒</b>內揀。答案有 80% 喺第 1 批、20% 喺第 2 批；啱揀「以上皆非」會出第 2 批 10 首歌，再俾 10 秒，揀錯「以上皆非」就當答錯鎖定。</p>
+  <p class="sub">每人用自己部手機入同一間房搶答。播歌期間唔出選項，靠耳仔聽；搶中之後先出第 1 批：9 首歌＋「以上皆非，換另一批」，<b>10 秒</b>內揀。答案有 50% 喺第 1 批、50% 喺第 2 批；啱揀「以上皆非」會出第 2 批 10 首歌，再俾 10 秒，揀錯「以上皆非」就當答錯鎖定。</p>
   <div class="err" id="home-err"></div>
   <div class="card">
    <h2>開房（房主）</h2>
@@ -268,9 +268,9 @@ function makeDistractors(c,count,exclude){
   return picks;
 }
 /* 第 1 批：9 首歌 + 第 10 項「以上皆非，換另一批」。
-   80% 正確答案喺嗰 9 首入面，20% 唔喺度、要去第 2 批先有。 */
+   50% 正確答案喺嗰 9 首入面，50% 唔喺度、要去第 2 批先有。 */
 function makeBatch1(c){
-  var inBatch=Math.random()<0.8;
+  var inBatch=Math.random()<0.5;
   var songs=inBatch
     ? shuffle(makeDistractors(c,8,[]).concat([c.song]))
     : shuffle(makeDistractors(c,9,[]));
@@ -308,7 +308,7 @@ function unlockAudio(){try{audio.muted=true;var p=audio.play();if(p&&p.catch)p.c
   $("count-seg").appendChild(b);
 });
 
-function spriteFile(s){return "assets/sprite-"+(s<10?"0":"")+s+".mp3?v=20261214-897";}
+function spriteFile(s){return "assets/sprite-"+(s<10?"0":"")+s+".mp3?v=20261214-5050";}
 function prepareClip(clip){
   curClip=clip;clipStart=num(clip.o);clipDur=num(clip.d);clipEnd=clipStart+clipDur;wantPlay=false;pausedForBuzz=false;
   clearTimeout(endGuard);clearTimeout(optimisticBuzzTimer);audio.pause();audio.muted=false;audio.volume=1;
@@ -614,7 +614,7 @@ function hostRegisterBuzz(player){
   S.buzzList.sort(function(a,b){return a.ms-b.ms;});
   if(S.phase==="listening"){
     S.phase="answering";S.buzzWinner=player.id;
-    /* 判定贏家先生成全新第 1 批（每次再搶都重新擲 80/20），全房一齊見到 */
+    /* 判定贏家先生成全新第 1 批（每次再搶都重新擲 50/50），全房一齊見到 */
     var b1=makeBatch1(H.clip);
     S.batch=1;S.options=b1.options;S.wrongOptions=[];
     H.correctIdx=b1.correctIdx;H.answerInBatch=b1.inBatch;H.batch1Songs=b1.songs;
