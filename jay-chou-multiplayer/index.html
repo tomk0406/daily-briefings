@@ -2,6 +2,9 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#070b1d">
@@ -11,7 +14,7 @@
 <title>周杰倫估歌大賽 · 多人房間版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
-<script src="assets/peerjs.min.js"></script>
+<script src="assets/peerjs.min.js?v=20261214-897"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#070b1d;--panel:#111936;--panel2:#18224a;--line:#2c3a73;--ink:#fff;--dim:#aebadd;--gold:#ffd166;--red:#e63946;--green:#06d6a0;--blue:#4cc9f0}
@@ -153,7 +156,7 @@ input#join-code{text-transform:uppercase;letter-spacing:.35em;text-align:center;
    <input type="text" id="join-name" maxlength="12" placeholder="例如：小華" autocomplete="off">
    <button class="big-btn btn-green" id="join-btn">入房間</button>
   </div>
-  <p class="hint">唔使開帳號。房主部機係主機，成場都要開住呢頁唔好閂；房主離開，間房就會完。</p>
+  <p class="hint">唔使開帳號。房主部機係主機，成場都要開住呢頁唔好閂；房主離開，間房就會完。<br>版本 2026-12-14 · 897 段 · 題數 10／20／30／50（見到 5／10／15／20 即係舊版，請重新整理頁面）</p>
  </section>
 
  <section class="screen center" id="lobby">
@@ -305,7 +308,7 @@ function unlockAudio(){try{audio.muted=true;var p=audio.play();if(p&&p.catch)p.c
   $("count-seg").appendChild(b);
 });
 
-function spriteFile(s){return "assets/sprite-"+(s<10?"0":"")+s+".mp3";}
+function spriteFile(s){return "assets/sprite-"+(s<10?"0":"")+s+".mp3?v=20261214-897";}
 function prepareClip(clip){
   curClip=clip;clipStart=num(clip.o);clipDur=num(clip.d);clipEnd=clipStart+clipDur;wantPlay=false;pausedForBuzz=false;
   clearTimeout(endGuard);clearTimeout(optimisticBuzzTimer);audio.pause();audio.muted=false;audio.volume=1;
