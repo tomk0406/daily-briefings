@@ -209,19 +209,47 @@ var MAX_PLAYERS=12, ANSWER_MS=5000;
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function baseTitle(t){return t.replace(/\s*\(.*?\)\s*/g,"").replace(/Remix.*$/,"").trim();}
+function titleLen(t){return baseTitle(t).replace(/\s+/g,"").length;}
 function makeOptions(c){
-  var ansBase=baseTitle(c.song), seen={}, pool=[];
+  // 干擾項分層抽：同專輯 4-5 首（優先同字數）→ 同字數＋年份±2 → 年份±4／字數±1 → 隨機補
+  var ansBase=baseTitle(c.song), ansLen=titleLen(c.song), seen={}, cand=[];
   DATA.clips.forEach(function(x){
-    var b=baseTitle(x.song);
-    if(b===ansBase||seen[x.song])return; seen[x.song]=1;
-    var score=Math.random()*2;
-    if(x.cd===c.cd)score+=6;
-    if(Math.abs((x.year||0)-(c.year||0))<=2)score+=2.5;
-    score+=Math.max(0,3-Math.abs(x.song.length-c.song.length));
-    pool.push({song:x.song,score:score});
+    if(baseTitle(x.song)===ansBase||seen[x.song])return; seen[x.song]=1;
+    cand.push(x);
   });
-  pool.sort(function(a,b){return b.score-a.score;});
-  var picks=shuffle(pool.slice(0,28)).slice(0,9).map(function(p){return p.song;});
+  var picks=[], used={};
+  function take(list,limit){
+    for(var i=0;i<list.length&&picks.length<9&&limit>0;i++){
+      if(used[list[i].song])continue;
+      used[list[i].song]=1; picks.push(list[i].song); limit--;
+    }
+  }
+  function lenDiff(x){return Math.abs(titleLen(x.song)-ansLen);}
+  function yearDiff(x){return Math.abs((x.year||0)-(c.year||0));}
+  // 第一層：同一個專輯，拎 4-5 首；同字數排先，其次字數差 1，層內隨機
+  var album=shuffle(cand.filter(function(x){return x.cd===c.cd;}));
+  album.sort(function(a,b){
+    var ra=lenDiff(a)===0?0:(lenDiff(a)===1?1:2), rb=lenDiff(b)===0?0:(lenDiff(b)===1?1:2);
+    return ra-rb;
+  });
+  take(album,Math.random()<0.5?5:4);
+  // 之後唔再拎同專輯，免得成版都係同一隻碟
+  var rest=cand.filter(function(x){return x.cd!==c.cd;});
+  // 第二層：歌名字數一樣，而且年份相差 2 年內
+  take(shuffle(rest.filter(function(x){return lenDiff(x)===0&&yearDiff(x)<=2;})),9);
+  // 第三層：年份相差 4 年內，或者字數相差 1；兩樣都中排先，層內加隨機
+  var tier3=rest.filter(function(x){return yearDiff(x)<=4||lenDiff(x)<=1;})
+    .map(function(x){
+      var score=Math.random();
+      score+=lenDiff(x)===0?3:(lenDiff(x)===1?2:0);
+      score+=yearDiff(x)<=2?3:(yearDiff(x)<=4?2:0);
+      return {x:x,score:score};
+    })
+    .sort(function(a,b){return b.score-a.score;})
+    .map(function(p){return p.x;});
+  take(tier3,9);
+  // 仲唔夠先隨機補齊（包括剩低嘅同專輯歌）
+  take(shuffle(cand.slice()),9);
   return shuffle(picks.concat([c.song]));
 }
 var myToken="";
