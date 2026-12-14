@@ -14,7 +14,7 @@
 <title>華語金曲估歌大賽 · 多人房間版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
-<script src="assets/peerjs.min.js?v=20261214-seg15"></script>
+<script src="assets/peerjs.min.js?v=20261214-fix2"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#070b1d;--panel:#111936;--panel2:#18224a;--line:#2c3a73;--ink:#fff;--dim:#aebadd;--gold:#ffd166;--red:#e63946;--green:#06d6a0;--blue:#4cc9f0}
@@ -85,10 +85,10 @@ input#join-code{text-transform:uppercase;letter-spacing:.35em;text-align:center;
 #buzz-btn:active{transform:scale(.96)}
 #buzz-btn:disabled{background:#3a4166;border-color:#565f8f;box-shadow:none;color:#9aa3c7;cursor:default;transform:none}
 #buzz-note{color:var(--dim);font-weight:700;font-size:13px;text-align:center;line-height:1.5}
-#options{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);gap:8px;min-height:0}
+#options{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(5,minmax(0,1fr));gap:7px;min-height:0;min-width:0}
 .opt{display:flex;align-items:center;gap:10px;background:var(--panel);border:2px solid var(--line);border-radius:13px;
- padding:8px 13px;font-size:clamp(16px,3.2vw,23px);font-weight:900;text-align:left;min-height:44px}
-.opt .letter{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--dim)}
+ padding:6px 10px;font-size:clamp(14px,2.6dvh,21px);font-weight:900;text-align:left;min-height:0;overflow:hidden;line-height:1.2}
+.opt .letter{flex:none;width:27px;height:27px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--dim)}
 .opt:disabled{cursor:default;opacity:.92}
 .opt.pickable{border-color:var(--gold)}
 .opt.wrong{background:#3d0f18;border-color:var(--red);opacity:.55;text-decoration:line-through}
@@ -96,6 +96,10 @@ input#join-code{text-transform:uppercase;letter-spacing:.35em;text-align:center;
 .opt.none{border-style:dashed;border-color:var(--gold);color:var(--gold);background:#2a2305}
 .opt.none .letter{border-color:var(--gold);color:var(--gold)}
 .opt.none.wrong{background:#3d0f18;border-color:var(--red);color:#ffb3ba}
+.opt.correct{background:#053b2c!important;border-color:var(--green)!important;color:var(--ink)!important}
+.opt.reveal-neutral{border-style:solid;border-color:var(--line);color:var(--dim);background:var(--panel)}
+.opt.reveal-neutral .letter{border-color:var(--line);color:var(--dim)}
+.opt .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0}
 #options .placeholder{grid-column:1/-1;grid-row:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
  background:var(--panel);border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;min-height:0}
 #options .placeholder .note{font-size:clamp(38px,7vw,64px);color:var(--gold);line-height:1;font-weight:900}
@@ -128,9 +132,24 @@ input#join-code{text-transform:uppercase;letter-spacing:.35em;text-align:center;
 #yt-cover .yt-note{font-size:44px;color:var(--gold);font-weight:900;line-height:1}
 #yt-state{font-weight:900;font-size:14px;color:var(--dim);line-height:1.5}
 #yt-wrap.revealed #yt-cover{display:none}
-@media (orientation:landscape) and (max-height:560px){ #yt-wrap{width:180px} }
+#sound-status{font-weight:900;font-size:14px;color:var(--gold);line-height:1.4;max-width:46vw}
+#game.answering #buzz-col,#game.revealed #buzz-col{display:none}
+#game.answering #scoreboard,#game.revealed #scoreboard{flex-wrap:nowrap;overflow:hidden}
+#game.answering .chip,#game.revealed .chip{flex:1 1 0;min-width:0;padding:3px 5px}
+#game.answering .chip .sc,#game.revealed .chip .sc{font-size:16px;display:inline;margin-left:5px}
+#game.answering .chip .nm,#game.revealed .chip .nm{display:inline;font-size:13px}
+#game.answering .chip .pg,#game.revealed .chip .pg{display:none}
+#game.answering #status,#game.revealed #status{font-size:clamp(15px,2.6dvh,20px);min-height:0}
+#game.answering #timer-num{font-size:28px;min-width:36px}
+#game.answering #buzz-panel,#game.revealed #buzz-panel{max-height:44px;overflow:hidden;padding:5px 10px;font-size:13px}
+#game.answering #host-bar button,#game.revealed #host-bar button{padding:7px;min-height:38px;font-size:14px}
+#game.revealed #reveal{padding:7px}
+#game.revealed #reveal .song{font-size:clamp(20px,4dvh,30px)}
+body.compact-sound #yt-wrap{width:84px}
+body.compact-sound #sound-btn{padding:8px 11px;min-height:40px;font-size:14px}
+@media (orientation:landscape) and (max-height:560px){ #yt-wrap{width:180px} body.compact-sound #yt-wrap{width:72px} }
 @media (orientation:landscape) and (max-height:560px){
- #options{grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr}
+ #options{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
  #buzz-col{flex-basis:19%}#buzz-btn{width:min(150px,30vh);font-size:30px}
  .chip .sc{font-size:17px}#status{font-size:18px}#timer-num{font-size:30px}
 }
@@ -139,6 +158,17 @@ input#join-code{text-transform:uppercase;letter-spacing:.35em;text-align:center;
  #buzz-col{flex:none;flex-direction:row;justify-content:center}
  #buzz-btn{width:128px;font-size:30px}
  #buzz-note{max-width:150px;text-align:left}
+}
+@media (orientation:landscape) and (max-height:560px){
+ body.compact-sound #app{padding:6px 8px;gap:4px}
+ body.compact-sound #progress-bg,body.compact-sound #buzz-panel,body.compact-sound #sound-status{display:none}
+ body.compact-sound #q-label{font-size:15px}body.compact-sound .badge{font-size:12px;padding:1px 8px}
+ body.compact-sound #status{font-size:16px}body.compact-sound #timer-num{font-size:22px;min-width:28px}
+ body.compact-sound #timer-bar-bg{height:9px}
+ body.compact-sound #host-bar button{min-height:30px;padding:4px;font-size:12px}
+ body.compact-sound #yt-wrap{width:56px}body.compact-sound #sound-btn{min-height:32px;padding:5px 8px;font-size:12px}
+ body.compact-sound .opt{font-size:clamp(12px,3.4dvh,16px);padding:4px 7px;gap:6px}
+ body.compact-sound .opt .letter{width:21px;height:21px;font-size:12px}
 }
 </style>
 </head>
@@ -166,7 +196,7 @@ input#join-code{text-transform:uppercase;letter-spacing:.35em;text-align:center;
    <button class="big-btn btn-green" id="join-btn">入房間</button>
   </div>
   <p class="hint" id="failed-home"></p>
-  <p class="hint">唔使開帳號。房主部機係主機，成場都要開住呢頁唔好閂；房主離開，間房就會完。<br>版本 2026-12-14 15秒片段版 · 140 首歌 · 題數 10／20／30／50 · 每首只播經典位 15 秒片段，唔播全首<br>YouTube 廣告由 YouTube 控制，本頁唔會擋廣告；想無廣告請用 YouTube Premium 登入或擋廣告瀏覽器。片段計時由首歌播到經典位先開始，廣告唔會食咗嗰 15 秒。</p>
+  <p class="hint">唔使開帳號。房主部機係主機，成場都要開住呢頁唔好閂；房主離開，間房就會完。<br>版本 2026-12-14 修復版2 · 15秒片段版 · 140 首歌 · 題數 10／20／30／50 · 每首只播經典位 15 秒片段，唔播全首<br>YouTube 廣告由 YouTube 控制，本頁唔會擋廣告；想無廣告請用 YouTube Premium 登入或擋廣告瀏覽器。片段計時由首歌播到經典位先開始，廣告唔會食咗嗰 15 秒。</p>
  </section>
 
  <section class="screen center" id="lobby">
@@ -177,7 +207,7 @@ input#join-code{text-transform:uppercase;letter-spacing:.35em;text-align:center;
   <div class="plist" id="lobby-players"></div>
   <button class="big-btn btn-green" id="start-btn" style="width:min(520px,100%);display:none">開始遊戲</button>
   <p class="hint" id="lobby-hint"></p>
-  <p class="hint">版本 2026-12-14 15秒片段版 · 每首只播 15 秒片段<br>YouTube 廣告由 YouTube 控制，請用 YouTube Premium 登入或擋廣告瀏覽器；片段計時由首歌播到經典位先開始，廣告唔會食咗嗰 15 秒。</p>
+  <p class="hint">版本 2026-12-14 修復版2 · 15秒片段版 · 每首只播 15 秒片段<br>YouTube 廣告由 YouTube 控制，請用 YouTube Premium 登入或擋廣告瀏覽器；片段計時由首歌播到經典位先開始，廣告唔會食咗嗰 15 秒。</p>
   <p class="hint" id="failed-lobby"></p>
   <p class="warn" id="host-warn" style="display:none">⚠ 你係房主：成場遊戲唔好閂呢頁、唔好 refresh，唔係間房會即刻完。</p>
   <button class="big-btn" id="leave-btn" style="width:min(520px,100%);background:var(--panel2);border:2px solid var(--line)">離開房間</button>
@@ -218,7 +248,7 @@ input#join-code{text-transform:uppercase;letter-spacing:.35em;text-align:center;
   <p class="hint" id="final-hint"></p>
   <button class="big-btn" id="final-leave-btn" style="width:min(520px,100%);background:var(--panel2);border:2px solid var(--line)">離開房間</button>
  </section>
- <div id="sound-bar"><div id="yt-wrap"><div id="yt-player"></div><div id="yt-cover"><div class="yt-note">♪</div><div id="yt-state">華語金曲估歌大賽</div></div></div><button id="sound-btn" type="button">🔊 開聲測試</button></div>
+ <div id="sound-bar"><div id="yt-wrap"><div id="yt-player"></div><div id="yt-cover"><div class="yt-note">♪</div><div id="yt-state">華語金曲估歌大賽</div></div></div><button id="sound-btn" type="button">🔊 開聲測試</button><span id="sound-status" aria-live="polite"></span></div>
 </div>
 
 <div id="countdown"><div id="count-num">3</div><div id="count-txt">準備聽歌…</div></div>
@@ -340,6 +370,7 @@ function updateFailedUI(){
   ["failed-home","failed-lobby"].forEach(function(id){var e=$(id);if(e)e.textContent=txt;});
 }
 function onEmbedError(code){
+  if(soundTesting){stopSoundTest("⚠ YouTube 試音失敗（錯誤 "+(code==null?"?":code)+"）；beep 有聲即部機正常，係 YouTube／網絡問題");return;}
   var st=$("yt-state");if(st)st.textContent="呢首喺你部機播唔到";
   if(role==="host"){
     if(S&&(S.phase==="countdown"||S.phase==="listening"))hostAutoSkip("player-error-"+(code==null?"unknown":code));
@@ -361,19 +392,63 @@ function unlockAudio(){
   ensurePlayer();
   ytCall("unMute");ytCall("setVolume",100);
 }
-var soundTesting=false, soundTestTimer=null;
+var soundTesting=false, soundTestTimer=null, soundTestPoll=null, audioCtx=null;
+var TEST_SONG_ID=81; /* 海闊天空：試音用，唔入題庫 */
+function setSoundStatus(txt){var e=$("sound-status");if(e)e.textContent=txt;$("yt-state").textContent=txt;}
+function beepTest(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    if(!audioCtx)audioCtx=new AC();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type="sine";o.frequency.value=880;g.gain.value=0.18;
+    o.connect(g);g.connect(audioCtx.destination);
+    o.start();g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.55);
+    o.stop(audioCtx.currentTime+0.6);return true;
+  }catch(e){return false;}
+}
+function stopSoundTest(msg){
+  soundTesting=false;clearTimeout(soundTestTimer);clearInterval(soundTestPoll);
+  ytCall("pauseVideo");$("sound-btn").textContent="🔊 開聲測試";
+  if(msg)setSoundStatus(msg);
+}
 function soundTest(){
+  /* 即刻有反應：先 beep 分清部機有冇聲，再試 YouTube */
+  if(S&&(S.phase==="countdown"||S.phase==="listening"||S.phase==="answering")){
+    setSoundStatus("遊戲進行中，唔做試音");return;}
+  if(soundTesting){stopSoundTest("試音已停止");return;}
+  soundTesting=true;
+  $("sound-btn").textContent="⏹ 停止測試";
+  var beeped=beepTest();
+  setSoundStatus(beeped?"🔔 聽到 beep？跟住試 YouTube 歌聲…載入中":"載入中…（beep 唔到，檢查靜音掣）");
   unlockAudio();
-  if(S&&(S.phase==="countdown"||S.phase==="listening"||S.phase==="answering"))return;
-  if(soundTesting){soundTesting=false;clearTimeout(soundTestTimer);ytCall("pauseVideo");
-    $("sound-btn").textContent="🔊 開聲測試";return;}
-  if(!ytReady){$("yt-state").textContent="播放器載入緊，等一陣再撳";setTimeout(soundTest,600);return;}
-  var t=DATA.songs[0];
-  ytCall("loadVideoById",{videoId:t.v,startSeconds:0});
-  playWithSound();
-  soundTesting=true;$("sound-btn").textContent="⏹ 停止測試";
-  $("yt-state").textContent="聽唔聽到聲？聽唔到檢查手機音量／靜音掣";
-  soundTestTimer=setTimeout(function(){if(soundTesting)soundTest();},10000);
+  var tries=0;
+  clearInterval(soundTestPoll);
+  soundTestPoll=setInterval(function(){
+    if(!soundTesting){clearInterval(soundTestPoll);return;}
+    tries++;
+    if(ytReady){
+      clearInterval(soundTestPoll);
+      var t=null;DATA.songs.forEach(function(x){if(x.id===TEST_SONG_ID)t=x;});
+      if(!t)t=DATA.songs[0];
+      ytCall("loadVideoById",{videoId:t.v,startSeconds:t.s||0});
+      playWithSound();
+      setSoundStatus("▶ 播放中：聽唔聽到歌聲？聽到 beep 但聽唔到歌＝YouTube／網絡問題");
+      var checks=0;
+      soundTestPoll=setInterval(function(){
+        if(!soundTesting){clearInterval(soundTestPoll);return;}
+        checks++;
+        if(lastPlayerState===1){setSoundStatus("✅ 播放中：有歌聲就正常；無聲檢查音量／靜音掣");clearInterval(soundTestPoll);}
+        else if(checks>=16){setSoundStatus("⚠ YouTube 未開始播（可能廣告／網絡／被擋）；beep 有聲即部機正常");clearInterval(soundTestPoll);}
+        else playWithSound();
+      },500);
+    }else if(tries>=20){
+      clearInterval(soundTestPoll);
+      setSoundStatus("⚠ YouTube 播放器載入唔到（網絡／擋廣告擋咗）；beep 有聲即部機正常");
+    }
+  },400);
+  clearTimeout(soundTestTimer);
+  soundTestTimer=setTimeout(function(){if(soundTesting)stopSoundTest("試音完");},15000);
 }
 [10,20,30,50].forEach(function(n){
   var b=document.createElement("button");b.type="button";b.textContent=n+" 題";
@@ -496,6 +571,8 @@ function render(){
   if(S.phase==="lobby"){stopPlayback();renderLobby();showScreen("lobby");return;}
   if(S.phase==="final"){stopPlayback();renderFinal();showScreen("final");return;}
   showScreen("game");
+  $("game").className="screen on "+S.phase;
+  document.body.classList.toggle("compact-sound",S.phase==="answering"||S.phase==="revealed");
   $("q-label").textContent="第 "+(S.qIndex+1)+" / "+S.total+" 題";
   $("level-badge").textContent=S.badge||"華語金曲";
   $("room-tag").textContent="房號 "+roomCode;
@@ -545,7 +622,11 @@ function render(){
   (S.options||[]).forEach(function(optId,i){
     var name=(optId===0)?NONE_LABEL:songLabel(optId);
     var b=document.createElement("button");b.type="button";b.className="opt";
-    if(S.batch===1&&i===NONE_IDX)b.classList.add("none");
+    if(S.batch===1&&i===NONE_IDX){
+      /* 揭曉時「以上皆非」唔好橙色 highlight：除非玩家真係揀錯佢（wrong 紅色），一律中性 */
+      if(S.phase==="revealed"&&S.wrongOptions.indexOf(i)<0)b.classList.add("reveal-neutral");
+      else b.classList.add("none");
+    }
     if(S.wrongOptions.indexOf(i)>=0)b.classList.add("wrong");
     if(S.phase==="revealed"&&S.reveal&&i===S.reveal.correctIdx)b.classList.add("correct");
     if(iAmWinner&&S.wrongOptions.indexOf(i)<0)b.classList.add("pickable");
@@ -678,7 +759,7 @@ function hostAutoSkip(reason){
   hostSkipQuestion();
 }
 function hostNewGame(total){
-  H.deck=shuffle(DATA.songs.slice());
+  H.deck=shuffle(DATA.songs.filter(function(x){return x.id!==TEST_SONG_ID;}));
   H.players.forEach(function(p){p.score=0;});
   S={phase:"lobby",qIndex:0,total:total,badge:"華語金曲",options:[],batch:0,locked:[],wrongOptions:[],
      buzzWinner:null,buzzList:[],answerRemainMs:null,reveal:null,players:publicPlayers()};
