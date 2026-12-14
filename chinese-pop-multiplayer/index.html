@@ -14,7 +14,7 @@
 <title>華語金曲估歌大賽 · 多人房間版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
-<script src="assets/peerjs.min.js?v=20261214-cp1"></script>
+<script src="assets/peerjs.min.js?v=20261214-seg15"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#070b1d;--panel:#111936;--panel2:#18224a;--line:#2c3a73;--ink:#fff;--dim:#aebadd;--gold:#ffd166;--red:#e63946;--green:#06d6a0;--blue:#4cc9f0}
@@ -165,7 +165,8 @@ input#join-code{text-transform:uppercase;letter-spacing:.35em;text-align:center;
    <input type="text" id="join-name" maxlength="12" placeholder="例如：小華" autocomplete="off">
    <button class="big-btn btn-green" id="join-btn">入房間</button>
   </div>
-  <p class="hint">唔使開帳號。房主部機係主機，成場都要開住呢頁唔好閂；房主離開，間房就會完。<br>版本 2026-12-14 · 140 首歌 · 題數 10／20／30／50 · 每部手機各自播歌，請開聲</p>
+  <p class="hint" id="failed-home"></p>
+  <p class="hint">唔使開帳號。房主部機係主機，成場都要開住呢頁唔好閂；房主離開，間房就會完。<br>版本 2026-12-14 15秒片段版 · 140 首歌 · 題數 10／20／30／50 · 每首只播經典位 15 秒片段，唔播全首<br>YouTube 廣告由 YouTube 控制，本頁唔會擋廣告；想無廣告請用 YouTube Premium 登入或擋廣告瀏覽器。片段計時由首歌播到經典位先開始，廣告唔會食咗嗰 15 秒。</p>
  </section>
 
  <section class="screen center" id="lobby">
@@ -176,6 +177,8 @@ input#join-code{text-transform:uppercase;letter-spacing:.35em;text-align:center;
   <div class="plist" id="lobby-players"></div>
   <button class="big-btn btn-green" id="start-btn" style="width:min(520px,100%);display:none">開始遊戲</button>
   <p class="hint" id="lobby-hint"></p>
+  <p class="hint">版本 2026-12-14 15秒片段版 · 每首只播 15 秒片段<br>YouTube 廣告由 YouTube 控制，請用 YouTube Premium 登入或擋廣告瀏覽器；片段計時由首歌播到經典位先開始，廣告唔會食咗嗰 15 秒。</p>
+  <p class="hint" id="failed-lobby"></p>
   <p class="warn" id="host-warn" style="display:none">⚠ 你係房主：成場遊戲唔好閂呢頁、唔好 refresh，唔係間房會即刻完。</p>
   <button class="big-btn" id="leave-btn" style="width:min(520px,100%);background:var(--panel2);border:2px solid var(--line)">離開房間</button>
  </section>
@@ -193,14 +196,14 @@ input#join-code{text-transform:uppercase;letter-spacing:.35em;text-align:center;
   <div id="mid">
    <div id="buzz-col">
     <button id="buzz-btn" disabled>搶答</button>
-    <div id="buzz-note">聽到知答案即撳！<br>搶答後先出選項 · 10 秒作答<br>以房主部機收到嘅先後為準</div>
+    <div id="buzz-note">每首只播 15 秒片段，播完都可搶答<br>搶答後先出選項 · 10 秒作答<br>以房主部機收到嘅先後為準</div>
    </div>
    <div id="options"></div>
   </div>
   <div id="buzz-panel"></div>
   <div id="reveal"><div class="song"></div><div class="cd"></div><a target="_blank" rel="noopener" style="display:none">▶ YouTube 聽原曲</a></div>
   <div id="host-bar">
-   <button id="replay-btn">↻ 全房重播</button>
+   <button id="replay-btn">↻ 重播片段（房主）</button>
    <button id="giveup-btn">放棄呢題</button>
    <button id="skip-btn">跳過呢題（播唔到）</button>
    <button id="next-btn" class="primary" style="display:none">下一題 →</button>
@@ -228,7 +231,7 @@ var DATA=JSON.parse(decodeURIComponent(escape(atob("eyJzb25ncyI6W3siaWQiOjEsInQi
 var $=function(id){return document.getElementById(id);};
 var COLORS=["#ffd166","#06d6a0","#4cc9f0","#f72585","#ff9e00","#b388ff","#80ed99","#ff6b6b","#64dfdf","#f9c74f","#90be6d","#f3722c"];
 var PREFIX="cp-quiz-";
-var MAX_PLAYERS=12, ANSWER_MS=10000;
+var MAX_PLAYERS=12, ANSWER_MS=10000, SEGMENT_SEC=15;
 var NONE_LABEL="以上皆非，換另一批", NONE_IDX=9;
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function num(v){var n=Number(v);return isFinite(n)?n:0;}
@@ -299,6 +302,7 @@ var S=null;
 var ytPlayer=null, ytReady=false, ytError=false, ytWanted=false;
 var curClip=null, clipStart=0, wantPlay=false, playTimer=null, countTimer=null, answerTick=null;
 var pausedForBuzz=false, optimisticBuzzTimer=null, progressTimer=null;
+var segmentEnded=false, lastPlayerState=-1, playingSeen=false, hostWatchdog=null, autoSkipStreak=0;
 function ytCall(fn){try{if(ytPlayer&&ytReady&&ytPlayer[fn])return ytPlayer[fn].apply(ytPlayer,[].slice.call(arguments,1));}catch(e){}return null;}
 function showScreen(id){["home","lobby","game","final"].forEach(function(s){$(s).classList.toggle("on",s===id);});}
 function showErr(id,msg){var e=$(id);e.textContent=msg;e.classList.add("on");}
@@ -311,7 +315,8 @@ function ensurePlayer(){
       playerVars:{autoplay:0,controls:0,disablekb:1,fs:0,modestbranding:1,rel:0,playsinline:1,iv_load_policy:3},
       events:{
         onReady:function(){ytReady=true;if(curClip)cueClip();if(wantPlay)startPlayback();},
-        onError:function(){ytError=true;onEmbedError();}
+        onStateChange:function(e){lastPlayerState=e.data;if(e.data===1)playingSeen=true;},
+        onError:function(e){ytError=true;onEmbedError(e&&e.data);}
       }});
   }catch(e){ytError=true;}
 }
@@ -320,10 +325,30 @@ function playWithSound(){
   /* 明確開聲：唔用 mute 參數，每次播放都 unMute + 音量 100 */
   ytCall("unMute");ytCall("setVolume",100);ytCall("playVideo");
 }
-function onEmbedError(){
+function failedSongs(){try{return JSON.parse(localStorage.getItem("cpq-failed-songs")||"[]");}catch(e){return[];}}
+function recordFailed(clip,error){
+  if(!clip)return;
+  var list=failedSongs().filter(function(x){return x.id!==clip.id;});
+  var song=SONG_BY_ID[clip.id];
+  list.push({id:clip.id,title:song?song.t:("id "+clip.id),error:String(error),ts:Date.now()});
+  try{localStorage.setItem("cpq-failed-songs",JSON.stringify(list.slice(-50)));}catch(e){}
+  updateFailedUI();
+}
+function updateFailedUI(){
+  var list=failedSongs();
+  var txt=list.length?("⚠ 呢部機記錄咗 "+list.length+" 首播唔到（會自動跳過換題）："+list.map(function(x){return "《"+x.title+"》";}).join("、")):"";
+  ["failed-home","failed-lobby"].forEach(function(id){var e=$(id);if(e)e.textContent=txt;});
+}
+function onEmbedError(code){
   var st=$("yt-state");if(st)st.textContent="呢首喺你部機播唔到";
-  if(role==="host"){var b=$("skip-btn");if(b)b.style.display="";}
-  else if(hostConn&&hostConn.open){try{hostConn.send({t:"embed-error"});}catch(e){}}
+  if(role==="host"){
+    if(S&&(S.phase==="countdown"||S.phase==="listening"))hostAutoSkip("player-error-"+(code==null?"unknown":code));
+  }
+  else if(hostConn&&hostConn.open){
+    if(S)S.note="你部機播唔到呢首，已通知房主；房主會決定跳唔跳題。";
+    try{hostConn.send({t:"embed-error"});}catch(e){}
+    render();
+  }
 }
 function validVideoId(v){return typeof v==="string"&&/^[A-Za-z0-9_-]{11}$/.test(v);}
 function cueClip(){
@@ -361,7 +386,7 @@ function soundTest(){
 function prepareClip(clip){
   if(!clip||!validVideoId(clip.v))return;
   curClip={id:Math.round(num(clip.id)),v:clip.v,s:Math.max(0,Math.min(3600,num(clip.s)))};
-  clipStart=curClip.s;wantPlay=false;pausedForBuzz=false;ytError=false;
+  clipStart=curClip.s;wantPlay=false;pausedForBuzz=false;ytError=false;segmentEnded=false;playingSeen=false;clearTimeout(hostWatchdog);
   clearTimeout(optimisticBuzzTimer);
   $("yt-wrap").classList.remove("revealed");
   $("yt-state").textContent="準備聽歌…";
@@ -375,14 +400,41 @@ function pauseForBuzz(){
   ytCall("pauseVideo");
 }
 function stopPlayback(){
-  pausedForBuzz=false;wantPlay=false;
+  pausedForBuzz=false;wantPlay=false;clearTimeout(hostWatchdog);
   clearTimeout(playTimer);clearTimeout(optimisticBuzzTimer);
   ytCall("pauseVideo");
 }
 function resumePlayback(){
   if(!curClip)return;
   pausedForBuzz=false;wantPlay=true;
+  var t=ytCall("getCurrentTime");
+  if(segmentEnded||t==null||t>=clipStart+SEGMENT_SEC-0.3||t<clipStart-0.5){
+    ytCall("seekTo",clipStart,true);segmentEnded=false;
+  }
   playWithSound();armProgress();
+}
+function onSegmentEnd(){
+  if(segmentEnded)return;
+  segmentEnded=true;wantPlay=false;clearTimeout(hostWatchdog);
+  ytCall("pauseVideo");
+  $("progress-bar").style.width="100%";
+  $("yt-state").textContent="片段播完（15 秒）";
+  if(role==="host"&&S&&S.phase==="listening"){
+    S.note="片段播完：知答案可搶答，想再聽撳「重播片段」。";
+    hostBroadcast({segmentEnd:true});
+  }else if(S&&S.phase==="listening"){
+    S.note="片段播完：知答案可搶答；想再聽等房主撳「重播片段」。";
+    render();
+  }
+}
+function clipVideoActive(){
+  /* 廣告期間 getCurrentTime 係廣告時間，唔可以當片段計時；
+     攞到 video data 就核對係咪真係首歌，核對唔到就照用位置。 */
+  try{
+    var d=ytPlayer&&ytPlayer.getVideoData?ytPlayer.getVideoData():null;
+    if(d&&d.video_id)return d.video_id===curClip.v;
+  }catch(e){}
+  return true;
 }
 function startPlayback(){
   if(!curClip)return;
@@ -390,16 +442,31 @@ function startPlayback(){
   if(S&&(S.phase==="revealed"||S.phase==="final"||S.phase==="lobby")){stopPlayback();return;}
   pausedForBuzz=false;wantPlay=true;
   var t=ytCall("getCurrentTime");
-  if(t==null||Math.abs(t-clipStart)>1.2)ytCall("seekTo",clipStart,true);
-  playWithSound();armProgress();
+  if(segmentEnded||t==null||t<clipStart-0.5||t>=clipStart+SEGMENT_SEC-0.3){ytCall("seekTo",clipStart,true);segmentEnded=false;}
+  playWithSound();armProgress();armHostWatchdog();
+}
+function armHostWatchdog(){
+  clearTimeout(hostWatchdog);
+  if(role!=="host")return;
+  var clipId=curClip?curClip.id:null;
+  hostWatchdog=setTimeout(function(){
+    if(role!=="host"||!S||!curClip||curClip.id!==clipId)return;
+    if(S.phase!=="listening"||segmentEnded||pausedForBuzz)return;
+    var t=ytCall("getCurrentTime");
+    var reached=t!=null&&clipVideoActive()&&t>=clipStart-0.5;
+    if(lastPlayerState!==1&&!reached)hostAutoSkip("no-playing-8s");
+  },8000);
 }
 function armProgress(){
   clearInterval(progressTimer);
   progressTimer=setInterval(function(){
     if(!curClip||!wantPlay)return;
+    if(!clipVideoActive())return; /* 播緊廣告：片段未開始計時 */
     var t=ytCall("getCurrentTime");
-    if(t!=null)$("progress-bar").style.width=Math.min(100,Math.max(0,(t-clipStart)/45*100))+"%";
-  },400);
+    if(t==null||t<clipStart-0.5)return;
+    $("progress-bar").style.width=Math.min(100,Math.max(0,(t-clipStart)/SEGMENT_SEC*100))+"%";
+    if(t>=clipStart+SEGMENT_SEC)onSegmentEnd();
+  },200);
 }
 function scheduleQuestion(clip,playInMs,qLabel){
   prepareClip(clip);
@@ -418,7 +485,7 @@ function scheduleQuestion(clip,playInMs,qLabel){
 function scheduleReplay(playInMs){
   if(!curClip)return;
   clearTimeout(playTimer);
-  wantPlay=false;ytCall("pauseVideo");
+  wantPlay=false;segmentEnded=false;ytCall("pauseVideo");
   ytCall("seekTo",clipStart,true);
   playTimer=setTimeout(startPlayback,Math.max(0,playInMs));
 }
@@ -590,11 +657,25 @@ function publicPlayers(){
 function syncPlayers(){S.players=publicPlayers();}
 function clipMsg(){return H&&H.clip?{id:H.clip.id,v:H.clip.v,s:H.clip.s}:null;}
 function hostSkipQuestion(){
+  /* 跳題換補題：唔揭曉答案、唔改分數、題數不變，同一題號換下一首 */
   if(role!=="host"||!H)return;
-  clearTimeout(H.answerTimer);clearTimeout(H.phaseTimer);
+  clearTimeout(H.answerTimer);clearTimeout(H.phaseTimer);clearTimeout(hostWatchdog);
   H.answerSeq=(H.answerSeq||0)+1;
-  if(S.qIndex+1>=S.total){S.phase="final";S.options=[];syncPlayers();hostBroadcast();}
-  else{S.qIndex++;hostStartQuestion();}
+  H.deck.splice(S.qIndex,1);
+  if(S.qIndex>=H.deck.length){S.phase="final";S.options=[];syncPlayers();hostBroadcast();}
+  else hostStartQuestion();
+}
+function hostAutoSkip(reason){
+  if(role!=="host"||!H||!S)return;
+  if(S.phase!=="countdown"&&S.phase!=="listening")return;
+  autoSkipStreak++;
+  recordFailed(H.clip,reason);
+  if(autoSkipStreak>10){
+    S.note="連續多首播唔到，已停低自動跳題，請檢查網絡／YouTube。";
+    syncPlayers();hostBroadcast();return;
+  }
+  S.note="上一首播唔到，已自動換題（唔計分）。";
+  hostSkipQuestion();
 }
 function hostNewGame(total){
   H.deck=shuffle(DATA.songs.slice());
@@ -622,6 +703,7 @@ function hostStartQuestion(){
   },playIn);
 }
 function hostReveal(winner){
+  autoSkipStreak=0;clearTimeout(hostWatchdog);
   clearTimeout(H.answerTimer);clearTimeout(H.phaseTimer);
   H.answerSeq=(H.answerSeq||0)+1;
   S.phase="revealed";S.answerRemainMs=null;
@@ -844,6 +926,7 @@ function joinRoom(){
       else if(msg.t==="pings"){if(S&&Array.isArray(msg.players)){S.players=sanitizeState({players:msg.players}).players;if(S.phase==="lobby")render();}}
       else if(msg.t==="state"){
         S=sanitizeState(msg.state);if(!S)return;
+        if(msg.segmentEnd){onSegmentEnd();}
         if(msg.clip&&msg.playInMs!=null){
           if(msg.resume){prepareClip(msg.clip);scheduleReplay(msg.playInMs);}
           else scheduleQuestion(msg.clip,msg.playInMs,"第 "+(S.qIndex+1)+" 題");
@@ -948,6 +1031,7 @@ $("next-btn").onclick=function(){
 };
 $("replay-btn").onclick=function(){
   if(role!=="host"||S.phase!=="listening")return;
+  S.note=null;
   H.questionStartAt=performance.now()+700;
   hostBroadcast({clip:clipMsg(),playInMs:700,resume:true});
   scheduleReplay(700);
@@ -972,6 +1056,7 @@ $("final-leave-btn").onclick=leaveRoom;
 window.addEventListener("beforeunload",function(e){
   if(S&&(S.phase==="countdown"||S.phase==="listening"||S.phase==="answering")){e.preventDefault();e.returnValue=role==="host"?"你係房主，離開會即刻完結間房。":"離開會退出呢局。";}
 });
+updateFailedUI();
 try{
   var m=/[?&]room=([A-Za-z0-9]{6})/.exec(location.search);
   if(m)$("join-code").value=m[1].toUpperCase();
