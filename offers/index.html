@@ -1300,6 +1300,35 @@ footer.notes p { margin: 6px 0;}
 .d62-table th, .d62-table td { border-top: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; word-break: break-word; }
 .d62-table thead th { border-top: 0; background: var(--accent-soft); font-size: .8rem; }
 .d62-cattag { display: inline-block; font-size: .7rem; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: var(--chip); color: var(--muted); margin: 2px 0; }
+/* ---------- Jan 2 (d63) ---------- */
+.d63-sec { margin-top: 22px; }
+.d63-sec-h { margin: 0 0 12px; }
+.d63-toggle { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; font: inherit; font-size: 16px; font-weight: 700; text-align: left; cursor: pointer; color: var(--ink); background: var(--accent-soft); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 8px; padding: 10px 14px; min-height: 2.5rem; }
+.d63-arrow { flex: 0 0 auto; font-size: .85rem; color: var(--accent); }
+.d63-body.hidden-body { display: none; }
+.d63-list { margin: 0; padding-left: 1.3em; }
+.d63-list li { margin: 5px 0; }
+.d63-combo { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px 11px; box-shadow: var(--shadow); margin: 0 0 12px; }
+.d63-combo h4 { margin: 0 0 6px; font-size: 1rem; }
+.d63-combo p { margin: 5px 0; font-size: .93rem; }
+.d63-combo ul { margin: 5px 0; padding-left: 1.3em; font-size: .93rem; }
+.d63-chan { color: var(--muted); font-weight: 700; }
+.d63-filters { margin: 18px 0 2px; background: var(--bg); }
+.d63-frow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+.d63-flabel { font-weight: 700; font-size: .9rem; }
+.d63-market-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+@media (max-width: 420px) { .d63-market-grid { grid-template-columns: minmax(0,1fr); } }
+.d63-mcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px 11px; box-shadow: var(--shadow); }
+.d63-mhead { margin: 0 0 8px; font-size: .98rem; line-height: 1.4; }
+.d63-mlist { margin: 0; padding: 0; list-style: none; }
+.d63-mlist li { padding: 6px 0; border-top: 1px dashed var(--line); font-size: .9rem; overflow-wrap: anywhere; }
+.d63-mlist li:first-child { border-top: 0; }
+.d63-tag { display: inline-block; font-size: .72rem; font-weight: 900; line-height: 1; padding: 4px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-right: 4px; white-space: nowrap; }
+.d63-tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.d63-table { border-collapse: collapse; table-layout: fixed; min-width: 554px; width: 100%; font-size: .82rem; }
+.d63-table th, .d63-table td { border-top: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; word-break: break-word; }
+.d63-table thead th { border-top: 0; background: var(--accent-soft); font-size: .8rem; }
+.d63-cattag { display: inline-block; font-size: .7rem; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: var(--chip); color: var(--muted); margin: 2px 0; }
 </style>
 </head>
 <body>
@@ -1307,16 +1336,624 @@ footer.notes p { margin: 6px 0;}
 <h1 class="page-title">每日超市優惠</h1>
 <nav class="datetabs" aria-label="日期">
 <div class="tabrow" role="tablist">
-<button type="button" class="datetab" id="tab-60" role="tab" aria-selected="false" aria-controls="panel-60" data-day="60">12月30日（星期三）</button>
 <button type="button" class="datetab" id="tab-61" role="tab" aria-selected="false" aria-controls="panel-61" data-day="61">12月31日（星期四）</button>
-<button type="button" class="datetab" id="tab-62" role="tab" aria-selected="true" aria-controls="panel-62" data-day="62">1月1日（星期五）</button>
+<button type="button" class="datetab" id="tab-62" role="tab" aria-selected="false" aria-controls="panel-62" data-day="62">1月1日（星期五）</button>
+<button type="button" class="datetab" id="tab-63" role="tab" aria-selected="true" aria-controls="panel-63" data-day="63">1月2日（星期六）</button>
 <button type="button" class="datetab" id="tab-watch" role="tab" aria-selected="false" aria-controls="panel-watch" data-day="watch">指定產品減價</button>
 
 </div>
 <p class="datetab-note">舊日子顯示當日發出嘅內容原樣。</p>
 </nav>
 
-<div class="day-panel" id="panel-62" role="tabpanel" aria-labelledby="tab-62">
+<div class="day-panel" id="panel-63" role="tabpanel" aria-labelledby="tab-63">
+<header class="top">
+<p class="dateline">2027 年 1 月 2 日（星期六）</p>
+<h2 class="panel-title">1月2日（星期六）</h2>
+<p class="platform-line">搜查 10 個平台：百佳、惠康、萬寧、AEON、屈臣氏、HKTV Mall、DON DON DONKI、759 阿信屋、SOGO、city's super。10 個今日都有特別優惠。</p>
+</header>
+<div class="viewbar"><div class="seg" role="group" aria-label="版本切換"><button type="button" id="btnHtml63" aria-pressed="true">HTML</button><button type="button" id="btnText63" aria-pressed="false">文字</button></div><div class="text-actions" id="textActions63"><button type="button" id="btnCopy63">複製文字</button><button type="button" id="btnDl63">下載.txt</button></div><p class="view-note" id="viewNote63">兩個檢視內容相同。切去「文字」即可睇純文字。</p><span class="copy-msg" id="copyMsg63" role="status"></span></div>
+<div class="compare mode-html" id="compare63">
+<section class="pane pane-html" aria-label="HTML">
+<section class="d63-sec"><h3 class="d63-sec-h"><button type="button" class="d63-toggle" aria-expanded="true" data-body="body63-highlights"><span>今日重點</span><span class="d63-arrow" aria-hidden="true">▼</span></button></h3><div class="d63-body" id="body63-highlights">
+<ul class="d63-list">
+<li>萬寧今日出位價只限今日，門店同步：Imperial Healer 太醫殿蟲草王 Cs-4 60粒 $199（店方標示原價 $359），買 6 送 1。DR PLANT 植物醫生面膜 7片三款各 $88，買 1 送 1。買 5 件 DARLIE 全亮白極緻酵素牙膏 120克送 MOOMIN 20 吋行李箱 1 個，至 1月7日。滙豐信用卡最紅冬日賞今日星期六額外 10% 回贈，至 2月28日。</li>
+<li>惠康網店大折日今日最後一日：惠康同 Market Place 網店及 yuu 網購，送貨上門折實滿 $888 享 88 折，須先領券。完成訂單後 14 日內再送 $200 電子券。今期堅醒你／堅係正至 1月7日：卡樂B宅卡B薯條 90克 $60／3件，Tempo Tamagotchi 限定版紙手巾 $36／2件，佳能產品 2 件 85 折，買佳能滿 $108 送米同衛生紙。北海道 Chill 賞抽獎至 1月7日。</li>
+<li>百佳滙豐 easy／白金 Visa 會員日今日適用：連結易賞錢後門市滿 $100 或 PNS 網購滿 $800 享 92 折，上限 $64。滴露家居清潔買滿 $299 送贈品（店方標示總值 $413），至 1月7日。落佳拎滿 $250 輸入碼 JANCNC27 減 $20。維他奶鈣思寶朱古力豆乳加 $1 換購至 1月5日。GREAT 買 Waitrose 產品送朱古力今日最後一日。</li>
+<li>AEON 四天感謝日至 1月3日：憑會員卡或指定 AEON 信用卡照價 95 折。今日同時係每月 2 號感謝日，同一 95 折不可疊加。心動價新一期至 1月31日：農心杯麵 65克 $5.5，DARLIE 牙膏 140克 $10，惠比壽啤酒 6 罐裝 $65，維他檸檬茶 6 包裝 $12.9。日本食品節至 1月6日，會員買廣告商品 3 倍積分。賀年年糕券推廣至 1月24日。</li>
+<li>屈臣氏網店新年優惠至 1月3日：易賞錢會員網店滿 $888 輸入碼 888HH 全單 88 折，滿 $468 減 $50 券，滿 $1,688 送 20 吋行李箱 1 個。精選維多C產品第 2 件半價，萊特維健金至 RTG 魚油 60粒 7 折。網店指定個人護理買 2 送 2 至 1月7日，買 3 件滿 $99 送威威洗衣珠 12粒。</li>
+<li>HKTV Mall 星期六／日額外 85／95 折 1月2日至3日：門市自取滿 $99 輸入碼 Shoppick，送貨上門滿 $699 輸入碼 Delivery，指定標牌商品適用。今日星期六無 VIP 購物日。街市即日餸用 PayMe 付款滿 $500 即減 $35，至 1月31日。馬來西亞館碼 MYSAVE50 滿 $350 減 $50，至 1月31日。</li>
+<li>759 阿信屋樂悠咭 7 折 1月1日至3日，門市結帳出示樂悠咭適用，指定貨品除外。Bio Pastis 蛋糕會員 77 折期間限定，$106.3 起，售完即止。荃灣廣場分店購物送撲克牌 1 副，送完即止。</li>
+<li>city's super EPS 實體店單筆淨額滿 $800 減 $50，至 1月5日，名額有限，人工收銀台適用。賀年糕券 E-Shop 早鳥 9 折至 1月3日，$169.2 起。利苑糕券買 2 張額外 95 折、3 張或以上額外 9 折，至 1月3日中午。海港城店滿 $300 加 $60 加購指定商品，至 1月3日。American Express 白金信用卡指定正價貨品 97 折進行中，雙倍積分至 2027年12月31日。</li>
+<li>SOGO AURA 容祖兒演唱會門票換購至 1月3日：啟德店即日累積淨值滿 $5,000，可用 $1,500 換購 $1,280 門票 2 張，或 $2,000 換購 $1,680 門票 2 張，數量有限。Step Into Christmas Magic 至 1月3日，會員單一消費滿 $800 抽獎 1 次，啟德店飄雪表演今日 15:00 至 18:00 有場。滙豐信用卡累積滿 $3,500 額外 6% 回贈至 1月3日。</li>
+<li>DON DON DONKI 安信 EarnMORE／PrimeCredit 卡單筆滿 $300 回 $30，至 2月28日，須 OmyCard App 登記。每晚 20:30 後熟食同刺身陸續減價，各分店陸續貼減價貼紙。</li>
+</ul>
+</div></section>
+<section class="d63-sec"><h3 class="d63-sec-h"><button type="button" class="d63-toggle" aria-expanded="true" data-body="body63-combos"><span>AI推薦組合</span><span class="d63-arrow" aria-hidden="true">▼</span></button></h3><div class="d63-body" id="body63-combos">
+<article class="d63-combo"><h4>組合 1：萬寧「今日出位價」組合</h4><p class="d63-chan">同一張發票。</p><p>原因：蟲草王加面膜今日出位價一次買齊，面膜買 1 送 1。</p><ul>
+<li>Imperial Healer 太醫殿蟲草王 Cs-4 60粒 1 件 $199。</li>
+<li>DR PLANT 植物醫生面膜 7片 2 件 $88（買 1 送 1）。</li>
+</ul><p>合共：優惠總價 $287；參考價合共未能核實（兩款參考價未能核實）；慳未能核實。</p><p>有效期至 1月2日，今日最後一日。</p></article>
+<article class="d63-combo"><h4>組合 2：city's super「賀年糕券早鳥」組合</h4><p class="d63-chan">E-Shop 網頁／App。</p><p>原因：三款糕券早鳥 9 折一次買齊，換領期 2月1日至3日。</p><ul>
+<li>北海道帶子蘿蔔糕券 750克 1 張 $214.2。</li>
+<li>沖繩黑糖紅棗年糕券 1 張 $169.2。</li>
+<li>傳統芋頭糕券 1 張 $178.2。</li>
+</ul><p>合共：優惠總價 $561.6；參考價合共 $624（$238＋$188＋$198）；慳 $62.4。</p><p>有效期至 1月3日。</p></article>
+<article class="d63-combo"><h4>組合 3：759 阿信屋「Bio Pastis 蛋糕」組合</h4><p class="d63-chan">同一張發票。</p><p>原因：兩款蛋糕會員 77 折，期間限定一次買齊。</p><ul>
+<li>Bio Pastis 開心果白朱古力蛋糕 750克 1 件 $121.7。</li>
+<li>Bio Pastis 巴斯克芝士蛋糕 580克 1 件 $106.3。</li>
+</ul><p>合共：優惠總價 $228；參考價合共 $296（$158＋$138）；慳 $68。</p><p>期間限定，售完即止。</p></article>
+</div></section>
+<div class="d63-filters" id="filters63"><div class="d63-frow" role="group" aria-label="超市篩選"><span class="d63-flabel">超市：</span>
+<button type="button" class="fbtn d63-pf" data-pf="all" aria-pressed="true">全部</button>
+<button type="button" class="fbtn d63-pf" data-pf="萬寧" aria-pressed="false">萬寧</button>
+<button type="button" class="fbtn d63-pf" data-pf="惠康" aria-pressed="false">惠康</button>
+<button type="button" class="fbtn d63-pf" data-pf="百佳" aria-pressed="false">百佳</button>
+<button type="button" class="fbtn d63-pf" data-pf="HKTVmall" aria-pressed="false">HKTV Mall</button>
+<button type="button" class="fbtn d63-pf" data-pf="AEON" aria-pressed="false">AEON</button>
+<button type="button" class="fbtn d63-pf" data-pf="屈臣氏" aria-pressed="false">屈臣氏</button>
+<button type="button" class="fbtn d63-pf" data-pf="DON DON DONKI" aria-pressed="false">DON DON DONKI</button>
+<button type="button" class="fbtn d63-pf" data-pf="759 阿信屋" aria-pressed="false">759 阿信屋</button>
+<button type="button" class="fbtn d63-pf" data-pf="SOGO" aria-pressed="false">SOGO</button>
+<button type="button" class="fbtn d63-pf" data-pf="city&#x27;super" aria-pressed="false">city's super</button>
+</div><div class="d63-frow" role="group" aria-label="類別篩選"><span class="d63-flabel">類別：</span>
+<button type="button" class="fbtn d63-cf" data-cf="全部" aria-pressed="true">全部</button>
+<button type="button" class="fbtn d63-cf" data-cf="食品" aria-pressed="false">食品</button>
+<button type="button" class="fbtn d63-cf" data-cf="個人護理" aria-pressed="false">個人護理</button>
+<button type="button" class="fbtn d63-cf" data-cf="家居" aria-pressed="false">家居</button>
+<button type="button" class="fbtn d63-cf" data-cf="母嬰" aria-pressed="false">母嬰</button>
+</div><p class="result-count" id="count63"></p></div>
+<section class="d63-sec"><h3 class="d63-sec-h"><button type="button" class="d63-toggle" aria-expanded="true" data-body="body63-market"><span>超市優惠</span><span class="d63-arrow" aria-hidden="true">▼</span></button></h3><div class="d63-body" id="body63-market">
+<div class="d63-market-grid">
+<article class="d63-mcard" data-platform="萬寧"><h4 class="d63-mhead">萬寧｜33 項優惠</h4><ul class="d63-mlist">
+<li><span class="d63-tag">買贈</span> 【DARLIE 送 MOOMIN 行李箱，1月1日至7日】買 5 件 DARLIE 全亮白極緻酵素牙膏 120克，送 MOOMIN 20 吋輕便行李箱 1 個（店方標示價值 <strong>$459</strong>）。全線門市及官網，每張發票計，數量有限，送完即止。牙膏售價未列明。</li>
+<li><span class="d63-tag">回贈</span> 【滙豐信用卡最紅冬日賞，至 2月28日】額外高達 10%「獎賞錢」回贈，Reward+ 登記。累積合資格簽賬滿 <strong>$1,000</strong>，單一淨額最少 <strong>$500</strong>。今日星期六額外 10% 適用。全期最多 <strong>$450</strong>「獎賞錢」或 7,000 飛行里數。</li>
+<li><span class="d63-tag">滿額送</span> 【個人護理，結束日未列明】個人護理產品買 3 件滿 <strong>$99</strong>，送 AXE Plus 抗菌除噏洗衣液 1公升 1 件。每發票計，不包括醫學美容專櫃、出位價及換購價產品。</li>
+<li><span class="d63-tag">買贈</span> 【女性衛生護理，結束日未列明】精選女性衛生護理用品買 1 送 1。買滿 <strong>$128</strong> 送李錦記海皇 XO 醬 80克 1 件。</li>
+<li><span class="d63-tag">折扣</span> 【頭髮／染髮護理，結束日未列明】精選頭髮護理、染髮產品買第 2 件半價。買 2 件滿 <strong>$128</strong> 送維他奶鈣思寶高鈣燕麥大豆飲品 1公升 1 件。</li>
+<li><span class="d63-tag">折扣</span> 【沐浴，結束日未列明】精選沐浴產品買第 2 件半價。</li>
+<li><span class="d63-tag">滿額送</span> 【口腔護理，結束日未列明】口腔護理產品買滿 <strong>$148</strong>，送 Swashes 詩樂氏雪櫃除臭盒 100克 1 件。</li>
+<li><span class="d63-tag">折扣</span> 【日韓頭髮護理，結束日未列明】精選產品買第 2 件半價。買 2 件滿 <strong>$128</strong> 送維他奶鈣思寶高鈣燕麥豆奶 1公升 1 件，買滿 <strong>$399</strong> 送 Lilyeve 防脫育髮洗髮露 200毫升 1 件。今日未再核實。</li>
+<li><span class="d63-tag">折扣</span> 【本週購物攻略，結束日未列明】唇部／手部／身體護膚產品買滿 <strong>$88</strong> 照價 9 折。面膜／眼膜買滿 <strong>$188</strong> 照價 88 折。精選唇部護理、護膚套裝、護膚品、低敏護膚品買 2 件 75 折。精選面膜及眼膜買 2 送 1。精選 REJURAN 買 2 件 8 折。今日未再核實。</li>
+<li><span class="d63-tag">優惠碼</span> 【電子優惠券，官網限定】碼 <strong>ROHM40</strong>：買 Rohto 樂敦產品 1 件減 <strong>$40</strong>，至 3月31日。今日未再核實。</li>
+<li><span class="d63-tag">滿額送</span> 【品牌優惠，結束日未列明】Dove 多芬沐浴滿 <strong>$69</strong> 送贈品，沐浴／頭髮滿 <strong>$89</strong> 送贈品，滿 <strong>$149</strong> 送 <strong>$20</strong> 電子現金券，滿 <strong>$199</strong> 送 <strong>$25</strong> 電子現金券。官網限定。今日未逐項再核實。</li>
+<li><span class="d63-tag">買贈</span> 【品牌優惠，結束日未列明】Friso 荷蘭美素佳兒金裝 800克買 5 件，送 VTech 好動小馬駒 1 件。</li>
+<li><span class="d63-tag">送禮</span> 【品牌優惠，結束日未列明】Huggies 送 Natural Care 純水嬰兒濕紙巾 20片裝 x 2，門檻未列明。</li>
+<li><span class="d63-tag">滿額送</span> 【品牌優惠，結束日未列明】Kotex／Plenitud 滿 <strong>$168</strong>，送清心婦寶果汁 250毫升 x 2。</li>
+<li><span class="d63-tag">滿額送</span> 【品牌優惠，結束日未列明】買滿指定品牌產品滿 <strong>$399</strong>，送精美禮品隨機 2 件。每單一次，送完即止。</li>
+<li><span class="d63-tag">滿額送</span> 【品牌優惠，結束日未列明】L'Oréal Paris 滿 <strong>$199</strong>，送金緻系列精華油 23毫升 2 支。</li>
+<li><span class="d63-tag">滿額送</span> 【品牌優惠，結束日未列明】Maybelline 滿 <strong>$99</strong>，送月光柔霧定妝粉餅。</li>
+<li><span class="d63-tag">滿額送</span> 【品牌優惠，結束日未列明】美贊臣 Enfinitas／Gentle Care 滿 <strong>$9,999</strong>，送 Dyson Hot+Cool AM09。只限送貨上門。</li>
+<li><span class="d63-tag">滿額送</span> 【品牌優惠，結束日未列明】OLAY 滿 <strong>$888</strong>，送 <strong>$100</strong> 電子現金券。</li>
+<li><span class="d63-tag">滿額送</span> 【品牌優惠，結束日未列明】Oral-B 滿 <strong>$399</strong>，送電子現金券 <strong>$100</strong>。</li>
+<li><span class="d63-tag">滿額送</span> 【品牌優惠，結束日未列明】OLIVE YOUNG 滿 <strong>$288</strong>／<strong>$599</strong> 送贈品，贈品未列明。</li>
+<li><span class="d63-tag">滿額送</span> 【品牌優惠，結束日未列明】WELLAGE 滿 <strong>$298</strong>／<strong>$398</strong>／<strong>$498</strong> 分級送贈品，贈品未列明。</li>
+<li><span class="d63-tag">滿額送</span> 【品牌優惠，結束日未列明】Essential 滿 <strong>$99</strong>，贈 LINE FRIENDS 水杯。</li>
+<li><span class="d63-tag">滿額送</span> 【品牌優惠，結束日未列明】lilyeve 滿 <strong>$399</strong> 送防脫育髮洗髮露 200毫升，滿 <strong>$599</strong> 即減 <strong>$50</strong>。</li>
+<li><span class="d63-tag">折扣</span> 【品牌優惠，結束日未列明】DERMA LAB 精選精華 85 折，滿 <strong>$550</strong>／<strong>$750</strong>／<strong>$1,000</strong> 分級送贈品，贈品未列明。</li>
+<li><span class="d63-tag">折扣</span> 【品牌優惠，結束日未列明】Avène 精選精華任選 2 件 75 折，滿 <strong>$550</strong> 即減 <strong>$50</strong>。</li>
+<li><span class="d63-tag">滿額送</span> 【品牌優惠，結束日未列明】LIFE NUTRITION 康寧樂怡全線滿 <strong>$600</strong> 送 <strong>$50</strong> 電子現金券，滿 <strong>$1,000</strong> 送 <strong>$100</strong>。</li>
+<li><span class="d63-tag">滿額送</span> 【品牌優惠，結束日未列明】Merries 滿 <strong>$800</strong>，送指定禮品。</li>
+<li><span class="d63-tag">滿額送</span> 【品牌優惠，結束日未列明】WAKEMAKE 淨價滿 <strong>$899</strong>，送輕巧便攜多功能彩妝盒。</li>
+<li><span class="d63-tag">買贈</span> 【品牌優惠，結束日未列明】AHC 買指定護膚產品 2 件送 <strong>$30</strong> 電子現金券，滿 <strong>$198</strong>／<strong>$349</strong> 送贈品，滿 <strong>$599</strong> 送電子現金券 <strong>$50</strong>。官網限定。</li>
+<li><span class="d63-tag">滿額送</span> 【品牌優惠，結束日未列明】Curél 珂潤滿 <strong>$400</strong>，送深層高效保濕噴霧 45克 1 件及身體護理贈品 1 件。</li>
+<li><span class="d63-tag">滿額送</span> 【冬季 BB 購物節，官網限定，結束日未列明】買精選嬰兒產品滿指定門檻，贈品價值高達 <strong>$2,836</strong>。每張發票計，送完即止。</li>
+<li><span class="d63-tag">滿額送</span> 【李錦記，結束日未列明】花膠鮑魚滿 <strong>$199</strong> 送電子現金券 <strong>$18</strong>，滿 <strong>$299</strong> 再送 <strong>$38</strong>。</li>
+</ul></article>
+<article class="d63-mcard" data-platform="惠康"><h4 class="d63-mhead">惠康｜8 項優惠</h4><ul class="d63-mlist">
+<li><span class="d63-tag">折扣</span> 【網店大折日，1月1日至2日，今日最後一日】惠康同 Market Place 網店及 yuu 網購，送貨上門單一交易折實滿 <strong>$888</strong> 享 88 折，須先領券。不包括初生嬰兒配方奶粉、指定月餅、禮券、商戶直送、印花換購品、包裝及送貨費。</li>
+<li><span class="d63-tag">優惠券</span> 【網店大折日加送，1月1日至2日，今日最後一日】完成送貨訂單後 14 日內發 <strong>$200</strong> 電子券（4 張 <strong>$50</strong>，滿 <strong>$600</strong> 送貨訂單可用）。券有效期未列明。</li>
+<li><span class="d63-tag">折扣</span> 【今期堅醒你／堅係正，1月1日至7日】今期產品包括卡樂B宅卡B薯條、Tempo 紙手巾、佳能產品等。部分優惠不適用於網店，另有只限 3 天優惠，邊啲產品屬 3 天未列明。具名產品價多在廣告圖內，未能核實嘅唔入表。</li>
+<li><span class="d63-tag">折扣</span> 【佳能產品，1月1日至7日】買全線佳能產品 2 件 85 折。</li>
+<li><span class="d63-tag">滿額送</span> 【佳能產品，1月1日至7日】買佳能產品滿 <strong>$108</strong>，送金象牌頂上茉莉香米 1公斤裝 2 包及倩絲衛生紙 12卷裝 1 件（店方標示總值 <strong>$92</strong>，贈品逐件正常價未能核實）。</li>
+<li><span class="d63-tag">優惠</span> 【北海道 Chill 賞滑雪大抽獎，至 1月7日】單次滿 <strong>$50</strong> 登記收據抽獎，買指定食品多一次機會。3 個不同日子登記入終極抽獎。</li>
+<li><span class="d63-tag">免運費</span> 【網店送貨，結束日未列明】訂單滿 <strong>$399</strong> 免費送貨。買滿 <strong>$50</strong> 可選網購店取免費自取。</li>
+<li><span class="d63-tag">積分</span> 【肉類及海鮮 20倍 yuu 積分，結束日未列明】適用產品、門檻同結束日未列明，細則未能核實。</li>
+</ul></article>
+<article class="d63-mcard" data-platform="百佳"><h4 class="d63-mhead">百佳｜13 項優惠</h4><ul class="d63-mlist">
+<li><span class="d63-tag">折扣</span> 【滙豐 easy／白金 Visa 會員日，今日 1月2日適用】每月 2、12、22 日，連結信用卡至易賞錢 App 後，門市單一淨交易滿 <strong>$100</strong> 或 PNS 網購滿 <strong>$800</strong> 享 92 折，每個戶口每個推廣日上限 <strong>$64</strong>。除外類別多，詳情以官方條款為準。至 2月28日。</li>
+<li><span class="d63-tag">滿額送</span> 【滴露家居清潔，至 1月7日】全線滴露家居清潔產品買滿 <strong>$299</strong> 送贈品（店方標示總值 <strong>$413</strong>，贈品逐件正常價未能核實）。大部分香港門市及 PNS 網購適用，每張發票計，數量有限。</li>
+<li><span class="d63-tag">優惠碼</span> 【落佳拎，結束日未列明】PNS 網購揀「落佳拎」店取，買滿 <strong>$250</strong> 輸入碼 <strong>JANCNC27</strong> 減 <strong>$20</strong>。</li>
+<li><span class="d63-tag">回贈</span> 【AlipayHK 滿額減，至 1月31日】App 掃碼領券，門市單一消費滿 <strong>$200</strong> 以 AlipayHK 全單支付減 <strong>$20</strong>。領券後 3 日內用。</li>
+<li><span class="d63-tag">折扣</span> 【Waitrose 30 周年，至 3月31日】買 Waitrose 產品滿 <strong>$300</strong> 減 <strong>$30</strong>。指定門店或 PNS 網購。今日未能官方重核。</li>
+<li><span class="d63-tag">送禮</span> 【Waitrose 30 周年，至 1月2日，今日最後一日】GREAT 門市買任何 Waitrose 產品，向店員道「Happy 30th Anniversary」，免費獲贈 Waitrose 朱古力一份。今日未能官方重核。</li>
+<li><span class="d63-tag">滿額送</span> 【Ferrero 送禮，至 2月18日】PNS 網購限定。買費列羅金莎／臻品／雪莎滿 <strong>$288</strong> 送限量保溫杯，滿 <strong>$888</strong> 送限量購物車。贈品價值未能核實。今日未能官方重核。</li>
+<li><span class="d63-tag">買贈</span> 【女士衛生用品，結束日未列明】精選女士衛生用品買 1 送 1，須放 2 件入購物車。指定品牌未列明。今日未能官方重核。</li>
+<li><span class="d63-tag">換領</span> 【SELECT 佳之選電子印花】印花派發已完結。已儲印花換 <strong>$20</strong> 門市電子券及使用期至 1月14日。今日未能官方重核。</li>
+<li><span class="d63-tag">換領</span> 【易賞錢好賞換】推廣已完結。兌換期至 1月7日，200 分起換指定產品。今日未能官方重核。</li>
+<li><span class="d63-tag">折扣</span> 【天水圍 +WOO 快閃特賣場，結束日未公佈】全場低至 2 折。今日未能官方重核。</li>
+<li><span class="d63-tag">滿額送</span> 【維達旗艦店，結束日未列明】滿 <strong>$168</strong>／<strong>$278</strong>／<strong>$589</strong> 分級送紙品。今日未能官方重核。</li>
+<li><span class="d63-tag">免運費</span> 【PNS 網購，結束日未列明】滿 <strong>$399</strong> 免運費。今日未能官方重核。</li>
+</ul></article>
+<article class="d63-mcard" data-platform="AEON"><h4 class="d63-mhead">AEON｜8 項優惠</h4><ul class="d63-mlist">
+<li><span class="d63-tag">折扣</span> 【四天感謝日＋每月感謝日，至 1月3日】憑會員卡或指定 AEON 信用卡以指定付款方式購物，即時照價 95 折。今日同時係每月 2 號感謝日，同一 95 折不可疊加。AEON BETA 會員及部分貨品除外。</li>
+<li><span class="d63-tag">積分</span> 【日本食品節，至 1月6日】會員買廣告商品 3 倍會員積分，AEON BETA 除外。部分商品同分店除外，詳情以官方單張為準。</li>
+<li><span class="d63-tag">折扣</span> 【嘩！心動價！，1月1日至31日】超市部特價包括農心杯麵 <strong>$5.5</strong>、DARLIE 牙膏 140克 <strong>$10</strong>、惠比壽啤酒 6 罐裝 <strong>$65</strong>、維他檸檬茶 6 包裝 <strong>$12.9</strong>。另有美妝、嬰兒、玩具等部門特價，未逐件入表。</li>
+<li><span class="d63-tag">折扣</span> 【賀年年糕券推廣，至 1月24日】利苑買 3 張或以上年糕禮券照價 95 折。美心買 2 張額外 95 折、3 張或以上額外 9 折。東海堂買 2 張或以上額外 86 折。於顧客服務部或 AEON 網上購物城購買。</li>
+<li><span class="d63-tag">優惠</span> 【御節料理，至 1月24日】官方頁列明期間，詳情以官方為準。</li>
+<li><span class="d63-tag">回贈</span> 【AEON 信用卡紫賞生活，至 2月28日】AEON 信用卡手機支付享 15X 積分，6% 回贈。</li>
+<li><span class="d63-tag">優惠</span> 【2027 全年商戶優惠，至 12月31日】官方頁列明，商戶名單同詳情以官方單張為準。</li>
+<li><span class="d63-tag">優惠</span> 【AEON STYLE 康怡限定解鎖美妝印記，至 3月31日】官方頁列明，詳情以官方為準。</li>
+</ul></article>
+<article class="d63-mcard" data-platform="屈臣氏"><h4 class="d63-mhead">屈臣氏｜16 項優惠</h4><ul class="d63-mlist">
+<li><span class="d63-tag">優惠碼</span> 【網店新年 Shopping 優惠，1月1日至3日】易賞錢會員網店買滿 <strong>$888</strong> 輸入碼 <strong>888HH</strong> 全單 88 折。每單一碼，數量有限。</li>
+<li><span class="d63-tag">滿額送</span> 【網店新年 Shopping 優惠，1月1日至3日】消費滿 <strong>$1,688</strong> 送 20 吋行李箱 1 個。數量有限，先到先得。</li>
+<li><span class="d63-tag">優惠券</span> 【網店精選產品，至 1月3日】滿 <strong>$468</strong> 減 <strong>$50</strong>，須先於優惠券專區獲取。</li>
+<li><span class="d63-tag">折扣</span> 【網店新年 Shopping 優惠，1月1日至3日】精選維多C產品第 2 件半價。具名產品清單未列明。</li>
+<li><span class="d63-tag">折扣</span> 【網店新年 Shopping 優惠，1月1日至3日】萊特維健金至 RTG 魚油 60粒 7 折。售價未列明。</li>
+<li><span class="d63-tag">折扣</span> 【精選護理，結束日未列明】精選身體及手部護理產品買 2 件 75 折。肌研精選保濕系列 88 折後 <strong>$87.1</strong>／件。精選 NIVEA 細胞激活系列 65 折。精選新春大掃除產品買滿 <strong>$228</strong> 送贈品，贈品未列明。</li>
+<li><span class="d63-tag">買贈</span> 【網店指定個人護理，1月1日至7日】指定個人護理產品買 2 送 2，輸入數量 4 件。具名貨品見表格一。</li>
+<li><span class="d63-tag">滿額送</span> 【網店指定個人護理，1月1日至7日】買 3 件及滿 <strong>$99</strong>，送威威 BLOOM 金木犀桂花香洗衣珠 12粒裝。數量有限，不適用特快送貨。</li>
+<li><span class="d63-tag">優惠碼</span> 【App 首單，結束日未列明】App／網店首單滿 <strong>$450</strong> 輸入 <strong>NEWAPP</strong> 減 <strong>$50</strong>。</li>
+<li><span class="d63-tag">優惠券</span> 【門市 App 優惠券，結束日未列明】門市 App 優惠券購物滿 <strong>$250</strong> 減 <strong>$30</strong>。</li>
+<li><span class="d63-tag">滿額送</span> 【自家品牌，結束日未列明】自家品牌產品滿 <strong>$60</strong> 送 <strong>$20</strong> 品牌優惠券，滿 <strong>$488</strong> 送 <strong>$50</strong> 品牌優惠券 2 張。易賞錢會員適用。今日未再核實。</li>
+<li><span class="d63-tag">折扣</span> 【冬季瘋狂購物節，結束日未列明】易賞錢會員滿 <strong>$588</strong> 減 <strong>$60</strong>。今日未再核實。</li>
+<li><span class="d63-tag">買贈</span> 【冬季瘋狂購物節，結束日未列明】精選 QUALITY 1ST 面膜買 2 送 1。CeraVe 兩件 75 折。日韓護髮買 1 送 1。Kotex／Laurier 買 2 送 2。今日未再核實。</li>
+<li><span class="d63-tag">換領</span> 【冬季瘋狂購物節，結束日未列明】加 <strong>$9.9</strong> 換培傅仁草本。加 <strong>$13.9</strong> 換 Huggies 嬰兒濕巾。今日未再核實。</li>
+<li><span class="d63-tag">折扣</span> 【冬季瘋狂購物節，結束日未列明】馬百良安宮牛黃丸 <strong>$2,499</strong>／2 件。天壽丸 9 折。保心安油 <strong>$72.9</strong>。金門一條根貼布／藥膏買 2 件 7 折。今日未再核實。</li>
+<li><span class="d63-tag">滿額送</span> 【運動營養，進行中】買任何運動營養產品滿 <strong>$138</strong>，送 <strong>$20</strong> 健康產品優惠券。下次買精選健康產品滿 <strong>$60</strong> 可用。今日未再核實。</li>
+</ul></article>
+<article class="d63-mcard" data-platform="HKTVmall"><h4 class="d63-mhead">HKTV Mall｜6 項優惠</h4><ul class="d63-mlist">
+<li><span class="d63-tag">優惠碼</span> 【星期六／日額外 85／95 折，1月2日至3日】門市自取單一訂單合資格淨值滿 <strong>$99</strong>，輸入碼 <strong>Shoppick</strong>，指定標牌商品享額外 85 折或 95 折。折扣無上限，可重覆使用，名額有限。每次付款只可用 1 個碼。</li>
+<li><span class="d63-tag">優惠碼</span> 【星期六／日額外 85／95 折，1月2日至3日】送貨上門單一訂單合資格淨值滿 <strong>$699</strong>，輸入碼 <strong>Delivery</strong>，指定標牌商品享額外 85 折或 95 折。</li>
+<li><span class="d63-tag">優惠碼</span> 【馬來西亞館，至 1月31日】碼 <strong>MYSAVE50</strong> 滿 <strong>$350</strong> 減 <strong>$50</strong>。只限馬來西亞館指定產品，數量有限。</li>
+<li><span class="d63-tag">優惠碼</span> 【街市即日餸 PayMe，至 1月31日】街市即日餸消費滿 <strong>$500</strong> 用 PayMe 付款即減 <strong>$35</strong>，唔使入碼。全期每人用 1 次，數量有限。</li>
+<li><span class="d63-tag">免運費</span> 【免運費，結束日未列明】普通會員滿 <strong>$288</strong> 免運費，VIP 滿 <strong>$188</strong>，Gold VIP 滿 <strong>$88</strong>，Diamond VIP 滿 <strong>$1</strong>。未達門檻收 <strong>$40</strong> 運費，自取免運費。</li>
+<li><span class="d63-tag">折扣</span> 【多買優惠專區，截止日未列明】指定商品買 2 件起享多買折扣，系統自動計算。今日未重核。</li>
+</ul></article>
+<article class="d63-mcard" data-platform="DON DON DONKI"><h4 class="d63-mhead">DON DON DONKI｜3 項優惠</h4><ul class="d63-mlist">
+<li><span class="d63-tag">回贈</span> 【安信卡回贈，至 2月28日】安信 EarnMORE／PrimeCredit 卡單一簽賬滿 <strong>$300</strong> 回 <strong>$30</strong> 現金回贈。整個推廣期每持卡人最多 <strong>$60</strong>，須 OmyCard App 登記。</li>
+<li><span class="d63-tag">會員</span> 【會員生日禮遇，結束日未列明】DONKI App 會員生日月份可獲生日禮物或現金券，金額以 App 券面為準。今日未再核實。</li>
+<li><span class="d63-tag">折扣</span> 【每晚熟食減價】每晚 20:30 後熟食／刺身陸續 8 折、7 折甚至半價，各分店陸續貼減價貼紙。今日未再核實。</li>
+</ul></article>
+<article class="d63-mcard" data-platform="759阿信屋"><h4 class="d63-mhead">759 阿信屋｜4 項優惠</h4><ul class="d63-mlist">
+<li><span class="d63-tag">折扣</span> 【樂悠咭 7 折，1月1日至3日】門市結帳出示樂悠咭並完成付款，正價貨品 7 折。不適用於折實價、換購價、多件價、買一送一、熱賣速銷價、特別優惠、次品／清貨價貨品。</li>
+<li><span class="d63-tag">折扣</span> 【Bio Pastis 蛋糕，期間限定】會員 77 折：開心果白朱古力蛋糕 750克 <strong>$121.7</strong>，巴斯克芝士／提拉米蘇（無酒精）580克及檸檬蛋糕 600克各 <strong>$106.3</strong>。售完即止，各分店供應不同。</li>
+<li><span class="d63-tag">送禮</span> 【荃灣廣場分店購物送撲克牌，結束日未列明】荃灣廣場分店消費購物送 759 撲克牌 1 副。數量有限，送完即止。</li>
+<li><span class="d63-tag">換領</span> 【麵包印花換領券】儲印花已完結。已換得的免費電子換領券有效至 1月7日，可換綾鷹綠茶 650毫升或 Asahi 十六茶麥茶 660毫升 1 支。</li>
+</ul></article>
+<article class="d63-mcard" data-platform="city'super"><h4 class="d63-mhead">city's super｜6 項優惠</h4><ul class="d63-mlist">
+<li><span class="d63-tag">折扣</span> 【EPS 滿額減，至 1月5日】EPS 實體店人工收銀台單筆淨額滿 <strong>$800</strong> 全數以 EPS 結賬減 <strong>$50</strong>。付款前告知店員並出示會員銀行卡，每位卡主每日 1 次，名額 10,000 份共享，先到先得。指定貨品除外。</li>
+<li><span class="d63-tag">折扣</span> 【賀年糕券 E-Shop 早鳥，至 1月3日】指定賀年糕券 9 折，<strong>$169.2</strong> 起。換領期 2月1日至3日，須揀自取分店。每名顧客最多獲 <strong>$50</strong> E-Shop eCoupon 1 張，1月11日至 2月10日 E-Shop 淨額滿 <strong>$300</strong> 用。</li>
+<li><span class="d63-tag">折扣</span> 【利苑賀年糕券多買，至 1月3日中午】E-Shop 利苑賀年糕券買 2 張額外 95 折，買 3 張或以上額外 9 折，結帳自動扣減。單張價 <strong>$208</strong> 起。換領期 1月20日至 2月2日。</li>
+<li><span class="d63-tag">換領</span> 【海港城店滿額加購，至 1月3日】海港城店單筆滿 <strong>$300</strong>，可以 <strong>$60</strong> 加購指定商品。只限海港城店，數量有限，唔可同其他優惠同用。加購品正常價未能核實。</li>
+<li><span class="d63-tag">折扣</span> 【American Express 白金信用卡，進行中】指定正價貨品 97 折。city's super、LOG-ON、cookedDeli、city's super EKI 香港實體店適用。</li>
+<li><span class="d63-tag">積分</span> 【American Express 白金信用卡雙倍積分，至 2027年12月31日】實體店消費賺雙倍 Membership Rewards 積分，每 <strong>$1</strong> 最高 6 分，每月額外上限 30,000 分。只限實體店。</li>
+</ul></article>
+<article class="d63-mcard" data-platform="SOGO"><h4 class="d63-mhead">SOGO｜12 項優惠</h4><ul class="d63-mlist">
+<li><span class="d63-tag">換領</span> 【AURA 容祖兒演唱會門票換購，1月1日至3日】SOGO Rewards 會員於啟德店即日累積淨值滿 <strong>$5,000</strong>，可於啟德店 9/F 收銀處以 <strong>$1,500</strong> 換購 1月19日《AURA 容祖兒演唱會》<strong>$1,280</strong> 門票 2 張，或 <strong>$2,000</strong> 換購 <strong>$1,680</strong> 門票 2 張。每名會員最多 2 張，數量有限。</li>
+<li><span class="d63-tag">會員</span> 【Step Into Christmas Magic，至 1月3日】SOGO Rewards 會員於銅鑼灣／啟德店單一購物滿淨值 <strong>$800</strong>，可獲扭蛋抽獎機會 1 次。</li>
+<li><span class="d63-tag">換領</span> 【Step Into Christmas Magic，至 1月3日】任何消費憑 App 指定電子券，換領香港迪士尼主題購物袋 1 個。</li>
+<li><span class="d63-tag">換領</span> 【Step Into Christmas Magic，至 1月3日】11–1 月生日會員出示生日證明，憑 App 電子券換領生日限定貼紙。</li>
+<li><span class="d63-tag">優惠</span> 【Step Into Christmas Magic，1月1日至3日】啟德店 G/F 戶外廣場飄雪表演今日有場，場次 15:00／16:00／17:00／18:00。</li>
+<li><span class="d63-tag">換領</span> 【Step Into Christmas Magic，至 1月3日】啟德店掃描 5 個地點 QR code 完成任務，換領 Olaf 禮品 1 份。數量有限，每個會員號碼限換 1 次。禮品內容未列明。</li>
+<li><span class="d63-tag">回贈</span> 【滙豐信用卡最紅購物優惠，至 1月3日】累積合資格簽賬滿 <strong>$3,500</strong> 享額外 6%「獎賞錢」回贈，最高額外 <strong>$700</strong>「獎賞錢」。銅鑼灣、啟德及網店適用，須先於滙豐 Reward+ 登記。</li>
+<li><span class="d63-tag">折扣</span> 【萌貓控冬日必搶，銅鑼灣店 9/F，至 1月3日】飛貓商店日系貓咪圖案生活精品驚喜價。A-Fontane Mofusand 床品、法蘭絨毯優惠價。精選生活及床品低至 3 折。今日未重核。</li>
+<li><span class="d63-tag">換領</span> 【萌貓控冬日必搶，至 1月3日】即日單一購物滿 <strong>$200</strong> 得印花 1 個，集齊 5 個可以超值優惠價換購特選貨品。今日未重核。</li>
+<li><span class="d63-tag">優惠券</span> 【冬日 BB 購物節，至 1月5日】銅鑼灣店 7/F 及啟德店 6/F 嬰兒部，HIMAWARI 親子會卡會員單一淨值滿 <strong>$2,000</strong> 減 <strong>$160</strong>、滿 <strong>$1,000</strong> 減 <strong>$60</strong>。首 200 名新登記會員滿 <strong>$500</strong> 送保溫袋 1 個。</li>
+<li><span class="d63-tag">換領</span> 【Holiday Beauty Delights，至 1月3日】啟德店美妝部 SOGO Rewards 會員於指定專櫃即日單一購物每滿 <strong>$500</strong> 得電子印花 1 個，集齊 6 個或 10 個換美食禮盒／彩妝護理服務／工作坊／護膚產品。</li>
+<li><span class="d63-tag">換領</span> 【運動部暖心換購，至 1月5日】詳情以店內公布為準。今日未重核。</li>
+</ul></article>
+</div>
+<p class="no-result hidden" id="marketNone63">無符合篩選條件的超市優惠。</p>
+</div></section>
+<section class="d63-sec"><h3 class="d63-sec-h"><button type="button" class="d63-toggle" aria-expanded="true" data-body="body63-table"><span>表格一</span><span class="d63-arrow" aria-hidden="true">▼</span></button></h3><div class="d63-body" id="body63-table">
+<div class="d63-tablewrap"><table class="d63-table" id="table63"><colgroup><col style="width:144px"><col style="width:104px"><col style="width:88px"><col style="width:76px"><col style="width:72px"><col style="width:70px"></colgroup><thead><tr><th scope="col">超市／類別／商品</th><th scope="col">優惠價</th><th scope="col">參考價</th><th scope="col">參考來源</th><th scope="col">期間</th><th scope="col">條款</th></tr></thead><tbody>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Imperial Healer 太醫殿蟲草王 Cs-4 60粒</td><td>$199（店方標示原價 $359），買6送1；7 件比較：優惠總價 $1,194；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>只限 1月2日</td><td>今日出位價，門店同步；剩餘少量產品</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>DR PLANT 植物醫生積雪草鎮靜肌膚面膜 7片</td><td>$88，買1送1；2 件比較：優惠總價 $88；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>只限 1月2日</td><td>今日出位價，門店同步</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>DR PLANT 植物醫生石斛蘭親肌面膜 7片</td><td>$88，買1送1；2 件比較：優惠總價 $88；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>只限 1月2日</td><td>今日出位價，門店同步</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>DR PLANT 植物醫生雪蓮雪白淨澈面膜 7片</td><td>$88，買1送1；2 件比較：優惠總價 $88；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>只限 1月2日</td><td>今日出位價，門店同步</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Life Nutrition 樂怡善 AC 藻鈣多 120粒</td><td>$389，第2件半價；2 件比較：優惠總價 $583.5；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>官網今日顯示，結束日未列明</td><td>送活絡油；滿 $488 送 $60 現金券；剩餘少量產品</td></tr>
+<tr data-platform="萬寧" data-cat="食品"><td><strong>萬寧</strong><br><span class="d63-cattag">食品</span><br>Suzumi 羽·酵茶枇杷葉混合發酵茶 20包 x 1.2克</td><td>$198，第2件半價；2 件比較：優惠總價 $297；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>官網今日顯示，結束日未列明</td><td>送活絡油；滿 $488 送 $60 現金券</td></tr>
+<tr data-platform="萬寧" data-cat="母嬰"><td><strong>萬寧</strong><br><span class="d63-cattag">母嬰</span><br>Holdbody 兒童 DHA 60粒</td><td>$289，照價9折；折後約 $260.1</td><td>未能核實</td><td>他台無同款價錢</td><td>官網今日顯示，結束日未列明</td><td>滿 $1,500 送去水腫療程；App 限定滿 $800 送益生菌；送液體鈣；送活絡油；滿 $1,190 送 $50 現金券；滿 $488 送 $60 現金券</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Return 回本虎乳散 EX（強肺止咳配方）10包</td><td>$299</td><td>未能核實</td><td>他台無同款價錢</td><td>官網今日顯示，結束日未列明</td><td>滿 $1,500 送去水腫療程；App 限定滿 $800 送益生菌；送活絡油；滿 $1,190 送 $50 現金券；滿 $688 送 $100 現金券</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>WholeLove MED 愛完全醫學系列麥角硫因水光針 PDRN 60粒</td><td>$1,099（店方標示原價 $1,299）</td><td>未能核實</td><td>他台無同款價錢</td><td>官網今日顯示，結束日未列明</td><td>送活絡油；滿 $488 送 $60 現金券</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Return 回本關節筋肌配方 240粒</td><td>$359（店方標示原價 $399）</td><td>未能核實</td><td>他台無同款價錢</td><td>官網今日顯示，結束日未列明</td><td>滿 $1,500 送去水腫療程；App 限定滿 $800 送益生菌；送活絡油；滿 $1,190 送 $50 現金券；滿 $688 送 $100 現金券</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Swisse Ultiboost 無腥味高濃度野生魚油 1500毫克 200粒</td><td>$199，第2件半價；2 件比較：優惠總價 $298.5；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>官網今日顯示，結束日未列明</td><td>送活絡油；滿 $488 送 $60 現金券</td></tr>
+<tr data-platform="萬寧" data-cat="食品"><td><strong>萬寧</strong><br><span class="d63-cattag">食品</span><br>Optimum Nutrition 雙重特濃朱古力蛋白粉 1.98磅</td><td>$496</td><td>未能核實</td><td>他台無同款價錢</td><td>官網今日顯示，結束日未列明</td><td>送活絡油；滿 $488 送 $60 現金券；剩餘少量產品</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Kose Cosmeport 高絲 Coenrich 藥用美白特潤蜜桃清香護手霜（傑尼龜）80克</td><td>$55，買1送1；2 件比較：優惠總價 $55；參考總價未能核實</td><td>未能核實</td><td>自家價來源 12/26 已出窗口</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網顯示；結束日未列明</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Vaseline 凡士林水光豐盈精華唇蜜（櫻桃果蜜）10毫升</td><td>$69.9，買2件75折；2 件比較：優惠總價 $104.85；參考總價未能核實</td><td>未能核實</td><td>自家價來源 12/26 已出窗口</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網顯示；結束日未列明</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>AHC 醫美科研雙效精華限定套裝 1套</td><td>$599，買1送1；2 件比較：優惠總價 $599；參考總價 $1,198（萬寧網店 $599 × 2）</td><td>$599（自家價）</td><td>萬寧網店 - 12/27</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網顯示；結束日未列明</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>AESTURA 365 CERA-HA 全效屏障保濕安瓶 30毫升</td><td>$159（店方標示原價 $220）；送精華，贈品規格未列明</td><td>$220（自家價）</td><td>萬寧網店 - 12/30</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網顯示；結束日未列明</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>MIRAE 未來美專業院線 PDRN 外泌體新生面膜 3片</td><td>$69.9，買2送1；3 件比較：優惠總價 $139.8；參考總價未能核實</td><td>未能核實</td><td>參考來源 12/26 已出窗口</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網顯示；結束日未列明</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>AESTURA 365 全效屏障微囊修護霜 80毫升</td><td>$159（店方標示原價 $220）；送精華，贈品規格未列明</td><td>$220（自家價）</td><td>萬寧網店 - 12/27</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網顯示；結束日未列明</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Colgate 高露潔聖誕閃耀限量版牙膏 95克</td><td>$19.90（店方標示原價 $49.90）</td><td>$19.8</td><td>HKTV Mall - 12/29</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>結束日未列明；買滿 $188 送陶瓷杯／毛毯；官網顯示缺貨</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Vaseline 凡士林無香特潤修護精華雪融霜兩件裝 360克 x 2件</td><td>$162（店方標示原價 $179）</td><td>未能核實</td><td>自家價來源 12/26 已出窗口</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>結束日未列明</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Listerine 李施德林全護漱口水 500毫升</td><td>$44（店方標示原價 $48.80），買1送1；2 件比較：優惠總價 $44；參考總價 $70（HKTV Mall $35 × 2）</td><td>$35</td><td>HKTV Mall - 12/28</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>結束日未列明；官網顯示缺貨</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>L'Oreal Paris 巴黎歐萊雅花蜜奢養膠原乳霜套裝（滋潤型）1套</td><td>$319（店方標示原價 $425）</td><td>$285</td><td>Watsons網店 - 12/29</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>結束日未列明</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Rene Furterer 馥綠德雅活力强韌洗髮露 500毫升</td><td>$190</td><td>未能核實</td><td>參考來源 12/26 已出窗口</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>結束日未列明</td></tr>
+<tr data-platform="萬寧" data-cat="食品"><td><strong>萬寧</strong><br><span class="d63-cattag">食品</span><br>NE:AR Shake It 高蛋白瘦身奶昔（朱古力味）45克 x 5包</td><td>$179（店方標示原價 $199）</td><td>$199（自家價）</td><td>萬寧網店 - 12/27</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>結束日未列明</td></tr>
+<tr data-platform="萬寧" data-cat="食品"><td><strong>萬寧</strong><br><span class="d63-cattag">食品</span><br>Vita Green 維特健靈活關強肌羊奶粉 600克</td><td>$399（店方標示原價 $439）</td><td>$382</td><td>HKTV Mall - 12/30</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>結束日未列明；買2件9折</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Colgate 高露潔全效專業深層牙齦修護牙膏（清涼薄荷）95克</td><td>$54.90</td><td>$54.9</td><td>Watsons網店 - 12/28</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>買滿6件送原箱卷紙；買滿4件送不鏽鋼隨行杯／保溫水壺</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Viartril-S 維固力葡萄糖胺 500毫克 90粒</td><td>$439</td><td>$439</td><td>Watsons網店 - 12/29</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>送 Move Well 體驗裝</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>G-NiiB 微生態敏肌配方 28包</td><td>$559，買3件88折；3 件比較：優惠總價 $1,475.76；參考總價 $1,644（HKTV Mall $548 × 3）</td><td>$548</td><td>HKTV Mall - 12/30</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>買3件88折；3件送 G-NiiB 免疫卓越配方</td></tr>
+<tr data-platform="萬寧" data-cat="母嬰"><td><strong>萬寧</strong><br><span class="d63-cattag">母嬰</span><br>Aveeno Baby 嬰兒天然燕麥水凝保濕面霜 60克</td><td>$149，買1送1；2 件比較：優惠總價 $149；參考總價 $219.8（HKTV Mall $109.9 × 2）</td><td>$109.9</td><td>HKTV Mall - 12/30</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網限定；買滿 $1,200 送電磁爐；送試用裝；買滿 $199 送 $20 現金券；剩餘少量</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Hair Recipe 髮的食譜無花果白茶控油蓬鬆洗髮露 510克</td><td>$99，買2送1；3 件比較：優惠總價 $198；參考總價 $297（Watsons網店 $99 × 3）</td><td>$99</td><td>Watsons網店 - 12/28</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網限定；買滿 $399 送洗髮露；買2件滿 $128 送燕麥豆奶</td></tr>
+<tr data-platform="萬寧" data-cat="家居"><td><strong>萬寧</strong><br><span class="d63-cattag">家居</span><br>Mannings Guardian 家居消毒濕紙巾 80片 x 24包（原箱）</td><td>$432</td><td>未能核實</td><td>他台無同款價錢</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網限定；9折；買滿 $60 送 $15 現金券；缺貨</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Certainty 一定妥超特吸成人褲中碼 10片 x 6片（原箱）</td><td>$370（店方標示原價 $516）</td><td>$516（自家價）</td><td>萬寧網店 - 12/28</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網限定；買滿 $249 送即食燕麥片；買滿 $250 送 $50 現金券；滿 $399 送 $100 現金券；剩餘少量產品</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Kotex 高潔絲清爽透氣特長護墊 40片 x 12包（原箱）</td><td>$204（店方標示原價 $246）</td><td>$220</td><td>Watsons網店 - 12/28</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網限定；買滿 $299 送花菇鮑魚；買滿 $139 送潔膚液；買滿 $168 送蘋果茉莉飲品 x 2；剩餘少量產品</td></tr>
+<tr data-platform="萬寧" data-cat="食品"><td><strong>萬寧</strong><br><span class="d63-cattag">食品</span><br>Isocal 愛素寶 100 Mini 高能量營養品（香蕉味）100毫升 x 12包（原箱）</td><td>$244.80</td><td>$244.8</td><td>Watsons網店 - 12/29</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網限定</td></tr>
+<tr data-platform="萬寧" data-cat="母嬰"><td><strong>萬寧</strong><br><span class="d63-cattag">母嬰</span><br>Huggies Natural 好奇天然透氣學習褲加大碼 40片 x 4包（原箱）</td><td>$567（店方標示原價 $756，照價75折）</td><td>$604.8</td><td>Watsons網店 - 12/29</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網限定；買滿 $899 送萬寧 $200 禮券；送萬寧 $50 禮券</td></tr>
+<tr data-platform="萬寧" data-cat="母嬰"><td><strong>萬寧</strong><br><span class="d63-cattag">母嬰</span><br>Pampers 幫寶適一級幫紙尿褲（大碼）52片 x 3包（原箱）</td><td>$438</td><td>$438</td><td>Watsons網店 - 12/30</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網限定；買2件75折；買滿 $2,000 送玩具反斗城禮品卡</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Mannings Guardian 法國玫瑰水療磨砂沐浴露 500毫升</td><td>$59.90（店方標示原價 $64.90），第2件半價；2 件比較：優惠總價 $89.85；參考總價 $129.8（萬寧網店 $64.9 × 2）</td><td>$64.9（自家價）</td><td>萬寧網店 - 12/27</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網限定；買滿 $99 送紅棗薑飲；買滿 $60 送 $15 現金券</td></tr>
+<tr data-platform="萬寧" data-cat="家居"><td><strong>萬寧</strong><br><span class="d63-cattag">家居</span><br>Mannings Guardian LINE FRIENDS Brown 柔軟印花面紙 180張 x 3包</td><td>$14（店方標示原價 $15.90），2件 $23；2 件比較：優惠總價 $23；參考總價 $31.8（萬寧網店 $15.9 × 2）</td><td>$15.9（自家價）</td><td>萬寧網店 - 12/27</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網限定；9折；買滿 $60 送 $15 現金券</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Mannings Guardian Line Friends 櫻花+薰衣草+杏仁奶沐浴套裝 1000毫升 x 3支</td><td>$43（店方標示原價 $52.90）</td><td>$52.9（自家價）</td><td>萬寧網店 - 12/27</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網限定；買滿 $99 送紅棗薑飲；買滿 $60 送 $15 現金券</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Pears 梨牌潤膚露 200毫升</td><td>$16（店方標示原價 $26.80）</td><td>$16</td><td>Watsons網店 - 12/28</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網限定；買滿 $300 送面膜；送修護霜旅行裝</td></tr>
+<tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d63-cattag">個人護理</span><br>Tiger Balm 虎標溫感膏藥布 9片</td><td>$56（店方標示原價 $77）</td><td>$56</td><td>Watsons網店 - 12/29</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網限定；送 Move Well 體驗裝 x 2；剩餘少量產品</td></tr>
+<tr data-platform="萬寧" data-cat="食品"><td><strong>萬寧</strong><br><span class="d63-cattag">食品</span><br>Little Freddie 有機紅粉佳人蘋果希臘式乳酪 100克 x 5包</td><td>$96（店方標示原價 $109.90），買3送1；4 件比較：優惠總價 $288；參考總價 $439.6（Watsons網店 $109.9 × 4）</td><td>$109.9</td><td>Watsons網店 - 12/29</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網限定；買滿 $399 送果蓉＋餐盤；買滿 $150 送果蓉；買滿 $1,200 送電磁爐；剩餘少量產品</td></tr>
+<tr data-platform="萬寧" data-cat="食品"><td><strong>萬寧</strong><br><span class="d63-cattag">食品</span><br>HiPP 喜寶有機米糊純米 200克</td><td>$56（店方標示原價 $58），買3送1；4 件比較：優惠總價 $168；參考總價 $156（HKTV Mall $39 × 4）</td><td>$39</td><td>HKTV Mall - 12/30</td><td>官網顯示，結束日未列明（12月30日查官網，今日未能再核實）</td><td>官網限定；買滿 $1,200 送電磁爐；送試用裝</td></tr>
+<tr data-platform="惠康" data-cat="食品"><td><strong>惠康</strong><br><span class="d63-cattag">食品</span><br>卡樂B宅卡B原味薯條新春版 90克</td><td>$60／3件，平均 $20／件；3 件比較：優惠總價 $60；參考總價未能核實</td><td>未能核實</td><td>新春版他台無同款價錢</td><td>1月1日至1月7日</td><td>今期堅係正；部分優惠不適用網店，邊啲未列明</td></tr>
+<tr data-platform="惠康" data-cat="家居"><td><strong>惠康</strong><br><span class="d63-cattag">家居</span><br>Tempo 迷你裝紙手巾天然無味 18包裝 Tamagotchi限定版</td><td>$36／2件，平均 $18／件；2 件比較：優惠總價 $36；參考總價未能核實</td><td>未能核實</td><td>限定版他台無同款價錢（百佳普通版單排標示 $26.9 係 1/1 價，版本不同唔計）</td><td>1月1日至1月7日</td><td>今期堅係正</td></tr>
+<tr data-platform="惠康" data-cat="家居"><td><strong>惠康</strong><br><span class="d63-cattag">家居</span><br>不銹鋼雪平鍋 20厘米連蓋</td><td>$59／件</td><td>未能核實</td><td>他台無同款價錢</td><td>12月25日至2027年1月21日</td><td>指定銷售分店；今日官網首頁未見，未能再確認在售</td></tr>
+<tr data-platform="惠康" data-cat="食品"><td><strong>惠康</strong><br><span class="d63-cattag">食品</span><br>越南急凍有皮石斑魚柳 380克</td><td>$39.9／件（店方標示原價 $85）</td><td>未能核實</td><td>品牌隨機派，他台無同款價錢</td><td>官網顯示，結束日未列明（1月2日查官網）</td><td>惠康網店；包裝及品牌隨機</td></tr>
+<tr data-platform="惠康" data-cat="食品"><td><strong>惠康</strong><br><span class="d63-cattag">食品</span><br>四海魚蛋／炸魚蛋 170克 ＜魚蛋／炸魚蛋＞</td><td>買1送1，$20／包，平均 $10／包；2 件比較：優惠總價 $20；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>官網顯示，結束日未列明（12月31日查官網，今日未能再核實）</td><td>惠康網店；須放 2 件入購物車；可否混款未列明</td></tr>
+<tr data-platform="惠康" data-cat="食品"><td><strong>惠康</strong><br><span class="d63-cattag">食品</span><br>灣仔碼頭粟米豬肉水餃家庭裝 840克</td><td>$51／包（店方標示原價 $74.9）</td><td>未能核實</td><td>窗口內他台無同款價錢（百佳同款 $51 係至12月17日，窗口外）</td><td>官網顯示，結束日未列明（1月2日查官網）</td><td>惠康網店；新舊包裝隨機；門市是否同價未列明</td></tr>
+<tr data-platform="惠康" data-cat="食品"><td><strong>惠康</strong><br><span class="d63-cattag">食品</span><br>維他檸檬茶 250毫升 6包裝</td><td>$19／排，$42／3排，平均 $14／排；3 件比較：優惠總價 $42；參考總價未能核實</td><td>未能核實</td><td>窗口內他台無同款價錢（惠康自家 $19 係 12/25 標價，窗口外且係自家價）</td><td>官網顯示，結束日未列明（1月2日查官網單排價，3排價 1月1日官方頁）</td><td>惠康網店；包裝隨機</td></tr>
+<tr data-platform="惠康" data-cat="食品"><td><strong>惠康</strong><br><span class="d63-cattag">食品</span><br>金象牌頂上茉莉香米 8公斤</td><td>$94.9／包（店方標示原價 $112.9）</td><td>未能核實</td><td>消委會格價 $99.8 至 $99.9 平台未指明，唔計；他台無指明平台同款價</td><td>官網顯示，結束日未列明（1月2日查官網）</td><td>惠康網店夠抵區；門市是否同價未列明</td></tr>
+<tr data-platform="惠康" data-cat="食品"><td><strong>惠康</strong><br><span class="d63-cattag">食品</span><br>甜匠沃柑 1包裝</td><td>$24／包（店方標示原價 $26）</td><td>未能核實</td><td>規格重量未列明，他台無同款價錢</td><td>1月1日至1月7日（今期堅醒你名單；價錢 1月2日查官網）</td><td>部分優惠不適用網店，邊啲未列明</td></tr>
+<tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d63-cattag">食品</span><br>維他奶鈣思寶 15克高蛋白質朱古力豆乳 480毫升</td><td>買任何產品加 $1 換購 1 支</td><td>未能核實</td><td>他台無同款價錢（OK便利店 85折後 $8.5 係非簡報平台且至12月20日）</td><td>至2027年1月5日</td><td>須讚好百佳 Facebook 並留言「快閃星期三」領券；限量 1,000 支</td></tr>
+<tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d63-cattag">食品</span><br>原箱可口可樂罐裝 24 x 330毫升</td><td>$80／箱（店方標示原價 $120）</td><td>$120</td><td>惠康網店 - 01/02</td><td>官網顯示，結束日未列明（1月1日官方頁，今日官網讀唔到未能再核實）</td><td>PNS 網購；門市是否同價未列明；每人限買數量未列明</td></tr>
+<tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d63-cattag">食品</span><br>費列羅金莎朱古力禮盒 16粒裝 200克</td><td>$59.9／盒（店方標示原價 $81.5）</td><td>未能核實</td><td>他台無同款價錢（HKTV Mall 30粒裝規格不同唔計）</td><td>官網顯示，結束日未列明（12月31日查官網，今日未能再核實）</td><td>PNS 網購；門市是否同價未列明</td></tr>
+<tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d63-cattag">食品</span><br>牛油果</td><td>$11／個，$26.8／3個；3 件比較：優惠總價 $26.8；參考總價未能核實</td><td>未能核實</td><td>產地規格未列明</td><td>官網顯示，結束日未列明（12月31日查官網，今日未能再核實）</td><td>PNS 網購</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>日本鹿兒島金柑約 225克</td><td>$38.9／包</td><td>未能核實</td><td>他台無同款價錢</td><td>12月25日至2027年1月6日</td><td>日本食品節除外分店</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>日本蜜柑約 400克</td><td>$24.9／包</td><td>未能核實</td><td>他台無同款價錢</td><td>12月25日至2027年1月6日</td><td>日本食品節除外分店</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>日本帶子（煮食用）約 2磅</td><td>$339（店方標示原價 $349）</td><td>未能核實</td><td>他台無同款價錢（消委會格價只有 454克／255克規格）</td><td>12月25日至2027年1月6日</td><td>日本食品節除外分店</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>雞肉丸（BESTPRICE by TOPVALU）1公斤增量裝</td><td>$39.9</td><td>未能核實</td><td>AEON 自家品牌，網店查無正常價</td><td>12月25日至2027年1月6日</td><td>日本食品節除外分店</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>綜合壽司盛（冬梅）</td><td>$159／盒</td><td>未能核實</td><td>規格未列明，他台無同款價錢</td><td>12月25日至2027年1月6日</td><td>日本食品節；壽司除外旺角、九龍灣、大窩口、尖沙咀及中島水產</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>章魚燒增量 6粒加 2粒裝</td><td>$29.9</td><td>未能核實</td><td>他台無同款價錢</td><td>12月25日至2027年1月6日</td><td>日本食品節；章魚燒除外尖沙咀</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>DAISHO 火鍋湯底 ＜各款＞</td><td>$37.9／2 件，平均 $18.95／件（店方標示單件價 $29.9）；2 件比較：優惠總價 $37.9；參考總價未能核實</td><td>未能核實</td><td>口味規格未指明，他台無同款價錢</td><td>12月25日至2027年1月6日</td><td>日本食品節除外分店</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>TOPVALU 秋田縣糯米日本年糕 500克</td><td>$36.9（店方標示原價 $39.9）</td><td>未能核實</td><td>AEON 自家品牌，網店查無正常價</td><td>12月25日至2027年1月6日</td><td>日本食品節除外分店</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>BESTPRICE 切片年糕 700克</td><td>$39.9（店方標示原價 $44.9）</td><td>未能核實</td><td>AEON 自家品牌，網店查無正常價</td><td>12月25日至2027年1月6日</td><td>日本食品節除外分店</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>神明特選米 2公斤</td><td>$75（店方標示原價 $99）</td><td>未能核實</td><td>他台無同款價錢</td><td>12月25日至2027年1月6日</td><td>日本食品節除外分店</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>KANETETSU 魚蛋 65克 ＜各款＞</td><td>買 2 送 1，單件 $17.9；3 件比較：優惠總價 $35.8；參考總價未能核實</td><td>未能核實</td><td>口味未指明，他台無同款價錢</td><td>12月25日至2027年1月6日</td><td>日本食品節除外分店</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>YAMASA 蟹柳棒 60克 x 10件裝</td><td>$47.9（店方標示原價 $79）</td><td>未能核實</td><td>他台無同款價錢</td><td>12月25日至2027年1月6日</td><td>日本食品節除外分店</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>北海道函館 3.7 鮮奶 1000毫升</td><td>$34.9（店方標示原價 $47.9）</td><td>未能核實</td><td>他台無同款價錢</td><td>12月25日至2027年1月6日</td><td>日本食品節除外分店</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>日本精選雪糕 ＜各款＞</td><td>$29.9／2 件，平均 $14.95／件（店方標示單件價 $24.9）；2 件比較：優惠總價 $29.9；參考總價未能核實</td><td>未能核實</td><td>口味規格未指明，他台無同款價錢</td><td>12月25日至2027年1月6日</td><td>日本食品節除外分店</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>KAGOME 精選果汁 195毫升 ＜各款＞</td><td>$20.9／3 件，平均 $6.97／件（店方標示單件價 $10.9）；3 件比較：優惠總價 $20.9；參考總價未能核實</td><td>未能核實</td><td>口味未指明，他台無同規格價錢</td><td>12月25日至2027年1月6日</td><td>日本食品節除外分店</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>三得利角瓶威士忌 700毫升</td><td>$188（店方標示原價 $268）</td><td>未能核實</td><td>他台無同款價錢（今日再搜同消委會格價均無）</td><td>12月25日至2027年1月6日</td><td>日本食品節除外分店</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>日本紅鱈蟹鉗約 500克</td><td>$179（店方標示原價 $199）</td><td>未能核實</td><td>他台規格未核實</td><td>至2027年1月6日</td><td>日本食品節</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>日本豚腩肉火鍋片約 200克</td><td>$42.9（店方標示原價 $49.9）</td><td>$37</td><td>PnS網店 - 12/30</td><td>至2027年1月6日</td><td>日本食品節</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>北川製菓冬甩 ＜各款＞</td><td>買 1 送 1，$14.9／2 件；2 件比較：優惠總價 $14.9；參考總價未能核實</td><td>未能核實</td><td>口味未指明，他台無同款價錢</td><td>至2027年1月6日</td><td>日本食品節，各款</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>九州和牛牛肩</td><td>$99／100克（店方標示原價 $149／100克）</td><td>未能核實</td><td>他台無同款價錢</td><td>至2027年1月6日</td><td>日本食品節</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>日本廣島蠔 3L 約 2磅</td><td>$199（店方標示原價 $209）</td><td>$218</td><td>HKTV Mall - 12/27</td><td>至2027年1月6日</td><td>日本食品節</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>日本熊本熊紅士多啤梨約 250克</td><td>$138／2 包（店方標示單包價 $79）；2 件比較：優惠總價 $138；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>至2027年1月6日</td><td>日本食品節</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>TOPVALU 新潟縣日本年糕 300克</td><td>$23.9（店方標示原價 $25.9）</td><td>未能核實</td><td>AEON 自家品牌，網店查無正常價</td><td>至2027年1月6日</td><td>日本食品節</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>宗家府切件泡菜（規格未列明）</td><td>$50／2 件，平均 $25／件（店方標示原價 $35.9／件）；2 件比較：優惠總價 $50；參考總價未能核實</td><td>未能核實</td><td>規格未列明；消委會格價 500克裝百佳 $39（01/02）規格未確認相同，不可用</td><td>12月31日至2027年1月3日</td><td>四天感謝日；會員／指定信用卡 95 折另計與否未列明</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>3分鐘快熟意粉 500克（品牌未列明）</td><td>$9.9／包（店方標示原價 $12.9／包）</td><td>未能核實</td><td>品牌未列明，他台無同款價錢</td><td>12月31日至2027年1月3日</td><td>四天感謝日</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>日本和牛漢堡（每件規格未列明）</td><td>$89／3 件，平均 $29.7／件；3 件比較：優惠總價 $89；參考總價未能核實</td><td>未能核實</td><td>規格未列明，他台無同款價錢</td><td>12月31日至2027年1月3日</td><td>四天感謝日</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>UCC 招牌咖啡（規格未列明）</td><td>$11.9／3 件，平均 $4／件；3 件比較：優惠總價 $11.9；參考總價未能核實</td><td>未能核實</td><td>規格未列明；消委會格價 UCC 即溶咖啡 114 70克 $35 規格未確認相同，不可用</td><td>12月31日至2027年1月3日</td><td>四天感謝日</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>淘大小磨麻油 ＜蒜蓉／鎮江香醋／蒸魚豉油／白米醋＞（規格未列明）</td><td>$9.9／件（店方標示原價 $12.9 至 $15.9／件）</td><td>未能核實</td><td>規格未列明；消委會格價小磨麻油 150毫升惠康 $10、蒸魚豉油 500毫升惠康 $10（01/02）規格未確認相同，不可用</td><td>12月31日至2027年1月3日</td><td>四天感謝日；五款同價合併</td></tr>
+<tr data-platform="AEON" data-cat="家居"><td><strong>AEON</strong><br><span class="d63-cattag">家居</span><br>關萬壽 7吋骨刀</td><td>$98／把（店方標示原價 $238／把）</td><td>未能核實</td><td>他台無同款價錢</td><td>12月31日至2027年1月3日</td><td>四天感謝日廚具</td></tr>
+<tr data-platform="AEON" data-cat="家居"><td><strong>AEON</strong><br><span class="d63-cattag">家居</span><br>輕量煎鍋（品牌／尺寸未列明）</td><td>$88／個（店方標示原價 $158／個）</td><td>未能核實</td><td>品牌規格未列明，他台無同款價錢</td><td>12月31日至2027年1月3日</td><td>四天感謝日廚具</td></tr>
+<tr data-platform="AEON" data-cat="家居"><td><strong>AEON</strong><br><span class="d63-cattag">家居</span><br>origo 電磁爐（型號未列明）</td><td>$220／部（店方標示原價 $358／部）</td><td>未能核實</td><td>型號未列明，他台無同款價錢</td><td>12月31日至2027年1月3日</td><td>四天感謝日廚具</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>維他 0糖檸檬茶 250毫升 x 6包裝 ＜0糖檸檬茶／鴨屎香檸檬茶／大紅袍手指檸檬茶＞</td><td>$12.9（店方標示原價 $18.9）</td><td>未能核實</td><td>他台無同口味價錢（消委會格價只有原味檸檬茶 250毫升 x 6，屈臣氏 $17，口味不同不可用）</td><td>2027年1月1日至31日</td><td>心動價</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>BESTPRICE 比利時朱古力棒 5件裝</td><td>$15.9（店方標示原價 $17.9）</td><td>未能核實</td><td>AEON 自家品牌，網店查無正常價</td><td>2027年1月1日至31日</td><td>心動價</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>LACTIMA 芝士片 130克 ＜各款＞</td><td>$16.9（店方標示原價 $17.9）</td><td>未能核實</td><td>他台無同款價錢</td><td>2027年1月1日至31日</td><td>心動價，波蘭直送</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>JINSUNMI 切件泡菜 400克</td><td>$19.9（店方標示原價 $29.9）</td><td>未能核實</td><td>他台無同款價錢</td><td>2027年1月1日至31日</td><td>心動價</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>日清和風昆布味讚岐烏冬 5包裝 ＜和風昆布味讚岐烏冬／急凍豬骨拉麵＞</td><td>$19.9（店方標示原價 $25.9）</td><td>未能核實</td><td>他台無同款價錢</td><td>2027年1月1日至31日</td><td>心動價</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>農心杯麵 65克 ＜辛辣／石鍋／辣白菜／辣白菜芝士，65至70克＞</td><td>$5.5（店方標示原價 $7.9）</td><td>$8</td><td>惠康 - 01/02（消委會格價，辛辣味 65克；惠康另有買 3 件 $18；其他口味未核實）</td><td>2027年1月1日至31日</td><td>心動價</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>KANESU 田舍黑蕎麥麵 320克</td><td>$15.9（店方標示原價 $19.9）</td><td>未能核實</td><td>他台無同款價錢</td><td>2027年1月1日至31日</td><td>心動價</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>日清芝麻油 130克</td><td>$15.9（店方標示原價 $22.9）</td><td>未能核實</td><td>他台無同規格價錢</td><td>2027年1月1日至31日</td><td>心動價</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>金城雜果啫喱糖 190克</td><td>$19.9（店方標示原價 $24.9）</td><td>未能核實</td><td>他台無同款價錢</td><td>2027年1月1日至31日</td><td>心動價</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>日本麒麟午後檸檬紅茶 1.5公升 ＜午後檸檬紅茶／午後紅茶＞</td><td>$14.9（店方標示原價 $19.9）</td><td>未能核實</td><td>他台窗口內無同款價錢（city's super 網店 $25 來源約 12月23日，出窗口不可用）</td><td>2027年1月1日至31日</td><td>心動價</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>惠比壽啤酒 350毫升 x 6罐裝</td><td>$65（店方標示原價 $90）</td><td>未能核實</td><td>他台無同款價錢</td><td>2027年1月1日至31日</td><td>心動價</td></tr>
+<tr data-platform="AEON" data-cat="個人護理"><td><strong>AEON</strong><br><span class="d63-cattag">個人護理</span><br>健力氏消毒濕紙巾 10片裝 ＜殺菌／綿柔／迪士尼彼思達摩版＞</td><td>$7（店方標示原價 $10）</td><td>$10</td><td>屈臣氏 - 01/02（消委會格價，迪士尼版 10片裝；其他款未核實）</td><td>2027年1月1日至31日</td><td>心動價</td></tr>
+<tr data-platform="AEON" data-cat="個人護理"><td><strong>AEON</strong><br><span class="d63-cattag">個人護理</span><br>DARLIE 全亮白青檸薄荷牙膏 140克 ＜青檸薄荷／竹炭深潔＞</td><td>$10（店方標示原價 $20.9）</td><td>未能核實</td><td>他台無單支同款價錢（消委會格價青檸薄荷 140克 x 3 屈臣氏 $35.9 係三支裝，規格不同不可用）</td><td>2027年1月1日至31日</td><td>心動價</td></tr>
+<tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d63-cattag">食品</span><br>龍角散草本潤喉糖獨立包裝 ＜薄荷／黑加侖及藍莓味，克數未列明＞</td><td>$21.9（店方標示原價 $27.9）</td><td>未能核實</td><td>規格未列明；消委會格價薄荷味 10粒 40克惠康／萬寧 $10.9 規格未確認相同，不可用</td><td>2027年1月1日至31日</td><td>心動價</td></tr>
+<tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d63-cattag">個人護理</span><br>護舒寶熊抱安睡褲夜用加大碼 4片 x 2</td><td>$75.9，買2送2；4 件比較：優惠總價 $151.8；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>1月1日至7日</td><td>網店指定產品，輸入數量4件；二手來源引官方優惠頁</td></tr>
+<tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d63-cattag">個人護理</span><br>護舒寶熊抱安睡褲 L碼 4片</td><td>$39.9，買2送2；4 件比較：優惠總價 $79.8；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>1月1日至7日</td><td>網店指定產品，輸入數量4件；二手來源引官方優惠頁</td></tr>
+<tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d63-cattag">個人護理</span><br>高潔絲蔓越莓抑菌 28厘米 15片</td><td>$38，買2送2；4 件比較：優惠總價 $76；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>1月1日至7日</td><td>網店指定產品，輸入數量4件；二手來源引官方優惠頁</td></tr>
+<tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d63-cattag">個人護理</span><br>高潔絲日用安心褲 M-L（1褲＋4片瞬吸芯）</td><td>$30，買2送2；4 件比較：優惠總價 $60；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>1月1日至7日</td><td>網店指定產品，輸入數量4件；二手來源引官方優惠頁</td></tr>
+<tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d63-cattag">個人護理</span><br>樂而雅超薄甜夢安睡褲 S-M 3片</td><td>$26.9，買2送2；4 件比較：優惠總價 $53.8；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>1月1日至7日</td><td>網店指定產品，輸入數量4件；二手來源引官方優惠頁</td></tr>
+<tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d63-cattag">個人護理</span><br>護舒寶液體衛生巾 PRO 27厘米 9片</td><td>$49.9，買2送2；4 件比較：優惠總價 $99.8；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>1月1日至7日</td><td>網店指定產品，輸入數量4件；二手來源引官方優惠頁</td></tr>
+<tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d63-cattag">個人護理</span><br>曼 Body basics 螺旋藻 240毫克 120粒</td><td>$79 換購</td><td>$149</td><td>PnS - 12/30</td><td>結束日未列明（12月30日查官網，今日未能再核實）</td><td>易賞錢會員買任何產品換購；是否仍有效未核實</td></tr>
+<tr data-platform="屈臣氏" data-cat="食品"><td><strong>屈臣氏</strong><br><span class="d63-cattag">食品</span><br>LABNOSH 蛋白飲品</td><td>$55／2件；2 件比較：優惠總價 $55；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>12月23日至2027年1月14日</td><td>門市及網店同步；規格未列明</td></tr>
+<tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d63-cattag">個人護理</span><br>維固力孖裝</td><td>$760（店方標示原價 $1,015）</td><td>$760</td><td>萬寧網店 - 12/27</td><td>限時優惠，結束日未列明（12月30日查官網，今日未能再核實）</td><td>門市及網店同步；另有二手來源標 $746，未能確認今日價</td></tr>
+<tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d63-cattag">個人護理</span><br>屈臣氏花形或貓爪形泡沫潔手液</td><td>$19.9</td><td>$19.9（自家價）</td><td>Watsons網店 - 12/29</td><td>期間未列明（12月30日查官網，今日未能再核實）</td><td>自家品牌限時優惠；規格未列明</td></tr>
+<tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d63-cattag">個人護理</span><br>SKYLINE 舒適免洗襪</td><td>$23／件</td><td>$29（自家價）</td><td>Watsons網店 - 12/30</td><td>期間未列明（12月30日查官網，今日未能再核實）</td><td>自家品牌限時優惠；規格未列明</td></tr>
+<tr data-platform="759阿信屋" data-cat="食品"><td><strong>759阿信屋</strong><br><span class="d63-cattag">食品</span><br>Bio Pastis 開心果白朱古力蛋糕 750克</td><td>$121.7（會員 77 折）</td><td>$158（自家價）</td><td>759 - 12/30</td><td>期間限定，售完即止</td><td>759 會員價；各分店供應款式及數量不同</td></tr>
+<tr data-platform="759阿信屋" data-cat="食品"><td><strong>759阿信屋</strong><br><span class="d63-cattag">食品</span><br>Bio Pastis 巴斯克芝士蛋糕 580克 ＜巴斯克芝士／提拉米蘇（無酒精）＞</td><td>$106.3（會員 77 折）</td><td>$138（自家價）</td><td>759 - 12/30</td><td>期間限定，售完即止</td><td>759 會員價；各分店供應款式及數量不同</td></tr>
+<tr data-platform="759阿信屋" data-cat="食品"><td><strong>759阿信屋</strong><br><span class="d63-cattag">食品</span><br>Bio Pastis 檸檬蛋糕 600克</td><td>$106.3（會員 77 折）</td><td>未能核實</td><td>759 獨家，自家正價未核實（不可由 77 折倒推）</td><td>期間限定，售完即止</td><td>759 會員價；各分店供應款式及數量不同</td></tr>
+<tr data-platform="city'super" data-cat="食品"><td><strong>city's super</strong><br><span class="d63-cattag">食品</span><br>北海道帶子蘿蔔糕券 750克</td><td>$214.2</td><td>$238（自家價）</td><td>city's super網店 - 12/30</td><td>至 2027年1月3日</td><td>E-Shop 網頁／App；換領期 2027年2月1日至3日，須揀自取分店</td></tr>
+<tr data-platform="city'super" data-cat="食品"><td><strong>city's super</strong><br><span class="d63-cattag">食品</span><br>沖繩黑糖紅棗年糕券</td><td>$169.2</td><td>$188（自家價）</td><td>city's super網店 - 12/30</td><td>至 2027年1月3日</td><td>同上</td></tr>
+<tr data-platform="city'super" data-cat="食品"><td><strong>city's super</strong><br><span class="d63-cattag">食品</span><br>傳統芋頭糕券</td><td>$178.2</td><td>$198（自家價）</td><td>city's super網店 - 12/30</td><td>至 2027年1月3日</td><td>同上</td></tr>
+</tbody></table></div>
+<p class="no-result hidden" id="tableNone63">無符合篩選條件的產品。</p>
+</div></section>
+<footer class="notes"><p>價錢以門市／網店當日為準。數量有限，售完即止。</p></footer>
+</section>
+<section class="pane pane-text" aria-label="文字"><div class="pre-scroll"><pre class="plain" id="plainText63">1月2日（星期六）
+
+搜查 10 個平台：百佳、惠康、萬寧、AEON、屈臣氏、HKTV Mall、DON DON DONKI、759 阿信屋、SOGO、city's super。10 個今日都有特別優惠。
+
+今日重點：
+- 萬寧今日出位價只限今日，門店同步：Imperial Healer 太醫殿蟲草王 Cs-4 60粒 $199（店方標示原價 $359），買 6 送 1。DR PLANT 植物醫生面膜 7片三款各 $88，買 1 送 1。買 5 件 DARLIE 全亮白極緻酵素牙膏 120克送 MOOMIN 20 吋行李箱 1 個，至 1月7日。滙豐信用卡最紅冬日賞今日星期六額外 10% 回贈，至 2月28日。
+- 惠康網店大折日今日最後一日：惠康同 Market Place 網店及 yuu 網購，送貨上門折實滿 $888 享 88 折，須先領券。完成訂單後 14 日內再送 $200 電子券。今期堅醒你／堅係正至 1月7日：卡樂B宅卡B薯條 90克 $60／3件，Tempo Tamagotchi 限定版紙手巾 $36／2件，佳能產品 2 件 85 折，買佳能滿 $108 送米同衛生紙。北海道 Chill 賞抽獎至 1月7日。
+- 百佳滙豐 easy／白金 Visa 會員日今日適用：連結易賞錢後門市滿 $100 或 PNS 網購滿 $800 享 92 折，上限 $64。滴露家居清潔買滿 $299 送贈品（店方標示總值 $413），至 1月7日。落佳拎滿 $250 輸入碼 JANCNC27 減 $20。維他奶鈣思寶朱古力豆乳加 $1 換購至 1月5日。GREAT 買 Waitrose 產品送朱古力今日最後一日。
+- AEON 四天感謝日至 1月3日：憑會員卡或指定 AEON 信用卡照價 95 折。今日同時係每月 2 號感謝日，同一 95 折不可疊加。心動價新一期至 1月31日：農心杯麵 65克 $5.5，DARLIE 牙膏 140克 $10，惠比壽啤酒 6 罐裝 $65，維他檸檬茶 6 包裝 $12.9。日本食品節至 1月6日，會員買廣告商品 3 倍積分。賀年年糕券推廣至 1月24日。
+- 屈臣氏網店新年優惠至 1月3日：易賞錢會員網店滿 $888 輸入碼 888HH 全單 88 折，滿 $468 減 $50 券，滿 $1,688 送 20 吋行李箱 1 個。精選維多C產品第 2 件半價，萊特維健金至 RTG 魚油 60粒 7 折。網店指定個人護理買 2 送 2 至 1月7日，買 3 件滿 $99 送威威洗衣珠 12粒。
+- HKTV Mall 星期六／日額外 85／95 折 1月2日至3日：門市自取滿 $99 輸入碼 Shoppick，送貨上門滿 $699 輸入碼 Delivery，指定標牌商品適用。今日星期六無 VIP 購物日。街市即日餸用 PayMe 付款滿 $500 即減 $35，至 1月31日。馬來西亞館碼 MYSAVE50 滿 $350 減 $50，至 1月31日。
+- 759 阿信屋樂悠咭 7 折 1月1日至3日，門市結帳出示樂悠咭適用，指定貨品除外。Bio Pastis 蛋糕會員 77 折期間限定，$106.3 起，售完即止。荃灣廣場分店購物送撲克牌 1 副，送完即止。
+- city's super EPS 實體店單筆淨額滿 $800 減 $50，至 1月5日，名額有限，人工收銀台適用。賀年糕券 E-Shop 早鳥 9 折至 1月3日，$169.2 起。利苑糕券買 2 張額外 95 折、3 張或以上額外 9 折，至 1月3日中午。海港城店滿 $300 加 $60 加購指定商品，至 1月3日。American Express 白金信用卡指定正價貨品 97 折進行中，雙倍積分至 2027年12月31日。
+- SOGO AURA 容祖兒演唱會門票換購至 1月3日：啟德店即日累積淨值滿 $5,000，可用 $1,500 換購 $1,280 門票 2 張，或 $2,000 換購 $1,680 門票 2 張，數量有限。Step Into Christmas Magic 至 1月3日，會員單一消費滿 $800 抽獎 1 次，啟德店飄雪表演今日 15:00 至 18:00 有場。滙豐信用卡累積滿 $3,500 額外 6% 回贈至 1月3日。
+- DON DON DONKI 安信 EarnMORE／PrimeCredit 卡單筆滿 $300 回 $30，至 2月28日，須 OmyCard App 登記。每晚 20:30 後熟食同刺身陸續減價，各分店陸續貼減價貼紙。
+
+AI推薦組合：
+組合 1：萬寧「今日出位價」組合（同一張發票）
+原因：蟲草王加面膜今日出位價一次買齊，面膜買 1 送 1。
+- Imperial Healer 太醫殿蟲草王 Cs-4 60粒 1 件 $199。
+- DR PLANT 植物醫生面膜 7片 2 件 $88（買 1 送 1）。
+合共：優惠總價 $287；參考價合共未能核實（兩款參考價未能核實）；慳未能核實。
+有效期至 1月2日，今日最後一日。
+
+組合 2：city's super「賀年糕券早鳥」組合（E-Shop 網頁／App）
+原因：三款糕券早鳥 9 折一次買齊，換領期 2月1日至3日。
+- 北海道帶子蘿蔔糕券 750克 1 張 $214.2。
+- 沖繩黑糖紅棗年糕券 1 張 $169.2。
+- 傳統芋頭糕券 1 張 $178.2。
+合共：優惠總價 $561.6；參考價合共 $624（$238＋$188＋$198）；慳 $62.4。
+有效期至 1月3日。
+
+組合 3：759 阿信屋「Bio Pastis 蛋糕」組合（同一張發票）
+原因：兩款蛋糕會員 77 折，期間限定一次買齊。
+- Bio Pastis 開心果白朱古力蛋糕 750克 1 件 $121.7。
+- Bio Pastis 巴斯克芝士蛋糕 580克 1 件 $106.3。
+合共：優惠總價 $228；參考價合共 $296（$158＋$138）；慳 $68。
+期間限定，售完即止。
+
+超市優惠：
+萬寧｜33 項優惠
+- [買贈] 【DARLIE 送 MOOMIN 行李箱，1月1日至7日】買 5 件 DARLIE 全亮白極緻酵素牙膏 120克，送 MOOMIN 20 吋輕便行李箱 1 個（店方標示價值 $459）。全線門市及官網，每張發票計，數量有限，送完即止。牙膏售價未列明。
+- [回贈] 【滙豐信用卡最紅冬日賞，至 2月28日】額外高達 10%「獎賞錢」回贈，Reward+ 登記。累積合資格簽賬滿 $1,000，單一淨額最少 $500。今日星期六額外 10% 適用。全期最多 $450「獎賞錢」或 7,000 飛行里數。
+- [滿額送] 【個人護理，結束日未列明】個人護理產品買 3 件滿 $99，送 AXE Plus 抗菌除噏洗衣液 1公升 1 件。每發票計，不包括醫學美容專櫃、出位價及換購價產品。
+- [買贈] 【女性衛生護理，結束日未列明】精選女性衛生護理用品買 1 送 1。買滿 $128 送李錦記海皇 XO 醬 80克 1 件。
+- [折扣] 【頭髮／染髮護理，結束日未列明】精選頭髮護理、染髮產品買第 2 件半價。買 2 件滿 $128 送維他奶鈣思寶高鈣燕麥大豆飲品 1公升 1 件。
+- [折扣] 【沐浴，結束日未列明】精選沐浴產品買第 2 件半價。
+- [滿額送] 【口腔護理，結束日未列明】口腔護理產品買滿 $148，送 Swashes 詩樂氏雪櫃除臭盒 100克 1 件。
+- [折扣] 【日韓頭髮護理，結束日未列明】精選產品買第 2 件半價。買 2 件滿 $128 送維他奶鈣思寶高鈣燕麥豆奶 1公升 1 件，買滿 $399 送 Lilyeve 防脫育髮洗髮露 200毫升 1 件。今日未再核實。
+- [折扣] 【本週購物攻略，結束日未列明】唇部／手部／身體護膚產品買滿 $88 照價 9 折。面膜／眼膜買滿 $188 照價 88 折。精選唇部護理、護膚套裝、護膚品、低敏護膚品買 2 件 75 折。精選面膜及眼膜買 2 送 1。精選 REJURAN 買 2 件 8 折。今日未再核實。
+- [優惠碼] 【電子優惠券，官網限定】碼 ROHM40：買 Rohto 樂敦產品 1 件減 $40，至 3月31日。今日未再核實。
+- [滿額送] 【品牌優惠，結束日未列明】Dove 多芬沐浴滿 $69 送贈品，沐浴／頭髮滿 $89 送贈品，滿 $149 送 $20 電子現金券，滿 $199 送 $25 電子現金券。官網限定。今日未逐項再核實。
+- [買贈] 【品牌優惠，結束日未列明】Friso 荷蘭美素佳兒金裝 800克買 5 件，送 VTech 好動小馬駒 1 件。
+- [送禮] 【品牌優惠，結束日未列明】Huggies 送 Natural Care 純水嬰兒濕紙巾 20片裝 x 2，門檻未列明。
+- [滿額送] 【品牌優惠，結束日未列明】Kotex／Plenitud 滿 $168，送清心婦寶果汁 250毫升 x 2。
+- [滿額送] 【品牌優惠，結束日未列明】買滿指定品牌產品滿 $399，送精美禮品隨機 2 件。每單一次，送完即止。
+- [滿額送] 【品牌優惠，結束日未列明】L'Oréal Paris 滿 $199，送金緻系列精華油 23毫升 2 支。
+- [滿額送] 【品牌優惠，結束日未列明】Maybelline 滿 $99，送月光柔霧定妝粉餅。
+- [滿額送] 【品牌優惠，結束日未列明】美贊臣 Enfinitas／Gentle Care 滿 $9,999，送 Dyson Hot+Cool AM09。只限送貨上門。
+- [滿額送] 【品牌優惠，結束日未列明】OLAY 滿 $888，送 $100 電子現金券。
+- [滿額送] 【品牌優惠，結束日未列明】Oral-B 滿 $399，送電子現金券 $100。
+- [滿額送] 【品牌優惠，結束日未列明】OLIVE YOUNG 滿 $288／$599 送贈品，贈品未列明。
+- [滿額送] 【品牌優惠，結束日未列明】WELLAGE 滿 $298／$398／$498 分級送贈品，贈品未列明。
+- [滿額送] 【品牌優惠，結束日未列明】Essential 滿 $99，贈 LINE FRIENDS 水杯。
+- [滿額送] 【品牌優惠，結束日未列明】lilyeve 滿 $399 送防脫育髮洗髮露 200毫升，滿 $599 即減 $50。
+- [折扣] 【品牌優惠，結束日未列明】DERMA LAB 精選精華 85 折，滿 $550／$750／$1,000 分級送贈品，贈品未列明。
+- [折扣] 【品牌優惠，結束日未列明】Avène 精選精華任選 2 件 75 折，滿 $550 即減 $50。
+- [滿額送] 【品牌優惠，結束日未列明】LIFE NUTRITION 康寧樂怡全線滿 $600 送 $50 電子現金券，滿 $1,000 送 $100。
+- [滿額送] 【品牌優惠，結束日未列明】Merries 滿 $800，送指定禮品。
+- [滿額送] 【品牌優惠，結束日未列明】WAKEMAKE 淨價滿 $899，送輕巧便攜多功能彩妝盒。
+- [買贈] 【品牌優惠，結束日未列明】AHC 買指定護膚產品 2 件送 $30 電子現金券，滿 $198／$349 送贈品，滿 $599 送電子現金券 $50。官網限定。
+- [滿額送] 【品牌優惠，結束日未列明】Curél 珂潤滿 $400，送深層高效保濕噴霧 45克 1 件及身體護理贈品 1 件。
+- [滿額送] 【冬季 BB 購物節，官網限定，結束日未列明】買精選嬰兒產品滿指定門檻，贈品價值高達 $2,836。每張發票計，送完即止。
+- [滿額送] 【李錦記，結束日未列明】花膠鮑魚滿 $199 送電子現金券 $18，滿 $299 再送 $38。
+
+惠康｜8 項優惠
+- [折扣] 【網店大折日，1月1日至2日，今日最後一日】惠康同 Market Place 網店及 yuu 網購，送貨上門單一交易折實滿 $888 享 88 折，須先領券。不包括初生嬰兒配方奶粉、指定月餅、禮券、商戶直送、印花換購品、包裝及送貨費。
+- [優惠券] 【網店大折日加送，1月1日至2日，今日最後一日】完成送貨訂單後 14 日內發 $200 電子券（4 張 $50，滿 $600 送貨訂單可用）。券有效期未列明。
+- [折扣] 【今期堅醒你／堅係正，1月1日至7日】今期產品包括卡樂B宅卡B薯條、Tempo 紙手巾、佳能產品等。部分優惠不適用於網店，另有只限 3 天優惠，邊啲產品屬 3 天未列明。具名產品價多在廣告圖內，未能核實嘅唔入表。
+- [折扣] 【佳能產品，1月1日至7日】買全線佳能產品 2 件 85 折。
+- [滿額送] 【佳能產品，1月1日至7日】買佳能產品滿 $108，送金象牌頂上茉莉香米 1公斤裝 2 包及倩絲衛生紙 12卷裝 1 件（店方標示總值 $92，贈品逐件正常價未能核實）。
+- [優惠] 【北海道 Chill 賞滑雪大抽獎，至 1月7日】單次滿 $50 登記收據抽獎，買指定食品多一次機會。3 個不同日子登記入終極抽獎。
+- [免運費] 【網店送貨，結束日未列明】訂單滿 $399 免費送貨。買滿 $50 可選網購店取免費自取。
+- [積分] 【肉類及海鮮 20倍 yuu 積分，結束日未列明】適用產品、門檻同結束日未列明，細則未能核實。
+
+百佳｜13 項優惠
+- [折扣] 【滙豐 easy／白金 Visa 會員日，今日 1月2日適用】每月 2、12、22 日，連結信用卡至易賞錢 App 後，門市單一淨交易滿 $100 或 PNS 網購滿 $800 享 92 折，每個戶口每個推廣日上限 $64。除外類別多，詳情以官方條款為準。至 2月28日。
+- [滿額送] 【滴露家居清潔，至 1月7日】全線滴露家居清潔產品買滿 $299 送贈品（店方標示總值 $413，贈品逐件正常價未能核實）。大部分香港門市及 PNS 網購適用，每張發票計，數量有限。
+- [優惠碼] 【落佳拎，結束日未列明】PNS 網購揀「落佳拎」店取，買滿 $250 輸入碼 JANCNC27 減 $20。
+- [回贈] 【AlipayHK 滿額減，至 1月31日】App 掃碼領券，門市單一消費滿 $200 以 AlipayHK 全單支付減 $20。領券後 3 日內用。
+- [折扣] 【Waitrose 30 周年，至 3月31日】買 Waitrose 產品滿 $300 減 $30。指定門店或 PNS 網購。今日未能官方重核。
+- [送禮] 【Waitrose 30 周年，至 1月2日，今日最後一日】GREAT 門市買任何 Waitrose 產品，向店員道「Happy 30th Anniversary」，免費獲贈 Waitrose 朱古力一份。今日未能官方重核。
+- [滿額送] 【Ferrero 送禮，至 2月18日】PNS 網購限定。買費列羅金莎／臻品／雪莎滿 $288 送限量保溫杯，滿 $888 送限量購物車。贈品價值未能核實。今日未能官方重核。
+- [買贈] 【女士衛生用品，結束日未列明】精選女士衛生用品買 1 送 1，須放 2 件入購物車。指定品牌未列明。今日未能官方重核。
+- [換領] 【SELECT 佳之選電子印花】印花派發已完結。已儲印花換 $20 門市電子券及使用期至 1月14日。今日未能官方重核。
+- [換領] 【易賞錢好賞換】推廣已完結。兌換期至 1月7日，200 分起換指定產品。今日未能官方重核。
+- [折扣] 【天水圍 +WOO 快閃特賣場，結束日未公佈】全場低至 2 折。今日未能官方重核。
+- [滿額送] 【維達旗艦店，結束日未列明】滿 $168／$278／$589 分級送紙品。今日未能官方重核。
+- [免運費] 【PNS 網購，結束日未列明】滿 $399 免運費。今日未能官方重核。
+
+AEON｜8 項優惠
+- [折扣] 【四天感謝日＋每月感謝日，至 1月3日】憑會員卡或指定 AEON 信用卡以指定付款方式購物，即時照價 95 折。今日同時係每月 2 號感謝日，同一 95 折不可疊加。AEON BETA 會員及部分貨品除外。
+- [積分] 【日本食品節，至 1月6日】會員買廣告商品 3 倍會員積分，AEON BETA 除外。部分商品同分店除外，詳情以官方單張為準。
+- [折扣] 【嘩！心動價！，1月1日至31日】超市部特價包括農心杯麵 $5.5、DARLIE 牙膏 140克 $10、惠比壽啤酒 6 罐裝 $65、維他檸檬茶 6 包裝 $12.9。另有美妝、嬰兒、玩具等部門特價，未逐件入表。
+- [折扣] 【賀年年糕券推廣，至 1月24日】利苑買 3 張或以上年糕禮券照價 95 折。美心買 2 張額外 95 折、3 張或以上額外 9 折。東海堂買 2 張或以上額外 86 折。於顧客服務部或 AEON 網上購物城購買。
+- [優惠] 【御節料理，至 1月24日】官方頁列明期間，詳情以官方為準。
+- [回贈] 【AEON 信用卡紫賞生活，至 2月28日】AEON 信用卡手機支付享 15X 積分，6% 回贈。
+- [優惠] 【2027 全年商戶優惠，至 12月31日】官方頁列明，商戶名單同詳情以官方單張為準。
+- [優惠] 【AEON STYLE 康怡限定解鎖美妝印記，至 3月31日】官方頁列明，詳情以官方為準。
+
+屈臣氏｜16 項優惠
+- [優惠碼] 【網店新年 Shopping 優惠，1月1日至3日】易賞錢會員網店買滿 $888 輸入碼 888HH 全單 88 折。每單一碼，數量有限。
+- [滿額送] 【網店新年 Shopping 優惠，1月1日至3日】消費滿 $1,688 送 20 吋行李箱 1 個。數量有限，先到先得。
+- [優惠券] 【網店精選產品，至 1月3日】滿 $468 減 $50，須先於優惠券專區獲取。
+- [折扣] 【網店新年 Shopping 優惠，1月1日至3日】精選維多C產品第 2 件半價。具名產品清單未列明。
+- [折扣] 【網店新年 Shopping 優惠，1月1日至3日】萊特維健金至 RTG 魚油 60粒 7 折。售價未列明。
+- [折扣] 【精選護理，結束日未列明】精選身體及手部護理產品買 2 件 75 折。肌研精選保濕系列 88 折後 $87.1／件。精選 NIVEA 細胞激活系列 65 折。精選新春大掃除產品買滿 $228 送贈品，贈品未列明。
+- [買贈] 【網店指定個人護理，1月1日至7日】指定個人護理產品買 2 送 2，輸入數量 4 件。具名貨品見表格一。
+- [滿額送] 【網店指定個人護理，1月1日至7日】買 3 件及滿 $99，送威威 BLOOM 金木犀桂花香洗衣珠 12粒裝。數量有限，不適用特快送貨。
+- [優惠碼] 【App 首單，結束日未列明】App／網店首單滿 $450 輸入 NEWAPP 減 $50。
+- [優惠券] 【門市 App 優惠券，結束日未列明】門市 App 優惠券購物滿 $250 減 $30。
+- [滿額送] 【自家品牌，結束日未列明】自家品牌產品滿 $60 送 $20 品牌優惠券，滿 $488 送 $50 品牌優惠券 2 張。易賞錢會員適用。今日未再核實。
+- [折扣] 【冬季瘋狂購物節，結束日未列明】易賞錢會員滿 $588 減 $60。今日未再核實。
+- [買贈] 【冬季瘋狂購物節，結束日未列明】精選 QUALITY 1ST 面膜買 2 送 1。CeraVe 兩件 75 折。日韓護髮買 1 送 1。Kotex／Laurier 買 2 送 2。今日未再核實。
+- [換領] 【冬季瘋狂購物節，結束日未列明】加 $9.9 換培傅仁草本。加 $13.9 換 Huggies 嬰兒濕巾。今日未再核實。
+- [折扣] 【冬季瘋狂購物節，結束日未列明】馬百良安宮牛黃丸 $2,499／2 件。天壽丸 9 折。保心安油 $72.9。金門一條根貼布／藥膏買 2 件 7 折。今日未再核實。
+- [滿額送] 【運動營養，進行中】買任何運動營養產品滿 $138，送 $20 健康產品優惠券。下次買精選健康產品滿 $60 可用。今日未再核實。
+
+HKTV Mall｜6 項優惠
+- [優惠碼] 【星期六／日額外 85／95 折，1月2日至3日】門市自取單一訂單合資格淨值滿 $99，輸入碼 Shoppick，指定標牌商品享額外 85 折或 95 折。折扣無上限，可重覆使用，名額有限。每次付款只可用 1 個碼。
+- [優惠碼] 【星期六／日額外 85／95 折，1月2日至3日】送貨上門單一訂單合資格淨值滿 $699，輸入碼 Delivery，指定標牌商品享額外 85 折或 95 折。
+- [優惠碼] 【馬來西亞館，至 1月31日】碼 MYSAVE50 滿 $350 減 $50。只限馬來西亞館指定產品，數量有限。
+- [優惠碼] 【街市即日餸 PayMe，至 1月31日】街市即日餸消費滿 $500 用 PayMe 付款即減 $35，唔使入碼。全期每人用 1 次，數量有限。
+- [免運費] 【免運費，結束日未列明】普通會員滿 $288 免運費，VIP 滿 $188，Gold VIP 滿 $88，Diamond VIP 滿 $1。未達門檻收 $40 運費，自取免運費。
+- [折扣] 【多買優惠專區，截止日未列明】指定商品買 2 件起享多買折扣，系統自動計算。今日未重核。
+
+DON DON DONKI｜3 項優惠
+- [回贈] 【安信卡回贈，至 2月28日】安信 EarnMORE／PrimeCredit 卡單一簽賬滿 $300 回 $30 現金回贈。整個推廣期每持卡人最多 $60，須 OmyCard App 登記。
+- [會員] 【會員生日禮遇，結束日未列明】DONKI App 會員生日月份可獲生日禮物或現金券，金額以 App 券面為準。今日未再核實。
+- [折扣] 【每晚熟食減價】每晚 20:30 後熟食／刺身陸續 8 折、7 折甚至半價，各分店陸續貼減價貼紙。今日未再核實。
+
+759 阿信屋｜4 項優惠
+- [折扣] 【樂悠咭 7 折，1月1日至3日】門市結帳出示樂悠咭並完成付款，正價貨品 7 折。不適用於折實價、換購價、多件價、買一送一、熱賣速銷價、特別優惠、次品／清貨價貨品。
+- [折扣] 【Bio Pastis 蛋糕，期間限定】會員 77 折：開心果白朱古力蛋糕 750克 $121.7，巴斯克芝士／提拉米蘇（無酒精）580克及檸檬蛋糕 600克各 $106.3。售完即止，各分店供應不同。
+- [送禮] 【荃灣廣場分店購物送撲克牌，結束日未列明】荃灣廣場分店消費購物送 759 撲克牌 1 副。數量有限，送完即止。
+- [換領] 【麵包印花換領券】儲印花已完結。已換得的免費電子換領券有效至 1月7日，可換綾鷹綠茶 650毫升或 Asahi 十六茶麥茶 660毫升 1 支。
+
+city's super｜6 項優惠
+- [折扣] 【EPS 滿額減，至 1月5日】EPS 實體店人工收銀台單筆淨額滿 $800 全數以 EPS 結賬減 $50。付款前告知店員並出示會員銀行卡，每位卡主每日 1 次，名額 10,000 份共享，先到先得。指定貨品除外。
+- [折扣] 【賀年糕券 E-Shop 早鳥，至 1月3日】指定賀年糕券 9 折，$169.2 起。換領期 2月1日至3日，須揀自取分店。每名顧客最多獲 $50 E-Shop eCoupon 1 張，1月11日至 2月10日 E-Shop 淨額滿 $300 用。
+- [折扣] 【利苑賀年糕券多買，至 1月3日中午】E-Shop 利苑賀年糕券買 2 張額外 95 折，買 3 張或以上額外 9 折，結帳自動扣減。單張價 $208 起。換領期 1月20日至 2月2日。
+- [換領] 【海港城店滿額加購，至 1月3日】海港城店單筆滿 $300，可以 $60 加購指定商品。只限海港城店，數量有限，唔可同其他優惠同用。加購品正常價未能核實。
+- [折扣] 【American Express 白金信用卡，進行中】指定正價貨品 97 折。city's super、LOG-ON、cookedDeli、city's super EKI 香港實體店適用。
+- [積分] 【American Express 白金信用卡雙倍積分，至 2027年12月31日】實體店消費賺雙倍 Membership Rewards 積分，每 $1 最高 6 分，每月額外上限 30,000 分。只限實體店。
+
+SOGO｜12 項優惠
+- [換領] 【AURA 容祖兒演唱會門票換購，1月1日至3日】SOGO Rewards 會員於啟德店即日累積淨值滿 $5,000，可於啟德店 9/F 收銀處以 $1,500 換購 1月19日《AURA 容祖兒演唱會》$1,280 門票 2 張，或 $2,000 換購 $1,680 門票 2 張。每名會員最多 2 張，數量有限。
+- [會員] 【Step Into Christmas Magic，至 1月3日】SOGO Rewards 會員於銅鑼灣／啟德店單一購物滿淨值 $800，可獲扭蛋抽獎機會 1 次。
+- [換領] 【Step Into Christmas Magic，至 1月3日】任何消費憑 App 指定電子券，換領香港迪士尼主題購物袋 1 個。
+- [換領] 【Step Into Christmas Magic，至 1月3日】11–1 月生日會員出示生日證明，憑 App 電子券換領生日限定貼紙。
+- [優惠] 【Step Into Christmas Magic，1月1日至3日】啟德店 G/F 戶外廣場飄雪表演今日有場，場次 15:00／16:00／17:00／18:00。
+- [換領] 【Step Into Christmas Magic，至 1月3日】啟德店掃描 5 個地點 QR code 完成任務，換領 Olaf 禮品 1 份。數量有限，每個會員號碼限換 1 次。禮品內容未列明。
+- [回贈] 【滙豐信用卡最紅購物優惠，至 1月3日】累積合資格簽賬滿 $3,500 享額外 6%「獎賞錢」回贈，最高額外 $700「獎賞錢」。銅鑼灣、啟德及網店適用，須先於滙豐 Reward+ 登記。
+- [折扣] 【萌貓控冬日必搶，銅鑼灣店 9/F，至 1月3日】飛貓商店日系貓咪圖案生活精品驚喜價。A-Fontane Mofusand 床品、法蘭絨毯優惠價。精選生活及床品低至 3 折。今日未重核。
+- [換領] 【萌貓控冬日必搶，至 1月3日】即日單一購物滿 $200 得印花 1 個，集齊 5 個可以超值優惠價換購特選貨品。今日未重核。
+- [優惠券] 【冬日 BB 購物節，至 1月5日】銅鑼灣店 7/F 及啟德店 6/F 嬰兒部，HIMAWARI 親子會卡會員單一淨值滿 $2,000 減 $160、滿 $1,000 減 $60。首 200 名新登記會員滿 $500 送保溫袋 1 個。
+- [換領] 【Holiday Beauty Delights，至 1月3日】啟德店美妝部 SOGO Rewards 會員於指定專櫃即日單一購物每滿 $500 得電子印花 1 個，集齊 6 個或 10 個換美食禮盒／彩妝護理服務／工作坊／護膚產品。
+- [換領] 【運動部暖心換購，至 1月5日】詳情以店內公布為準。今日未重核。
+
+表格一：
+萬寧｜個人護理｜Imperial Healer 太醫殿蟲草王 Cs-4 60粒｜$199（店方標示原價 $359），買6送1；7 件比較：優惠總價 $1,194；參考總價未能核實｜未能核實｜他台無同款價錢｜只限 1月2日｜今日出位價，門店同步；剩餘少量產品
+萬寧｜個人護理｜DR PLANT 植物醫生積雪草鎮靜肌膚面膜 7片｜$88，買1送1；2 件比較：優惠總價 $88；參考總價未能核實｜未能核實｜他台無同款價錢｜只限 1月2日｜今日出位價，門店同步
+萬寧｜個人護理｜DR PLANT 植物醫生石斛蘭親肌面膜 7片｜$88，買1送1；2 件比較：優惠總價 $88；參考總價未能核實｜未能核實｜他台無同款價錢｜只限 1月2日｜今日出位價，門店同步
+萬寧｜個人護理｜DR PLANT 植物醫生雪蓮雪白淨澈面膜 7片｜$88，買1送1；2 件比較：優惠總價 $88；參考總價未能核實｜未能核實｜他台無同款價錢｜只限 1月2日｜今日出位價，門店同步
+萬寧｜個人護理｜Life Nutrition 樂怡善 AC 藻鈣多 120粒｜$389，第2件半價；2 件比較：優惠總價 $583.5；參考總價未能核實｜未能核實｜他台無同款價錢｜官網今日顯示，結束日未列明｜送活絡油；滿 $488 送 $60 現金券；剩餘少量產品
+萬寧｜食品｜Suzumi 羽·酵茶枇杷葉混合發酵茶 20包 x 1.2克｜$198，第2件半價；2 件比較：優惠總價 $297；參考總價未能核實｜未能核實｜他台無同款價錢｜官網今日顯示，結束日未列明｜送活絡油；滿 $488 送 $60 現金券
+萬寧｜母嬰｜Holdbody 兒童 DHA 60粒｜$289，照價9折；折後約 $260.1｜未能核實｜他台無同款價錢｜官網今日顯示，結束日未列明｜滿 $1,500 送去水腫療程；App 限定滿 $800 送益生菌；送液體鈣；送活絡油；滿 $1,190 送 $50 現金券；滿 $488 送 $60 現金券
+萬寧｜個人護理｜Return 回本虎乳散 EX（強肺止咳配方）10包｜$299｜未能核實｜他台無同款價錢｜官網今日顯示，結束日未列明｜滿 $1,500 送去水腫療程；App 限定滿 $800 送益生菌；送活絡油；滿 $1,190 送 $50 現金券；滿 $688 送 $100 現金券
+萬寧｜個人護理｜WholeLove MED 愛完全醫學系列麥角硫因水光針 PDRN 60粒｜$1,099（店方標示原價 $1,299）｜未能核實｜他台無同款價錢｜官網今日顯示，結束日未列明｜送活絡油；滿 $488 送 $60 現金券
+萬寧｜個人護理｜Return 回本關節筋肌配方 240粒｜$359（店方標示原價 $399）｜未能核實｜他台無同款價錢｜官網今日顯示，結束日未列明｜滿 $1,500 送去水腫療程；App 限定滿 $800 送益生菌；送活絡油；滿 $1,190 送 $50 現金券；滿 $688 送 $100 現金券
+萬寧｜個人護理｜Swisse Ultiboost 無腥味高濃度野生魚油 1500毫克 200粒｜$199，第2件半價；2 件比較：優惠總價 $298.5；參考總價未能核實｜未能核實｜他台無同款價錢｜官網今日顯示，結束日未列明｜送活絡油；滿 $488 送 $60 現金券
+萬寧｜食品｜Optimum Nutrition 雙重特濃朱古力蛋白粉 1.98磅｜$496｜未能核實｜他台無同款價錢｜官網今日顯示，結束日未列明｜送活絡油；滿 $488 送 $60 現金券；剩餘少量產品
+萬寧｜個人護理｜Kose Cosmeport 高絲 Coenrich 藥用美白特潤蜜桃清香護手霜（傑尼龜）80克｜$55，買1送1；2 件比較：優惠總價 $55；參考總價未能核實｜未能核實｜自家價來源 12/26 已出窗口｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網顯示；結束日未列明
+萬寧｜個人護理｜Vaseline 凡士林水光豐盈精華唇蜜（櫻桃果蜜）10毫升｜$69.9，買2件75折；2 件比較：優惠總價 $104.85；參考總價未能核實｜未能核實｜自家價來源 12/26 已出窗口｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網顯示；結束日未列明
+萬寧｜個人護理｜AHC 醫美科研雙效精華限定套裝 1套｜$599，買1送1；2 件比較：優惠總價 $599；參考總價 $1,198（萬寧網店 $599 × 2）｜$599（自家價）｜萬寧網店 - 12/27｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網顯示；結束日未列明
+萬寧｜個人護理｜AESTURA 365 CERA-HA 全效屏障保濕安瓶 30毫升｜$159（店方標示原價 $220）；送精華，贈品規格未列明｜$220（自家價）｜萬寧網店 - 12/30｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網顯示；結束日未列明
+萬寧｜個人護理｜MIRAE 未來美專業院線 PDRN 外泌體新生面膜 3片｜$69.9，買2送1；3 件比較：優惠總價 $139.8；參考總價未能核實｜未能核實｜參考來源 12/26 已出窗口｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網顯示；結束日未列明
+萬寧｜個人護理｜AESTURA 365 全效屏障微囊修護霜 80毫升｜$159（店方標示原價 $220）；送精華，贈品規格未列明｜$220（自家價）｜萬寧網店 - 12/27｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網顯示；結束日未列明
+萬寧｜個人護理｜Colgate 高露潔聖誕閃耀限量版牙膏 95克｜$19.90（店方標示原價 $49.90）｜$19.8｜HKTV Mall - 12/29｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜結束日未列明；買滿 $188 送陶瓷杯／毛毯；官網顯示缺貨
+萬寧｜個人護理｜Vaseline 凡士林無香特潤修護精華雪融霜兩件裝 360克 x 2件｜$162（店方標示原價 $179）｜未能核實｜自家價來源 12/26 已出窗口｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜結束日未列明
+萬寧｜個人護理｜Listerine 李施德林全護漱口水 500毫升｜$44（店方標示原價 $48.80），買1送1；2 件比較：優惠總價 $44；參考總價 $70（HKTV Mall $35 × 2）｜$35｜HKTV Mall - 12/28｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜結束日未列明；官網顯示缺貨
+萬寧｜個人護理｜L'Oreal Paris 巴黎歐萊雅花蜜奢養膠原乳霜套裝（滋潤型）1套｜$319（店方標示原價 $425）｜$285｜Watsons網店 - 12/29｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜結束日未列明
+萬寧｜個人護理｜Rene Furterer 馥綠德雅活力强韌洗髮露 500毫升｜$190｜未能核實｜參考來源 12/26 已出窗口｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜結束日未列明
+萬寧｜食品｜NE:AR Shake It 高蛋白瘦身奶昔（朱古力味）45克 x 5包｜$179（店方標示原價 $199）｜$199（自家價）｜萬寧網店 - 12/27｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜結束日未列明
+萬寧｜食品｜Vita Green 維特健靈活關強肌羊奶粉 600克｜$399（店方標示原價 $439）｜$382｜HKTV Mall - 12/30｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜結束日未列明；買2件9折
+萬寧｜個人護理｜Colgate 高露潔全效專業深層牙齦修護牙膏（清涼薄荷）95克｜$54.90｜$54.9｜Watsons網店 - 12/28｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜買滿6件送原箱卷紙；買滿4件送不鏽鋼隨行杯／保溫水壺
+萬寧｜個人護理｜Viartril-S 維固力葡萄糖胺 500毫克 90粒｜$439｜$439｜Watsons網店 - 12/29｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜送 Move Well 體驗裝
+萬寧｜個人護理｜G-NiiB 微生態敏肌配方 28包｜$559，買3件88折；3 件比較：優惠總價 $1,475.76；參考總價 $1,644（HKTV Mall $548 × 3）｜$548｜HKTV Mall - 12/30｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜買3件88折；3件送 G-NiiB 免疫卓越配方
+萬寧｜母嬰｜Aveeno Baby 嬰兒天然燕麥水凝保濕面霜 60克｜$149，買1送1；2 件比較：優惠總價 $149；參考總價 $219.8（HKTV Mall $109.9 × 2）｜$109.9｜HKTV Mall - 12/30｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網限定；買滿 $1,200 送電磁爐；送試用裝；買滿 $199 送 $20 現金券；剩餘少量
+萬寧｜個人護理｜Hair Recipe 髮的食譜無花果白茶控油蓬鬆洗髮露 510克｜$99，買2送1；3 件比較：優惠總價 $198；參考總價 $297（Watsons網店 $99 × 3）｜$99｜Watsons網店 - 12/28｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網限定；買滿 $399 送洗髮露；買2件滿 $128 送燕麥豆奶
+萬寧｜家居｜Mannings Guardian 家居消毒濕紙巾 80片 x 24包（原箱）｜$432｜未能核實｜他台無同款價錢｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網限定；9折；買滿 $60 送 $15 現金券；缺貨
+萬寧｜個人護理｜Certainty 一定妥超特吸成人褲中碼 10片 x 6片（原箱）｜$370（店方標示原價 $516）｜$516（自家價）｜萬寧網店 - 12/28｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網限定；買滿 $249 送即食燕麥片；買滿 $250 送 $50 現金券；滿 $399 送 $100 現金券；剩餘少量產品
+萬寧｜個人護理｜Kotex 高潔絲清爽透氣特長護墊 40片 x 12包（原箱）｜$204（店方標示原價 $246）｜$220｜Watsons網店 - 12/28｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網限定；買滿 $299 送花菇鮑魚；買滿 $139 送潔膚液；買滿 $168 送蘋果茉莉飲品 x 2；剩餘少量產品
+萬寧｜食品｜Isocal 愛素寶 100 Mini 高能量營養品（香蕉味）100毫升 x 12包（原箱）｜$244.80｜$244.8｜Watsons網店 - 12/29｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網限定
+萬寧｜母嬰｜Huggies Natural 好奇天然透氣學習褲加大碼 40片 x 4包（原箱）｜$567（店方標示原價 $756，照價75折）｜$604.8｜Watsons網店 - 12/29｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網限定；買滿 $899 送萬寧 $200 禮券；送萬寧 $50 禮券
+萬寧｜母嬰｜Pampers 幫寶適一級幫紙尿褲（大碼）52片 x 3包（原箱）｜$438｜$438｜Watsons網店 - 12/30｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網限定；買2件75折；買滿 $2,000 送玩具反斗城禮品卡
+萬寧｜個人護理｜Mannings Guardian 法國玫瑰水療磨砂沐浴露 500毫升｜$59.90（店方標示原價 $64.90），第2件半價；2 件比較：優惠總價 $89.85；參考總價 $129.8（萬寧網店 $64.9 × 2）｜$64.9（自家價）｜萬寧網店 - 12/27｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網限定；買滿 $99 送紅棗薑飲；買滿 $60 送 $15 現金券
+萬寧｜家居｜Mannings Guardian LINE FRIENDS Brown 柔軟印花面紙 180張 x 3包｜$14（店方標示原價 $15.90），2件 $23；2 件比較：優惠總價 $23；參考總價 $31.8（萬寧網店 $15.9 × 2）｜$15.9（自家價）｜萬寧網店 - 12/27｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網限定；9折；買滿 $60 送 $15 現金券
+萬寧｜個人護理｜Mannings Guardian Line Friends 櫻花+薰衣草+杏仁奶沐浴套裝 1000毫升 x 3支｜$43（店方標示原價 $52.90）｜$52.9（自家價）｜萬寧網店 - 12/27｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網限定；買滿 $99 送紅棗薑飲；買滿 $60 送 $15 現金券
+萬寧｜個人護理｜Pears 梨牌潤膚露 200毫升｜$16（店方標示原價 $26.80）｜$16｜Watsons網店 - 12/28｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網限定；買滿 $300 送面膜；送修護霜旅行裝
+萬寧｜個人護理｜Tiger Balm 虎標溫感膏藥布 9片｜$56（店方標示原價 $77）｜$56｜Watsons網店 - 12/29｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網限定；送 Move Well 體驗裝 x 2；剩餘少量產品
+萬寧｜食品｜Little Freddie 有機紅粉佳人蘋果希臘式乳酪 100克 x 5包｜$96（店方標示原價 $109.90），買3送1；4 件比較：優惠總價 $288；參考總價 $439.6（Watsons網店 $109.9 × 4）｜$109.9｜Watsons網店 - 12/29｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網限定；買滿 $399 送果蓉＋餐盤；買滿 $150 送果蓉；買滿 $1,200 送電磁爐；剩餘少量產品
+萬寧｜食品｜HiPP 喜寶有機米糊純米 200克｜$56（店方標示原價 $58），買3送1；4 件比較：優惠總價 $168；參考總價 $156（HKTV Mall $39 × 4）｜$39｜HKTV Mall - 12/30｜官網顯示，結束日未列明（12月30日查官網，今日未能再核實）｜官網限定；買滿 $1,200 送電磁爐；送試用裝
+惠康｜食品｜卡樂B宅卡B原味薯條新春版 90克｜$60／3件，平均 $20／件；3 件比較：優惠總價 $60；參考總價未能核實｜未能核實｜新春版他台無同款價錢｜1月1日至1月7日｜今期堅係正；部分優惠不適用網店，邊啲未列明
+惠康｜家居｜Tempo 迷你裝紙手巾天然無味 18包裝 Tamagotchi限定版｜$36／2件，平均 $18／件；2 件比較：優惠總價 $36；參考總價未能核實｜未能核實｜限定版他台無同款價錢（百佳普通版單排標示 $26.9 係 1/1 價，版本不同唔計）｜1月1日至1月7日｜今期堅係正
+惠康｜家居｜不銹鋼雪平鍋 20厘米連蓋｜$59／件｜未能核實｜他台無同款價錢｜12月25日至2027年1月21日｜指定銷售分店；今日官網首頁未見，未能再確認在售
+惠康｜食品｜越南急凍有皮石斑魚柳 380克｜$39.9／件（店方標示原價 $85）｜未能核實｜品牌隨機派，他台無同款價錢｜官網顯示，結束日未列明（1月2日查官網）｜惠康網店；包裝及品牌隨機
+惠康｜食品｜四海魚蛋／炸魚蛋 170克 ＜魚蛋／炸魚蛋＞｜買1送1，$20／包，平均 $10／包；2 件比較：優惠總價 $20；參考總價未能核實｜未能核實｜他台無同款價錢｜官網顯示，結束日未列明（12月31日查官網，今日未能再核實）｜惠康網店；須放 2 件入購物車；可否混款未列明
+惠康｜食品｜灣仔碼頭粟米豬肉水餃家庭裝 840克｜$51／包（店方標示原價 $74.9）｜未能核實｜窗口內他台無同款價錢（百佳同款 $51 係至12月17日，窗口外）｜官網顯示，結束日未列明（1月2日查官網）｜惠康網店；新舊包裝隨機；門市是否同價未列明
+惠康｜食品｜維他檸檬茶 250毫升 6包裝｜$19／排，$42／3排，平均 $14／排；3 件比較：優惠總價 $42；參考總價未能核實｜未能核實｜窗口內他台無同款價錢（惠康自家 $19 係 12/25 標價，窗口外且係自家價）｜官網顯示，結束日未列明（1月2日查官網單排價，3排價 1月1日官方頁）｜惠康網店；包裝隨機
+惠康｜食品｜金象牌頂上茉莉香米 8公斤｜$94.9／包（店方標示原價 $112.9）｜未能核實｜消委會格價 $99.8 至 $99.9 平台未指明，唔計；他台無指明平台同款價｜官網顯示，結束日未列明（1月2日查官網）｜惠康網店夠抵區；門市是否同價未列明
+惠康｜食品｜甜匠沃柑 1包裝｜$24／包（店方標示原價 $26）｜未能核實｜規格重量未列明，他台無同款價錢｜1月1日至1月7日（今期堅醒你名單；價錢 1月2日查官網）｜部分優惠不適用網店，邊啲未列明
+PnS｜食品｜維他奶鈣思寶 15克高蛋白質朱古力豆乳 480毫升｜買任何產品加 $1 換購 1 支｜未能核實｜他台無同款價錢（OK便利店 85折後 $8.5 係非簡報平台且至12月20日）｜至2027年1月5日｜須讚好百佳 Facebook 並留言「快閃星期三」領券；限量 1,000 支
+PnS｜食品｜原箱可口可樂罐裝 24 x 330毫升｜$80／箱（店方標示原價 $120）｜$120｜惠康網店 - 01/02｜官網顯示，結束日未列明（1月1日官方頁，今日官網讀唔到未能再核實）｜PNS 網購；門市是否同價未列明；每人限買數量未列明
+PnS｜食品｜費列羅金莎朱古力禮盒 16粒裝 200克｜$59.9／盒（店方標示原價 $81.5）｜未能核實｜他台無同款價錢（HKTV Mall 30粒裝規格不同唔計）｜官網顯示，結束日未列明（12月31日查官網，今日未能再核實）｜PNS 網購；門市是否同價未列明
+PnS｜食品｜牛油果｜$11／個，$26.8／3個；3 件比較：優惠總價 $26.8；參考總價未能核實｜未能核實｜產地規格未列明｜官網顯示，結束日未列明（12月31日查官網，今日未能再核實）｜PNS 網購
+AEON｜食品｜日本鹿兒島金柑約 225克｜$38.9／包｜未能核實｜他台無同款價錢｜12月25日至2027年1月6日｜日本食品節除外分店
+AEON｜食品｜日本蜜柑約 400克｜$24.9／包｜未能核實｜他台無同款價錢｜12月25日至2027年1月6日｜日本食品節除外分店
+AEON｜食品｜日本帶子（煮食用）約 2磅｜$339（店方標示原價 $349）｜未能核實｜他台無同款價錢（消委會格價只有 454克／255克規格）｜12月25日至2027年1月6日｜日本食品節除外分店
+AEON｜食品｜雞肉丸（BESTPRICE by TOPVALU）1公斤增量裝｜$39.9｜未能核實｜AEON 自家品牌，網店查無正常價｜12月25日至2027年1月6日｜日本食品節除外分店
+AEON｜食品｜綜合壽司盛（冬梅）｜$159／盒｜未能核實｜規格未列明，他台無同款價錢｜12月25日至2027年1月6日｜日本食品節；壽司除外旺角、九龍灣、大窩口、尖沙咀及中島水產
+AEON｜食品｜章魚燒增量 6粒加 2粒裝｜$29.9｜未能核實｜他台無同款價錢｜12月25日至2027年1月6日｜日本食品節；章魚燒除外尖沙咀
+AEON｜食品｜DAISHO 火鍋湯底 ＜各款＞｜$37.9／2 件，平均 $18.95／件（店方標示單件價 $29.9）；2 件比較：優惠總價 $37.9；參考總價未能核實｜未能核實｜口味規格未指明，他台無同款價錢｜12月25日至2027年1月6日｜日本食品節除外分店
+AEON｜食品｜TOPVALU 秋田縣糯米日本年糕 500克｜$36.9（店方標示原價 $39.9）｜未能核實｜AEON 自家品牌，網店查無正常價｜12月25日至2027年1月6日｜日本食品節除外分店
+AEON｜食品｜BESTPRICE 切片年糕 700克｜$39.9（店方標示原價 $44.9）｜未能核實｜AEON 自家品牌，網店查無正常價｜12月25日至2027年1月6日｜日本食品節除外分店
+AEON｜食品｜神明特選米 2公斤｜$75（店方標示原價 $99）｜未能核實｜他台無同款價錢｜12月25日至2027年1月6日｜日本食品節除外分店
+AEON｜食品｜KANETETSU 魚蛋 65克 ＜各款＞｜買 2 送 1，單件 $17.9；3 件比較：優惠總價 $35.8；參考總價未能核實｜未能核實｜口味未指明，他台無同款價錢｜12月25日至2027年1月6日｜日本食品節除外分店
+AEON｜食品｜YAMASA 蟹柳棒 60克 x 10件裝｜$47.9（店方標示原價 $79）｜未能核實｜他台無同款價錢｜12月25日至2027年1月6日｜日本食品節除外分店
+AEON｜食品｜北海道函館 3.7 鮮奶 1000毫升｜$34.9（店方標示原價 $47.9）｜未能核實｜他台無同款價錢｜12月25日至2027年1月6日｜日本食品節除外分店
+AEON｜食品｜日本精選雪糕 ＜各款＞｜$29.9／2 件，平均 $14.95／件（店方標示單件價 $24.9）；2 件比較：優惠總價 $29.9；參考總價未能核實｜未能核實｜口味規格未指明，他台無同款價錢｜12月25日至2027年1月6日｜日本食品節除外分店
+AEON｜食品｜KAGOME 精選果汁 195毫升 ＜各款＞｜$20.9／3 件，平均 $6.97／件（店方標示單件價 $10.9）；3 件比較：優惠總價 $20.9；參考總價未能核實｜未能核實｜口味未指明，他台無同規格價錢｜12月25日至2027年1月6日｜日本食品節除外分店
+AEON｜食品｜三得利角瓶威士忌 700毫升｜$188（店方標示原價 $268）｜未能核實｜他台無同款價錢（今日再搜同消委會格價均無）｜12月25日至2027年1月6日｜日本食品節除外分店
+AEON｜食品｜日本紅鱈蟹鉗約 500克｜$179（店方標示原價 $199）｜未能核實｜他台規格未核實｜至2027年1月6日｜日本食品節
+AEON｜食品｜日本豚腩肉火鍋片約 200克｜$42.9（店方標示原價 $49.9）｜$37｜PnS網店 - 12/30｜至2027年1月6日｜日本食品節
+AEON｜食品｜北川製菓冬甩 ＜各款＞｜買 1 送 1，$14.9／2 件；2 件比較：優惠總價 $14.9；參考總價未能核實｜未能核實｜口味未指明，他台無同款價錢｜至2027年1月6日｜日本食品節，各款
+AEON｜食品｜九州和牛牛肩｜$99／100克（店方標示原價 $149／100克）｜未能核實｜他台無同款價錢｜至2027年1月6日｜日本食品節
+AEON｜食品｜日本廣島蠔 3L 約 2磅｜$199（店方標示原價 $209）｜$218｜HKTV Mall - 12/27｜至2027年1月6日｜日本食品節
+AEON｜食品｜日本熊本熊紅士多啤梨約 250克｜$138／2 包（店方標示單包價 $79）；2 件比較：優惠總價 $138；參考總價未能核實｜未能核實｜他台無同款價錢｜至2027年1月6日｜日本食品節
+AEON｜食品｜TOPVALU 新潟縣日本年糕 300克｜$23.9（店方標示原價 $25.9）｜未能核實｜AEON 自家品牌，網店查無正常價｜至2027年1月6日｜日本食品節
+AEON｜食品｜宗家府切件泡菜（規格未列明）｜$50／2 件，平均 $25／件（店方標示原價 $35.9／件）；2 件比較：優惠總價 $50；參考總價未能核實｜未能核實｜規格未列明；消委會格價 500克裝百佳 $39（01/02）規格未確認相同，不可用｜12月31日至2027年1月3日｜四天感謝日；會員／指定信用卡 95 折另計與否未列明
+AEON｜食品｜3分鐘快熟意粉 500克（品牌未列明）｜$9.9／包（店方標示原價 $12.9／包）｜未能核實｜品牌未列明，他台無同款價錢｜12月31日至2027年1月3日｜四天感謝日
+AEON｜食品｜日本和牛漢堡（每件規格未列明）｜$89／3 件，平均 $29.7／件；3 件比較：優惠總價 $89；參考總價未能核實｜未能核實｜規格未列明，他台無同款價錢｜12月31日至2027年1月3日｜四天感謝日
+AEON｜食品｜UCC 招牌咖啡（規格未列明）｜$11.9／3 件，平均 $4／件；3 件比較：優惠總價 $11.9；參考總價未能核實｜未能核實｜規格未列明；消委會格價 UCC 即溶咖啡 114 70克 $35 規格未確認相同，不可用｜12月31日至2027年1月3日｜四天感謝日
+AEON｜食品｜淘大小磨麻油 ＜蒜蓉／鎮江香醋／蒸魚豉油／白米醋＞（規格未列明）｜$9.9／件（店方標示原價 $12.9 至 $15.9／件）｜未能核實｜規格未列明；消委會格價小磨麻油 150毫升惠康 $10、蒸魚豉油 500毫升惠康 $10（01/02）規格未確認相同，不可用｜12月31日至2027年1月3日｜四天感謝日；五款同價合併
+AEON｜家居｜關萬壽 7吋骨刀｜$98／把（店方標示原價 $238／把）｜未能核實｜他台無同款價錢｜12月31日至2027年1月3日｜四天感謝日廚具
+AEON｜家居｜輕量煎鍋（品牌／尺寸未列明）｜$88／個（店方標示原價 $158／個）｜未能核實｜品牌規格未列明，他台無同款價錢｜12月31日至2027年1月3日｜四天感謝日廚具
+AEON｜家居｜origo 電磁爐（型號未列明）｜$220／部（店方標示原價 $358／部）｜未能核實｜型號未列明，他台無同款價錢｜12月31日至2027年1月3日｜四天感謝日廚具
+AEON｜食品｜維他 0糖檸檬茶 250毫升 x 6包裝 ＜0糖檸檬茶／鴨屎香檸檬茶／大紅袍手指檸檬茶＞｜$12.9（店方標示原價 $18.9）｜未能核實｜他台無同口味價錢（消委會格價只有原味檸檬茶 250毫升 x 6，屈臣氏 $17，口味不同不可用）｜2027年1月1日至31日｜心動價
+AEON｜食品｜BESTPRICE 比利時朱古力棒 5件裝｜$15.9（店方標示原價 $17.9）｜未能核實｜AEON 自家品牌，網店查無正常價｜2027年1月1日至31日｜心動價
+AEON｜食品｜LACTIMA 芝士片 130克 ＜各款＞｜$16.9（店方標示原價 $17.9）｜未能核實｜他台無同款價錢｜2027年1月1日至31日｜心動價，波蘭直送
+AEON｜食品｜JINSUNMI 切件泡菜 400克｜$19.9（店方標示原價 $29.9）｜未能核實｜他台無同款價錢｜2027年1月1日至31日｜心動價
+AEON｜食品｜日清和風昆布味讚岐烏冬 5包裝 ＜和風昆布味讚岐烏冬／急凍豬骨拉麵＞｜$19.9（店方標示原價 $25.9）｜未能核實｜他台無同款價錢｜2027年1月1日至31日｜心動價
+AEON｜食品｜農心杯麵 65克 ＜辛辣／石鍋／辣白菜／辣白菜芝士，65至70克＞｜$5.5（店方標示原價 $7.9）｜$8｜惠康 - 01/02（消委會格價，辛辣味 65克；惠康另有買 3 件 $18；其他口味未核實）｜2027年1月1日至31日｜心動價
+AEON｜食品｜KANESU 田舍黑蕎麥麵 320克｜$15.9（店方標示原價 $19.9）｜未能核實｜他台無同款價錢｜2027年1月1日至31日｜心動價
+AEON｜食品｜日清芝麻油 130克｜$15.9（店方標示原價 $22.9）｜未能核實｜他台無同規格價錢｜2027年1月1日至31日｜心動價
+AEON｜食品｜金城雜果啫喱糖 190克｜$19.9（店方標示原價 $24.9）｜未能核實｜他台無同款價錢｜2027年1月1日至31日｜心動價
+AEON｜食品｜日本麒麟午後檸檬紅茶 1.5公升 ＜午後檸檬紅茶／午後紅茶＞｜$14.9（店方標示原價 $19.9）｜未能核實｜他台窗口內無同款價錢（city's super 網店 $25 來源約 12月23日，出窗口不可用）｜2027年1月1日至31日｜心動價
+AEON｜食品｜惠比壽啤酒 350毫升 x 6罐裝｜$65（店方標示原價 $90）｜未能核實｜他台無同款價錢｜2027年1月1日至31日｜心動價
+AEON｜個人護理｜健力氏消毒濕紙巾 10片裝 ＜殺菌／綿柔／迪士尼彼思達摩版＞｜$7（店方標示原價 $10）｜$10｜屈臣氏 - 01/02（消委會格價，迪士尼版 10片裝；其他款未核實）｜2027年1月1日至31日｜心動價
+AEON｜個人護理｜DARLIE 全亮白青檸薄荷牙膏 140克 ＜青檸薄荷／竹炭深潔＞｜$10（店方標示原價 $20.9）｜未能核實｜他台無單支同款價錢（消委會格價青檸薄荷 140克 x 3 屈臣氏 $35.9 係三支裝，規格不同不可用）｜2027年1月1日至31日｜心動價
+AEON｜食品｜龍角散草本潤喉糖獨立包裝 ＜薄荷／黑加侖及藍莓味，克數未列明＞｜$21.9（店方標示原價 $27.9）｜未能核實｜規格未列明；消委會格價薄荷味 10粒 40克惠康／萬寧 $10.9 規格未確認相同，不可用｜2027年1月1日至31日｜心動價
+屈臣氏｜個人護理｜護舒寶熊抱安睡褲夜用加大碼 4片 x 2｜$75.9，買2送2；4 件比較：優惠總價 $151.8；參考總價未能核實｜未能核實｜他台無同款價錢｜1月1日至7日｜網店指定產品，輸入數量4件；二手來源引官方優惠頁
+屈臣氏｜個人護理｜護舒寶熊抱安睡褲 L碼 4片｜$39.9，買2送2；4 件比較：優惠總價 $79.8；參考總價未能核實｜未能核實｜他台無同款價錢｜1月1日至7日｜網店指定產品，輸入數量4件；二手來源引官方優惠頁
+屈臣氏｜個人護理｜高潔絲蔓越莓抑菌 28厘米 15片｜$38，買2送2；4 件比較：優惠總價 $76；參考總價未能核實｜未能核實｜他台無同款價錢｜1月1日至7日｜網店指定產品，輸入數量4件；二手來源引官方優惠頁
+屈臣氏｜個人護理｜高潔絲日用安心褲 M-L（1褲＋4片瞬吸芯）｜$30，買2送2；4 件比較：優惠總價 $60；參考總價未能核實｜未能核實｜他台無同款價錢｜1月1日至7日｜網店指定產品，輸入數量4件；二手來源引官方優惠頁
+屈臣氏｜個人護理｜樂而雅超薄甜夢安睡褲 S-M 3片｜$26.9，買2送2；4 件比較：優惠總價 $53.8；參考總價未能核實｜未能核實｜他台無同款價錢｜1月1日至7日｜網店指定產品，輸入數量4件；二手來源引官方優惠頁
+屈臣氏｜個人護理｜護舒寶液體衛生巾 PRO 27厘米 9片｜$49.9，買2送2；4 件比較：優惠總價 $99.8；參考總價未能核實｜未能核實｜他台無同款價錢｜1月1日至7日｜網店指定產品，輸入數量4件；二手來源引官方優惠頁
+屈臣氏｜個人護理｜曼 Body basics 螺旋藻 240毫克 120粒｜$79 換購｜$149｜PnS - 12/30｜結束日未列明（12月30日查官網，今日未能再核實）｜易賞錢會員買任何產品換購；是否仍有效未核實
+屈臣氏｜食品｜LABNOSH 蛋白飲品｜$55／2件；2 件比較：優惠總價 $55；參考總價未能核實｜未能核實｜他台無同款價錢｜12月23日至2027年1月14日｜門市及網店同步；規格未列明
+屈臣氏｜個人護理｜維固力孖裝｜$760（店方標示原價 $1,015）｜$760｜萬寧網店 - 12/27｜限時優惠，結束日未列明（12月30日查官網，今日未能再核實）｜門市及網店同步；另有二手來源標 $746，未能確認今日價
+屈臣氏｜個人護理｜屈臣氏花形或貓爪形泡沫潔手液｜$19.9｜$19.9（自家價）｜Watsons網店 - 12/29｜期間未列明（12月30日查官網，今日未能再核實）｜自家品牌限時優惠；規格未列明
+屈臣氏｜個人護理｜SKYLINE 舒適免洗襪｜$23／件｜$29（自家價）｜Watsons網店 - 12/30｜期間未列明（12月30日查官網，今日未能再核實）｜自家品牌限時優惠；規格未列明
+759阿信屋｜食品｜Bio Pastis 開心果白朱古力蛋糕 750克｜$121.7（會員 77 折）｜$158（自家價）｜759 - 12/30｜期間限定，售完即止｜759 會員價；各分店供應款式及數量不同
+759阿信屋｜食品｜Bio Pastis 巴斯克芝士蛋糕 580克 ＜巴斯克芝士／提拉米蘇（無酒精）＞｜$106.3（會員 77 折）｜$138（自家價）｜759 - 12/30｜期間限定，售完即止｜759 會員價；各分店供應款式及數量不同
+759阿信屋｜食品｜Bio Pastis 檸檬蛋糕 600克｜$106.3（會員 77 折）｜未能核實｜759 獨家，自家正價未核實（不可由 77 折倒推）｜期間限定，售完即止｜759 會員價；各分店供應款式及數量不同
+city's super｜食品｜北海道帶子蘿蔔糕券 750克｜$214.2｜$238（自家價）｜city's super網店 - 12/30｜至 2027年1月3日｜E-Shop 網頁／App；換領期 2027年2月1日至3日，須揀自取分店
+city's super｜食品｜沖繩黑糖紅棗年糕券｜$169.2｜$188（自家價）｜city's super網店 - 12/30｜至 2027年1月3日｜同上
+city's super｜食品｜傳統芋頭糕券｜$178.2｜$198（自家價）｜city's super網店 - 12/30｜至 2027年1月3日｜同上
+
+價錢以門市／網店當日為準。數量有限，售完即止。</pre></div></section>
+</div>
+</div><!-- /panel-63 -->
+<div class="day-panel hidden-panel" id="panel-62" role="tabpanel" aria-labelledby="tab-62">
 <header class="top">
 <p class="dateline">2027 年 1 月 1 日（星期五）</p>
 <h2 class="panel-title">1月1日（星期五）</h2>
@@ -2546,414 +3183,17 @@ city&#x27;s super｜食品｜傳統芋頭糕券｜$178.2｜$198（自家價）�
 價錢以門市／網店當日為準。數量有限，售完即止。</pre></div></section>
 </div>
 </div><!-- /panel-61 -->
-<div class="day-panel hidden-panel" id="panel-60" role="tabpanel" aria-labelledby="tab-60">
-<header class="top">
-<p class="dateline">2026 年 12 月 30 日（星期三）</p>
-<h2 class="panel-title">12月30日（星期三）</h2>
-<p class="platform-line">搜查 10 個平台：百佳、惠康、萬寧、AEON、屈臣氏、HKTV Mall、DON DON DONKI、759 阿信屋、SOGO、city's super。10 個今日都有特別優惠。</p>
-</header>
-<div class="viewbar"><div class="seg" role="group" aria-label="版本切換"><button type="button" id="btnHtml60" aria-pressed="true">HTML</button><button type="button" id="btnText60" aria-pressed="false">文字</button></div><div class="text-actions" id="textActions60"><button type="button" id="btnCopy60">複製文字</button><button type="button" id="btnDl60">下載.txt</button></div><p class="view-note" id="viewNote60">兩個檢視內容相同。切去「文字」即可睇純文字。</p><span class="copy-msg" id="copyMsg60" role="status"></span></div>
-<div class="compare mode-html" id="compare60">
-<section class="pane pane-html" aria-label="HTML">
-<section class="d60-sec"><h3 class="d60-sec-h"><button type="button" class="d60-toggle" aria-expanded="true" data-body="body60-highlights"><span>今日重點</span><span class="d60-arrow" aria-hidden="true">▼</span></button></h3><div class="d60-body" id="body60-highlights">
-<ul class="d60-list">
-<li>萬寧今日出位價只限今日，門店同步：50 Megumi 育髮精華素 $239、草姬健胃丸 $199、Dr.Wu 精華乳同精華液各 $160、GNC 兒童 DHA 軟糖 $139、安怡奶粉兩款各 $109。開心星期三只限今日：買任何 3 件產品滿 $188 送 Casablanca Minions 毛毯，自家品牌滿 $60 送 $15 現金券。醫學美容產品買滿 $188 享 88 折至 12月31日。</li>
-<li>惠康今期優惠至 12月31日：三全黃金比例大餃 245克 $15／包、豆苗 200克 $16.9／盒、大裝雪香梨 $15.9／3 個、樂事大波浪薯片 60克 $24／2 件。長者優惠今日星期三適用：自家品牌 9 折。恒生信用卡網購滿 $1,000 額外 $100 +FUN 至 12月31日。</li>
-<li>百佳灣仔碼頭水餃 9 隻裝 $12／包、家庭裝 $51／包、法國總統牌芝士片 $52／2 包至 12月31日。BONTA DIVINA 布丁 $28／排至 12月31日。長者優惠今日星期三適用：指定自家品牌 9 折。PNS 網購碼 DECHD12 滿 $600 享 92 折至 12月31日。</li>
-<li>HKTV Mall 今日星期三 VIP 專享：Diamond VIP 同 Gold VIP 買滿 $500 享 95 折，輸入當日專用碼，以結帳頁為準。著數疊疊賞第 4 星期券可用至 12月31日，只限已登記者。街市即日餸 PayMe 滿 $500 減 $35，至 2027年1月31日。</li>
-<li>AEON 周三新鮮日只限今日：日本金菇 $10／3 包、TOPVALU 粉絲 80克 $6／3 件、明輝蝦片 20克 $3、可口可樂 500毫升 $5，AEON STYLE 啟德除外。日本食品節至 2027年1月6日，會員買廣告商品 3 倍積分。</li>
-<li>屈臣氏冬日狂賞祭指定分店滿 $888 享 88 折、滿 $1,488 送 20 吋行李箱，至 12月31日。網店碼 100LESS2 滿 $999 減 $100、XMAS26 滿 $499 送指定飲品，至 12月31日。指定高露潔同 Hetras 產品第 2 件半價至 12月31日。</li>
-<li>759 阿信屋勁抵價今日最後一日，至 12月30日。Bio Pastis 蛋糕會員 77 折期間限定，$106.3 起。荃灣廣場分店購物送撲克牌 1 副，送完即止。積分換領至 12月31日。</li>
-<li>city's super DBS COMPASS VISA 星期三 8% 回贈今日適用，簽賬滿 $300 經 App 一扣即享，今日最後一日。EPS 實體店滿 $800 減 $50 至 2027年1月5日。賀年糕券 E-Shop 早鳥 9 折至 2027年1月3日，$169.2 起。</li>
-<li>SOGO 第 5 週 Duffy 與好友主題貼紙換領進行中，至 2027年1月3日。Step Into Christmas Magic 至 2027年1月3日：會員滿 $800 抽獎 1 次。Holiday Beauty Delights 至 2027年1月3日，啟德店美妝部滿 $500 得電子印花 1 個。</li>
-<li>DONKI Sanrio characters 周邊任何 2 件 8 折，至 12月31日。GLICO POCKY 朱古力棒 $189.9／件，買 2 件 88 折，至 12月31日。安信卡單筆滿 $300 回 $30，至 2027年2月28日。</li>
-</ul>
-</div></section>
-<section class="d60-sec"><h3 class="d60-sec-h"><button type="button" class="d60-toggle" aria-expanded="true" data-body="body60-combos"><span>AI推薦組合</span><span class="d60-arrow" aria-hidden="true">▼</span></button></h3><div class="d60-body" id="body60-combos">
-<article class="d60-combo"><h4>組合 1：萬寧「今日出位價」組合</h4><p class="d60-chan">門店同步，同一張發票。</p><p>原因：Dr.Wu 精華加安怡奶粉，今日出位價一次買齊，滿 $188 另送毛毯（3 件產品）。</p><ul>
-<li>Dr.Wu 玻尿酸保濕精華乳 50毫升 1 件 $160。</li>
-<li>DR.WU 玻尿酸保濕精華液 15毫升 1 件 $160。</li>
-<li>Anlene 安怡關節適高鈣低脂奶粉 800克 1 件 $109。</li>
-</ul><p>合共：優惠總價 $429；參考價合共 $477；慳 $48。</p><p>有效期只限 12月30日（出位價最短）。</p></article>
-<article class="d60-combo"><h4>組合 2：AEON「周三新鮮日」組合</h4><p class="d60-chan">同一張發票。</p><p>原因：金菇加粉絲加蝦片加可樂，周三新鮮日一次買齊。</p><ul>
-<li>日本金菇 3 包 $10。</li>
-<li>TOPVALU 粉絲 80克 3 件 $6。</li>
-<li>明輝蝦片 20克 1 包 $3。</li>
-<li>可口可樂 500毫升 1 支 $5。</li>
-</ul><p>合共：優惠總價 $24；參考價合共未能核實（日本金菇同 TOPVALU 粉絲參考價未能核實）；慳未能核實。</p><p>有效期只限 12月30日。</p></article>
-<article class="d60-combo"><h4>組合 3：惠康「今期精選」組合</h4><p class="d60-chan">同一張發票。</p><p>原因：水餃加豆苗加雪香梨，今期精選一次買齊。</p><ul>
-<li>三全黃金比例大餃 245克 1 包 $15。</li>
-<li>豆苗 200克 1 盒 $16.9。</li>
-<li>大裝雪香梨 3 個 $15.9。</li>
-</ul><p>合共：優惠總價 $47.8；參考價合共 $88；慳 $40.2。</p><p>有效期至 12月31日。</p></article>
-</div></section>
-<div class="d60-filters" id="filters60"><div class="d60-frow" role="group" aria-label="超市篩選"><span class="d60-flabel">超市：</span>
-<button type="button" class="fbtn d60-pf" data-pf="all" aria-pressed="true">全部</button>
-<button type="button" class="fbtn d60-pf" data-pf="萬寧" aria-pressed="false">萬寧</button>
-<button type="button" class="fbtn d60-pf" data-pf="惠康" aria-pressed="false">惠康</button>
-<button type="button" class="fbtn d60-pf" data-pf="百佳" aria-pressed="false">百佳</button>
-<button type="button" class="fbtn d60-pf" data-pf="HKTVmall" aria-pressed="false">HKTV Mall</button>
-<button type="button" class="fbtn d60-pf" data-pf="AEON" aria-pressed="false">AEON</button>
-<button type="button" class="fbtn d60-pf" data-pf="屈臣氏" aria-pressed="false">屈臣氏</button>
-<button type="button" class="fbtn d60-pf" data-pf="DON DON DONKI" aria-pressed="false">DON DON DONKI</button>
-<button type="button" class="fbtn d60-pf" data-pf="759 阿信屋" aria-pressed="false">759 阿信屋</button>
-<button type="button" class="fbtn d60-pf" data-pf="SOGO" aria-pressed="false">SOGO</button>
-<button type="button" class="fbtn d60-pf" data-pf="city&#x27;super" aria-pressed="false">city's super</button>
-</div><div class="d60-frow" role="group" aria-label="類別篩選"><span class="d60-flabel">類別：</span>
-<button type="button" class="fbtn d60-cf" data-cf="全部" aria-pressed="true">全部</button>
-<button type="button" class="fbtn d60-cf" data-cf="食品" aria-pressed="false">食品</button>
-<button type="button" class="fbtn d60-cf" data-cf="個人護理" aria-pressed="false">個人護理</button>
-<button type="button" class="fbtn d60-cf" data-cf="家居" aria-pressed="false">家居</button>
-<button type="button" class="fbtn d60-cf" data-cf="母嬰" aria-pressed="false">母嬰</button>
-</div><p class="result-count" id="count60"></p></div>
-<section class="d60-sec"><h3 class="d60-sec-h"><button type="button" class="d60-toggle" aria-expanded="true" data-body="body60-market"><span>超市優惠</span><span class="d60-arrow" aria-hidden="true">▼</span></button></h3><div class="d60-body" id="body60-market">
-<div class="d60-market-grid"><article class="d60-mcard" data-platform="萬寧"><h4 class="d60-mhead">萬寧｜43 項優惠</h4><ul class="d60-mlist"><li><span class="d29-tag">折扣</span> 【日韓頭髮護理，官網顯示，結束日未列明】精選人氣日韓頭髮護理產品買第 2 件半價。</li><li><span class="d29-tag">滿額送</span> 【日韓頭髮護理，官網顯示，結束日未列明】買 2 件滿 <strong>$128</strong>，送維他奶鈣思寶高鈣燕麥豆奶 1 公升 1 件。</li><li><span class="d29-tag">滿額送</span> 【日韓頭髮護理，官網顯示，結束日未列明】買滿 <strong>$399</strong>，送 Lilyeve 防脫育髮 3D 豐盈洗髮露 200 毫升 1 件。</li><li><span class="d30-tag">折扣</span> 【本週購物攻略，官網顯示，結束日未列明】唇部／手部／身體護膚產品買滿 <strong>$88</strong> 照價 9 折（不包括醫學美容、嬰兒護膚、化妝專櫃、配藥處、出位價及換購品）。</li><li><span class="d30-tag">折扣</span> 【本週購物攻略，官網顯示，結束日未列明】面膜／眼膜買滿 <strong>$188</strong> 照價 88 折。</li><li><span class="d30-tag">折扣</span> 【本週購物攻略，官網顯示，結束日未列明】精選唇部護理、唇部／手部護膚套裝、精選護膚品、低敏護膚品買 2 件 75 折。</li><li><span class="d30-tag">買贈</span> 【本週購物攻略，官網顯示，結束日未列明】精選面膜及眼膜買 2 送 1。</li><li><span class="d30-tag">折扣</span> 【本週購物攻略，官網顯示，結束日未列明】精選 REJURAN 買 2 件 8 折。</li><li><span class="d30-tag">優惠碼</span> 【電子優惠券，官網限定】碼 <strong>BIOESSENCE20</strong>：買 Bio-essence 護膚產品 1 件減 <strong>$20</strong>（至 12月31日）。</li><li><span class="d30-tag">優惠碼</span> 【電子優惠券，官網限定】碼 <strong>ROHM40</strong>：買 Rohto 樂敦產品 1 件減 <strong>$40</strong>（11月27日至 2027年3月31日）。</li><li><span class="d34-tag">優惠碼</span> 【電子優惠券，官網限定】碼 <strong>26XMAS120</strong>：買滿 <strong>$1,588</strong> 減 <strong>$120</strong>（12 月 4 日至 31 日；僅限會員）。</li><li><span class="d35-tag">回贈</span> 【滙豐信用卡回贈，12月1日至2027年2月28日】滙豐信用卡額外高達 10%「獎賞錢」回贈（須於 Reward+ 登記；累積合資格簽賬滿 <strong>$1,000</strong>，單一簽賬淨額最少 <strong>$500</strong>；星期一至四額外 5%，星期五至日額外 10%；全期最多 <strong>$450</strong>「獎賞錢」或 7,000 飛行里數）。</li><li><span class="d37-tag">滿額送</span> 【品牌優惠】Dove 多芬沐浴產品滿 <strong>$69</strong> 送贈品；沐浴／頭髮護理產品滿 <strong>$89</strong> 送贈品；沐浴／頭髮護理／止汗香體產品滿 <strong>$149</strong> 送 <strong>$20</strong> 萬寧電子現金券、滿 <strong>$199</strong> 送 <strong>$25</strong> 萬寧電子現金券（官網限定；各級贈品詳情見橫額細字）。</li><li><span class="d34-tag">買贈</span> 【品牌優惠】Friso 荷蘭美素佳兒金裝 800 克買 5 件送 VTech 好動小馬駒 1 件。</li><li><span class="d37-tag">買贈</span> 【品牌優惠】Huggies 獨家送 Huggies Natural Care 純水嬰兒濕紙巾 20 片裝 x 2（購買門檻未列明）。</li><li><span class="d34-tag">滿額送</span> 【品牌優惠】Kotex／Plenitud 產品滿 <strong>$168</strong> 送清心婦寶果汁 250 毫升 x 2。</li><li><span class="d30-tag">滿額送</span> 【品牌優惠】買滿指定品牌產品滿 <strong>$399</strong> 送精美禮品隨機 2 件（每張訂單只限獲贈一次，數量有限，送完即止）。</li><li><span class="d37-tag">滿額送</span> 【品牌優惠】L'Oréal Paris 買滿 <strong>$199</strong> 送金緻系列精華油 23 毫升 2 支（結束日未列明）。</li><li><span class="d60-tag">滿額送</span> 【品牌優惠】Maybelline 買滿 <strong>$99</strong> 送月光柔霧定妝粉餅（官網顯示，結束日未列明）。</li><li><span class="d37-tag">買贈</span> 【品牌優惠】美贊臣 Enfinitas／Gentle Care 買滿 <strong>$9,999</strong>，送 Dyson Hot+Cool AM09 冷暖風扇（只限送貨上門；結束日未列明）。</li><li><span class="d32-tag">滿額送</span> 【品牌優惠】OLAY 買滿 <strong>$888</strong>，送 <strong>$100</strong> 萬寧電子現金券（結束日未列明）。</li><li><span class="d60-tag">滿額送</span> 【品牌優惠】Oral-B 買滿 <strong>$399</strong>，送萬寧電子現金券 <strong>$100</strong>（官網顯示，結束日未列明）。</li><li><span class="d32-tag">滿額送</span> 【品牌優惠】OLIVE YOUNG 買滿 <strong>$288</strong>／<strong>$599</strong> 送贈品（贈品未列明；結束日未列明）。</li><li><span class="d32-tag">滿額送</span> 【品牌優惠】Pampers 買滿 <strong>$1,000</strong>，送萬寧電子現金券 <strong>$200</strong>（11 月 27 日至 12 月 31 日）。</li><li><span class="d32-tag">滿額送</span> 【品牌優惠】WELLAGE 買滿 <strong>$298</strong>／<strong>$398</strong>／<strong>$498</strong> 分級送贈品（贈品未列明；結束日未列明）。</li><li><span class="d60-tag">折扣</span> 【品牌優惠】Essential 買任何產品滿 <strong>$99</strong> 贈 LINE FRIENDS 水杯（官網顯示，結束日未列明）。</li><li><span class="d32-tag">滿額送</span> 【品牌優惠】lilyeve 買滿 <strong>$399</strong> 送防脫育髮洗髮露 200 毫升，滿 <strong>$599</strong> 即減 <strong>$50</strong>（結束日未列明）。</li><li><span class="d32-tag">折扣</span> 【品牌優惠】DERMA LAB 精選精華 85 折，買滿 <strong>$550</strong>／<strong>$750</strong>／<strong>$1,000</strong> 分級送贈品（贈品未列明；結束日未列明）。</li><li><span class="d60-tag">折扣</span> 【品牌優惠】Avène 精選精華任選 2 件 75 折，買滿 <strong>$550</strong> 即減 <strong>$50</strong>（官網顯示，結束日未列明）。</li><li><span class="d32-tag">滿額送</span> 【品牌優惠】LIFE NUTRITION 康寧樂怡全線買滿 <strong>$600</strong> 送 <strong>$50</strong> 電子現金券，買滿 <strong>$1,000</strong> 送 <strong>$100</strong>（結束日未列明）。</li><li><span class="d36-tag">送禮</span> 【品牌優惠】買滿指定品牌產品滿 <strong>$399</strong> 送精美禮品 2 件（隨機；每張訂單只限獲贈一次；數量有限，送完即止）。</li><li><span class="d60-tag">滿額送</span> 【品牌優惠】Merries 買任何產品滿 <strong>$800</strong> 送指定禮品（官網顯示，結束日未列明）。</li><li><span class="d37-tag">滿額送</span> 【品牌優惠】WAKEMAKE 淨價滿 <strong>$899</strong> 送輕巧便攜多功能彩妝盒（另有較高門檻贈品，門檻未列明）。</li><li><span class="d60-tag">折扣</span> 【品牌優惠】AHC 買指定護膚產品 2 件送 <strong>$30</strong> 萬寧電子現金券；買滿 <strong>$198</strong>／<strong>$349</strong> 送贈品；買滿 <strong>$599</strong> 送電子現金券 <strong>$50</strong>（官網限定，結束日未列明）。</li><li><span class="d60-tag">折扣</span> 【品牌優惠】Curél 珂潤買滿 <strong>$400</strong> 送深層高效保濕噴霧 45克 1 件及身體護理贈品 1 件（官網顯示，結束日未列明）。</li><li><span class="d30-tag">優惠碼</span> 【其他優惠】網店新會員碼 <strong>JOINUS45</strong> 滿 <strong>$388</strong> 減 <strong>$45</strong>（至 12月31日）。</li><li><span class="d37-tag">優惠</span> 【其他優惠】冬季 BB 購物節（官網限定；結束日未列明）：買精選嬰兒產品滿指定門檻，驚喜贈品價值高達 $2,836（每張發票計；數量有限，送完即止）。</li><li><span class="d34-tag">滿額送</span> 【其他優惠】李錦記花膠鮑魚買滿 <strong>$199</strong> 送電子現金券 <strong>$18</strong>；買滿 <strong>$299</strong> 再送 <strong>$38</strong>（結束日未列明）。</li><li><span class="d60-tag">優惠</span> 【開心星期三只限今日】今日出位價只限今日，門店同步：50 Megumi 育髮精華素 <strong>$239</strong>、草姬健胃丸 <strong>$199</strong>、Dr.Wu 精華乳同精華液各 <strong>$160</strong>、GNC 兒童 DHA 軟糖 <strong>$139</strong>、安怡奶粉兩款各 <strong>$109</strong>。不可與其他萬寧優惠同時使用，每位顧客最多買 24 件，售完即止。</li><li><span class="d60-tag">滿額送</span> 【開心星期三只限今日】開心星期三只限今日：買任何 3 件產品滿 <strong>$188</strong> 送 Casablanca Minions 四季纖柔絨毛毯 1 張，每位顧客限 1 份，送完即止，不適用於官方網店。自家品牌產品滿 <strong>$60</strong> 送 <strong>$15</strong> 現金優惠券。yuu 會員買單件自家品牌／注目品牌產品享 9 折。</li><li><span class="d60-tag">折扣</span> 【開心星期三只限今日】精選醫學美容產品買滿 <strong>$188</strong> 享 88 折，12月23日至31日。超值換購至 12月31日：加 <strong>$16</strong> 換 KITKAT 家庭裝、加 <strong>$16.5</strong> 換片仔癀牙膏、加 <strong>$35</strong> 換 NARD 沐浴露。</li><li><span class="d60-tag">回贈</span> 【開心星期三只限今日】滙豐信用卡今日星期三額外 5%「獎賞錢」回贈適用（星期一至四 5%、星期五至日 10%；須於 Reward+ 登記，累積合資格簽賬滿 <strong>$1,000</strong>，單一簽賬淨額最少 <strong>$500</strong>，至 2027年2月28日）。</li><li><span class="d60-tag">優惠碼</span> 【開心星期三只限今日】碼 <strong>26XMAS120</strong> 滿 <strong>$1,588</strong> 減 <strong>$120</strong>，今日官網仍顯示，結束日未列明。新會員碼 <strong>JOINUS45</strong> 首次網購滿 <strong>$388</strong> 減 <strong>$45</strong>，至 12月31日。</li></ul></article><article class="d60-mcard" data-platform="惠康"><h4 class="d60-mhead">惠康｜5 項優惠</h4><ul class="d60-mlist"><li><span class="d28-tag">積分</span> 【foodpanda】上 foodpanda 惠康掃貨賺 3 倍 yuu 分。</li><li><span class="d60-tag">回贈</span> 【恒生信用卡購物激賞，11月6日至12月31日】門市逢星期五、六、日及公眾假期，單一淨簽滿 <strong>$500</strong> 額外 <strong>$40</strong> +FUN；網購滿 <strong>$1,000</strong> 額外 <strong>$100</strong> +FUN；須於恒生 App 登記。今日星期三：門市賞不適用，網購適用。</li><li><span class="d60-tag">折扣</span> 【長者優惠今日適用】今期優惠至 12月31日：三全黃金比例大餃 245克 <strong>$15</strong>／包、豆苗 200克 <strong>$16.9</strong>／盒、大裝雪香梨 <strong>$15.9</strong>／3 個、樂事大波浪薯片 60克 <strong>$24</strong>／2 件。淘大點心三款買 1 送 1 至 12月31日。</li><li><span class="d60-tag">折扣</span> 【長者優惠今日適用】長者優惠今日星期三適用：長者咭／樂悠咭持有人買自家品牌享 9 折。</li><li><span class="d60-tag">回贈</span> 【長者優惠今日適用】恒生信用卡網購滿 <strong>$1,000</strong> 額外 <strong>$100</strong> +FUN，至 12月31日，須於恒生 App 登記。門市賞逢星期五、六、日及公眾假期適用，今日星期三不適用。</li></ul></article><article class="d60-mcard" data-platform="百佳"><h4 class="d60-mhead">百佳｜30 項優惠</h4><ul class="d60-mlist"><li><span class="d32-tag">折扣</span> 【12 月月度優惠，12月1日至12月31日】門市買滿 <strong>$120</strong>（包括 1 件佳之選產品）減 <strong>$10</strong>。</li><li><span class="d32-tag">會員</span> 【12 月月度優惠，12月1日至12月31日】易賞錢會員門市買滿 <strong>$270</strong> 減 <strong>$17</strong>（經 App「百佳月月賞」領券）。</li><li><span class="d32-tag">優惠碼</span> 【12 月月度優惠，12月1日至12月31日】落佳拎滿 <strong>$250</strong>，碼 <strong>DECCNC12</strong> 減 <strong>$20</strong>。</li><li><span class="d32-tag">優惠碼</span> 【12 月月度優惠，12月1日至12月31日】快趣送滿 <strong>$250</strong>，碼 <strong>DECHDE12</strong> 減 <strong>$20</strong>。</li><li><span class="d28-tag">優惠</span> 【聖誕及樂賞會，11月27日至12月31日】聖誕全佳賞大抽獎：單一消費滿 <strong>$50</strong> 可登記抽獎（頭獎 Hutchgo 東京六天雙人之旅，價值近 $30,000；總值逾 $185 萬）；登記送券：SELECT 佳之選滿 $50 減 $5、李錦記滿 $50 減 $5、珍珍滿 $50 減 $5、維他／維他奶／鈣思寶常溫飲品滿 $50 減 $2（消費 11月27日至12月31日，登記至 2027年1月7日；每張發票最多 3 次抽獎機會）。</li><li><span class="d60-tag">折扣</span> 【聖誕及樂賞會，11月27日至12月31日】滙豐 easy／白金 Visa 易賞錢會員日每月 2、12、22 日享 92 折，今日星期三不適用，下一日 2027年1月2日（門市滿 <strong>$100</strong> 或 PNS 網購滿 <strong>$800</strong>，最高減 <strong>$64</strong>）。</li><li><span class="d28-tag">買贈</span> 【聖誕及樂賞會，11月27日至12月31日】舒適達指定牙膏買 4 支送日用品禮包（亮麗專業抗菌洗衣液 1.8 公升補充裝、威威除菌濃縮洗潔精 500 毫升、得寶迷你紙手巾 18 包裝、唯潔雅／維達面紙、得寶 3 層印花衛生紙 10 卷裝 2 條；店方標示總值 $168.9，未經獨立核實；牙膏單價未列明；門市適用，單一發票計）。</li><li><span class="d28-tag">滿額送</span> 【聖誕及樂賞會，11月27日至12月31日】嘉頓餅乾加 <strong>$1</strong> 多 1 件，買滿 <strong>$40</strong> 再送總值 $35 贈品（贈品身份未列明，未能核實）。</li><li><span class="d28-tag">會員</span> 【聖誕及樂賞會，11月27日至12月31日】樂賞會迎新：長者帶樂悠咭到門市登記加入樂賞會，任何消費即送 SELECT 佳之選燕麥片 200 克 1 包（隨機一款），另送唯潔雅抽取式面紙 3 包或珍寶四層紙手巾 10 小包 1 款（贈品價值未列明）。</li><li><span class="d30-tag">換領</span> 【易賞錢會員獎賞】SELECT 佳之選電子印花：買 SELECT 產品單一發票每滿 <strong>$50</strong> 賺 1 個印花；儲滿 5 個換 <strong>$20</strong> 門市電子優惠券 1 張（印花派發期至 12月31日；券換領及使用期至 2027年1月14日）。</li><li><span class="d30-tag">換領</span> 【易賞錢會員獎賞】易賞錢「好賞換」：<strong>200</strong> 分起免費換屈臣氏潔手乳、SELECT 三摺式抹手紙、金必氏愉快動物餅等 7 款產品（推廣期至 12月31日；兌換期至 2027年1月7日）。</li><li><span class="d30-tag">優惠</span> 【易賞錢會員獎賞】易賞錢「解鎖夢想大抽獎」：於百佳／屈臣氏／豐澤／屈臣氏酒窖以香港 Visa 卡單一消費滿 <strong>$100</strong>，於易賞錢 App 登記抽獎，贏 GEELY EX2 電動車、400 萬 Asia Miles、總值 $171 萬禮券（11月6日至12月31日）。</li><li><span class="d60-tag">優惠</span> 【易賞錢會員獎賞】易賞錢 VIP 會員網購日每月 8、18、28 日，今日星期三不適用，下一日 2027年1月8日（VIP 會員 PNS 網購滿 <strong>$800</strong> 享 92 折，每日最高減 <strong>$225</strong>）。</li><li><span class="d32-tag">折扣</span> 【PNS 網購優惠，至 12月31日】PNS 網購送貨 92 折。</li><li><span class="d32-tag">免運費</span> 【PNS 網購優惠，至 12月31日】買滿 <strong>$399</strong> 免運費。</li><li><span class="d32-tag">優惠碼</span> 【PNS 網購優惠，至 12月31日】新客 App 首單碼 <strong>PNSAPP</strong> 享 9 折及免運費（至 12月31日）。</li><li><span class="d32-tag">優惠碼</span> 【PNS 網購優惠，至 12月31日】「落佳拎」店取首單滿 <strong>$100</strong>，碼 <strong>CNC26</strong> 減 <strong>$20</strong>（至 12月31日）。</li><li><span class="d34-tag">優惠碼</span> 【PNS 網購優惠，至 12月31日】AlipayHK 網店送貨訂單滿 <strong>$1,200</strong> 並以 AlipayHK 付款，碼 <strong>ALIPAY40</strong> 減 <strong>$40</strong>（至 12 月 31 日）。</li><li><span class="d36-tag">滿額送</span> 【PNS 網購優惠，至 12月31日】買維達旗艦店產品滿 <strong>$168</strong> 送維達卷裝廚房紙巾 4 卷裝（結束日未列明）。</li><li><span class="d36-tag">滿額送</span> 【PNS 網購優惠，至 12月31日】買維達旗艦店產品滿 <strong>$278</strong> 再送維達 4D 立體壓花袋裝面紙 5 包裝（結束日未列明）。</li><li><span class="d36-tag">滿額送</span> 【PNS 網購優惠，至 12月31日】買維達旗艦店產品滿 <strong>$589</strong> 再送維達 4D 立體壓花袋裝面紙原箱（結束日未列明）。</li><li><span class="d36-tag">回贈</span> 【AlipayHK 滿額減，12月1日至2027年1月31日】AlipayHK App 掃碼領券，門市單一消費滿 <strong>$200</strong> 並以 AlipayHK 全單支付即減 <strong>$20</strong>（領券後 3 日內須用；數量有限）。</li><li><span class="d36-tag">折扣</span> 【Waitrose 30 週年，至2027年3月31日】買 Waitrose 產品滿 <strong>$300</strong> 即減 <strong>$30</strong>（指定門店或 PNS 網購；至 2027 年 3 月 31 日）。</li><li><span class="d36-tag">送禮</span> 【Waitrose 30 週年，至2027年3月31日】GREAT 門市買任何 Waitrose 產品並向店員道「Happy 30th Anniversary」免費獲贈 Waitrose 朱古力一份（至 2027 年 1 月 2 日；數量有限）。</li><li><span class="d34-tag">優惠</span> 【快閃特賣場，天水圍 +WOO】天水圍 +WOO 嘉湖 1 期 2 樓 220 號舖快閃特賣場，全場低至 2 折（11 月 20 日起，結束日未公佈；每日 08:00–20:00；具名價錢：不倒翁黑胡椒牛骨湯拉碗麵 <strong>$2</strong>；卡樂 B 宅卡 B 薯條禮盒裝 <strong>$23</strong>；CROWN 咖啡味夾心薄餅 <strong>$6</strong>；碧浪超抗菌洗衣液補充裝原箱 <strong>$37</strong>；CASTLE 專業 5 合 1 抗菌洗衣珠 150 粒裝 <strong>$42</strong>）。</li><li><span class="d60-tag">折扣</span> 【長者優惠今日適用】灣仔碼頭水餃 9 隻裝 <strong>$12</strong>／包、家庭裝 42 隻裝 <strong>$51</strong>／包、粒粒小雲吞易賞價 <strong>$26</strong>／包、法國總統牌芝士片 200克 <strong>$52</strong>／2 包，至 12月31日。BONTA DIVINA 布丁 <strong>$28</strong>／排至 12月31日。</li><li><span class="d60-tag">折扣</span> 【長者優惠今日適用】長者優惠今日星期三適用：長者咭／樂悠咭持有人買指定自家品牌享 9 折。易賞錢會員價至 12月31日：汽水 2公升 <strong>$20</strong>／2 支、丹麥藍罐曲奇 125克 <strong>$15</strong>／盒。</li><li><span class="d60-tag">換領</span> 【長者優惠今日適用】百加樂換購至 12月31日：買任何產品滿 <strong>$100</strong>，加 <strong>$10</strong> 換道地茶 6包裝、加 <strong>$17.5</strong> 換農心薯仔麵 4包裝、加 <strong>$75</strong> 換威露士洗衣珠 65粒裝。</li><li><span class="d60-tag">優惠券</span> 【長者優惠今日適用】<strong>$15</strong> 票尾優惠券可用至 12月31日：門市單一消費滿 <strong>$150</strong> 可用 1 張。精選紅白酒滿 <strong>$300</strong> 享 85 折、滿 <strong>$600</strong> 享 8 折，至 12月31日。</li><li><span class="d60-tag">優惠碼</span> 【長者優惠今日適用】PNS 網購 12 月碼至 12月31日：送貨滿 <strong>$600</strong> 輸入 <strong>DECHD12</strong> 享 92 折，最高減 <strong>$100</strong>；滿 <strong>$350</strong> 輸入 <strong>DECFREE12</strong> 免運費；落佳拎滿 <strong>$250</strong> 輸入 <strong>DECCNC12</strong> 減 <strong>$20</strong>。</li></ul></article><article class="d60-mcard" data-platform="AEON"><h4 class="d60-mhead">AEON｜9 項優惠</h4><ul class="d60-mlist"><li><span class="d60-tag">折扣</span> 【會員慳到盡，12月1日至31日】憑 AEON 會員卡於店內購物，多款精選商品享有 9 折（星期一、二品類：蔬菜、豆腐及納豆、啤酒；星期四、五品類：急凍肉類、海產、堅果、急凍食品；今日星期三不適用上述品類勁減）。</li><li><span class="d60-tag">優惠</span> 【會員慳到盡，12月1日至31日】關東煮優惠至 12月31日，詳情未能核實。</li><li><span class="d37-tag">回贈</span> 【AEON 信用卡紫賞生活回贈，至 2027年2月28日】AEON 信用卡手機支付享 15X 積分，<strong>6%</strong> 回贈。</li><li><span class="d60-tag">優惠券</span> 【AEON Mobile 網購滿額減，至 12月31日】網購送貨折實滿 <strong>$690</strong> 即減 <strong>$90</strong>（只適用於 AEON Mobile 網購）。</li><li><span class="d60-tag">優惠券</span> 【AEON Mobile 網購滿額減，至 12月31日】門店自取折實滿 <strong>$250</strong> 即減 <strong>$25</strong>（只適用於 AEON Mobile 網購）。</li><li><span class="d60-tag">折扣</span> 【聖誕及新年外賣餐單，11月1日至 2027年1月1日】聖誕及新年外賣訂購至 2027年1月1日，取貨至 2027年1月6日，須於取貨日 5 天前訂購；會員 85 折、非會員 9 折。</li><li><span class="d32-tag">免運費</span> 【聖誕及新年外賣餐單，11月1日至 2027年1月1日】滿 <strong>$2,000</strong> 免 <strong>$200</strong> 送貨費（沙田、大埔、新界北除外；12 月 24 及 25 日取貨不享早鳥折扣）。</li><li><span class="d60-tag">折扣</span> 【周三新鮮日只限今日】周三新鮮日只限今日：日本金菇 <strong>$10</strong>／3 包、TOPVALU 粉絲 80克 <strong>$6</strong>／3 件、明輝蝦片 20克 <strong>$3</strong>、可口可樂 500毫升 <strong>$5</strong>。AEON STYLE 啟德除外，旺角及油塘只提供部分商品。</li><li><span class="d60-tag">折扣</span> 【周三新鮮日只限今日】日本食品節至 2027年1月6日，會員買廣告商品 3 倍積分。會員精選商品 9 折至 12月31日。賀年年糕券推廣至 2027年1月24日。</li></ul></article><article class="d60-mcard" data-platform="屈臣氏"><h4 class="d60-mhead">屈臣氏｜23 項優惠</h4><ul class="d60-mlist"><li><span class="d34-tag">滿額送</span> 【12 月優惠，12月4日起】屈臣氏自家品牌產品滿 <strong>$60</strong> 送 <strong>$20</strong> 品牌優惠券；滿 <strong>$488</strong> 送 <strong>$50</strong> 品牌優惠券 2 張（易賞錢會員；$20 券下次買品牌產品滿 $40 時用；結束日未列明）。</li><li><span class="d34-tag">優惠碼</span> 【12 月優惠，12月4日起】AlipayHK 滿 <strong>$200</strong> 減 <strong>$20</strong>（至 12 月 31 日；每位用戶每月限參與 1 次；券領後 3 日內適用）。</li><li><span class="d36-tag">優惠券</span> 【12 月優惠，12月4日起】PayMe 滿 <strong>$40</strong> 減 <strong>$5</strong> 快閃優惠券（第二階段 12月6日至31日；領券後即日內適用；易賞錢會員限定）。</li><li><span class="d37-tag">滿額送</span> 【12 月優惠，12月4日起】冬季 BB 展：網店買精選嬰幼兒產品滿 <strong>$888</strong>，送好奇天然紙尿片（2片）＋保兒加營素試用裝連 <strong>$30</strong> 優惠券（12月4日至31日；易賞錢會員）。</li><li><span class="d37-tag">滿額送</span> 【12 月優惠，12月4日起】冬季 BB 展：網店買滿 <strong>$2,388</strong> 輸入 <strong>BB2388</strong>，送法國名家 400W HEPA FILTER 直立式吸塵機（12月4日至31日；易賞錢會員）。</li><li><span class="d37-tag">優惠券</span> 【12 月優惠，12月4日起】屈臣氏酒窖 PayMe 滿 <strong>$200</strong> 減 <strong>$20</strong> 快閃優惠券（至 12月31日；領券後即日內適用；每月每人限用 3 張）。</li><li><span class="d29-tag">折扣</span> 【冬季瘋狂購物節，11月26日起，結束日未列明】易賞錢會員滿 <strong>$588</strong> 減 <strong>$60</strong>。</li><li><span class="d29-tag">滿額送</span> 【冬季瘋狂購物節，11月26日起，結束日未列明】易賞錢會員滿 <strong>$1,488</strong> 送 20 吋行李箱（店方標示價值 $499）。</li><li><span class="d29-tag">買贈</span> 【冬季瘋狂購物節，11月26日起，結束日未列明】精選 QUALITY 1ST 面膜買 2 送 1。</li><li><span class="d29-tag">折扣</span> 【冬季瘋狂購物節，11月26日起，結束日未列明】CeraVe 兩件 75 折。</li><li><span class="d29-tag">買贈</span> 【冬季瘋狂購物節，11月26日起，結束日未列明】日韓護髮買 1 送 1。</li><li><span class="d29-tag">買贈</span> 【冬季瘋狂購物節，11月26日起，結束日未列明】Kotex／Laurier 買 2 送 2。</li><li><span class="d30-tag">換領</span> 【冬季瘋狂購物節，11月26日起，結束日未列明】加 <strong>$9.9</strong> 換培傅仁草本。</li><li><span class="d30-tag">換領</span> 【冬季瘋狂購物節，11月26日起，結束日未列明】加 <strong>$13.9</strong> 換 Huggies 嬰兒濕巾。</li><li><span class="d30-tag">優惠</span> 【冬季瘋狂購物節，11月26日起，結束日未列明】馬百良安宮牛黃丸 <strong>$2,499</strong>／2 件。</li><li><span class="d30-tag">折扣</span> 【冬季瘋狂購物節，11月26日起，結束日未列明】天壽丸 9 折。</li><li><span class="d30-tag">優惠</span> 【冬季瘋狂購物節，11月26日起，結束日未列明】保心安油 <strong>$72.9</strong>。</li><li><span class="d30-tag">折扣</span> 【冬季瘋狂購物節，11月26日起，結束日未列明】金門一條根貼布／藥膏買 2 件 7 折。</li><li><span class="d60-tag">折扣</span> 【運動營養，進行中】運動營養限時優惠，門市及網店同步，結束日未列明：LABNOSH 蛋白飲品 <strong>$55</strong>／2 件；LEAN BODY 蛋白飲品 12 件裝 <strong>$385</strong>；維固力孖裝 <strong>$746</strong>。</li><li><span class="d60-tag">優惠券</span> 【運動營養，進行中】買任何運動營養產品滿 <strong>$138</strong> 送 <strong>$20</strong> 健康產品優惠券，下次買精選健康產品滿 <strong>$60</strong> 可用。</li><li><span class="d60-tag">折扣</span> 【冬日狂賞祭至 12月31日】冬日狂賞祭指定分店至 12月31日：消費滿 <strong>$888</strong> 享 88 折；滿 <strong>$1,488</strong> 送 20 吋行李箱 1 個，數量有限。指定高露潔同 Hetras 產品第 2 件半價至 12月31日。</li><li><span class="d60-tag">換領</span> 【冬日狂賞祭至 12月31日】易賞錢會員買任何產品換購至 12月31日：珮夫人草本清熱潤 4 包裝 <strong>$9.9</strong>、高露潔貝齒漱口水 <strong>$12.5</strong>、京都念慈菴潤喉糖 <strong>$19.9</strong>、CeraVe 護手霜 <strong>$35</strong>。</li><li><span class="d60-tag">優惠碼</span> 【冬日狂賞祭至 12月31日】網店碼 <strong>100LESS2</strong> 滿 <strong>$999</strong> 減 <strong>$100</strong>、<strong>XMAS26</strong> 滿 <strong>$499</strong> 送指定飲品 1 件，至 12月31日。AlipayHK 門市滿 <strong>$200</strong> 減 <strong>$20</strong>，至 12月31日。</li></ul></article><article class="d60-mcard" data-platform="HKTVmall"><h4 class="d60-mhead">HKTV Mall｜9 項優惠</h4><ul class="d60-mlist"><li><span class="d28-tag">優惠碼</span> 【其他碼】碼 <strong>MYSAVE50</strong> 滿 <strong>$350</strong> 減 <strong>$50</strong>（至 2027年1月31日）。</li><li><span class="d30-tag">優惠碼</span> 【其他碼】碼 <strong>GMIHK185</strong> 即減 <strong>$253</strong>，加 <strong>$185</strong> 換購 Gemini 電熱水壺（結束日未經官方再核實；每次付款只可用 1 個碼）。</li><li><span class="d60-tag">折扣</span> 【星期五 VIP 專享，逢星期五】VIP 訂單多於 <strong>$500</strong> 享 95 折，輸入當日專用碼（逢星期五；今日星期三不適用，下一日 2027年1月1日星期五，以結帳頁為準）。</li><li><span class="d28-tag">折扣</span> 【旅遊及日常優惠】雙 11／Black Friday 多買優惠專區指定商品買 2 件起享多買折扣，系統自動計算（截止日未列明）。</li><li><span class="d28-tag">免運費</span> 【旅遊及日常優惠】普通會員滿 <strong>$288</strong> 免運費，VIP 會員滿 <strong>$188</strong>，Gold VIP 滿 <strong>$88</strong>，Diamond VIP 滿 <strong>$1</strong>，未達門檻收 <strong>$40</strong> 運費，自取免運費。</li><li><span class="d60-tag">會員</span> 【星期三 VIP 專享】今日星期三 VIP 專享：Diamond VIP 同 Gold VIP 買滿 <strong>$500</strong> 享 95 折，輸入當日專用碼，以結帳頁為準。</li><li><span class="d60-tag">優惠券</span> 【星期三 VIP 專享】著數疊疊賞第 4 星期券可用至 12月31日，只限已登記者：全場滿 <strong>$300</strong> 減 <strong>$50</strong>、紅白香檳清酒滿 <strong>$300</strong> 減 <strong>$50</strong>、街市即日餸滿 <strong>$100</strong> 減 <strong>$25</strong>。</li><li><span class="d60-tag">優惠碼</span> 【星期三 VIP 專享】指定馬來西亞產品買滿 <strong>$350</strong> 輸入碼 <strong>MYSAVE50</strong> 減 <strong>$50</strong>，至 2027年1月31日。街市即日餸 PayMe 滿 <strong>$500</strong> 即減 <strong>$35</strong>，至 2027年1月31日。</li><li><span class="d60-tag">會員</span> 【星期三 VIP 專享】VIP 星期五購物日今日星期三不適用，下一日 2027年1月1日星期五：VIP 訂單多於 <strong>$500</strong> 享 95 折，輸入當日專用碼，以結帳頁為準。</li></ul></article><article class="d60-mcard" data-platform="DON DON DONKI"><h4 class="d60-mhead">DON DON DONKI｜6 項優惠</h4><ul class="d60-mlist"><li><span class="d28-tag">回贈</span> 【會員及信用卡】安信 EarnMORE／WeWa 卡單筆滿 <strong>$300</strong> 回 <strong>$30</strong>（至 2027年2月28日；須先在 OmyCard App 登記，每人全期最高回 <strong>$60</strong>）。</li><li><span class="d60-tag">優惠</span> 【會員及信用卡】DONKI App 會員生日月份可獲生日禮物或現金券，金額以 App 券面為準，結束日未列明。</li><li><span class="d60-tag">折扣</span> 【會員及信用卡】每晚 <strong>20:30</strong> 後熟食／刺身陸續 <strong>8 折、7 折甚至半價</strong>（各分店陸續貼減價貼紙）。</li><li><span class="d60-tag">折扣</span> 【Sanrio 周邊兩件 8 折】Sanrio characters 周邊商品任何 2 件 8 折，至 12月31日，全線香港分店，數量有限。</li><li><span class="d60-tag">折扣</span> 【Sanrio 周邊兩件 8 折】GLICO 東京／日本限定 POCKY 朱古力棒 <strong>$189.9</strong>／件，買 2 件 88 折，至 12月31日，適用分店未列明。</li><li><span class="d60-tag">回贈</span> 【Sanrio 周邊兩件 8 折】安信 EarnMORE 卡單筆滿 <strong>$300</strong> 回 <strong>$30</strong>，至 2027年2月28日，須於 OmyCard App 登記。</li></ul></article><article class="d60-mcard" data-platform="759 阿信屋"><h4 class="d60-mhead">759 阿信屋｜6 項優惠</h4><ul class="d60-mlist"><li><span class="d35-tag">滿額送</span> 【買麵包儲印花，12月3日至31日】買 759 麵包工房麵包，每包 1 個電子印花；儲滿 6 個送免費電子換領券 1 張，憑券免費換可口可樂綾鷹綠茶 650 毫升或 Asahi 十六茶麥茶 660 毫升 1 枝（印花換領期至 12 月 31 日；免費電子換領券有效期至 2027 年 1 月 7 日）。</li><li><span class="d28-tag">積分</span> 【積分換領及卡面集印所，至 12月31日】850 分起換梳打餅及 San Carlo 薯片，950 分換意粉醬及意大利粉（App 內點擊兌換）。</li><li><span class="d28-tag">積分</span> 【積分換領及卡面集印所，至 12月31日】門市綁定實體會員卡送 <strong>500</strong> 分（只限 2026年8月12日或之後下載 App 並以新電話／新電郵註冊的新電子會員，每人上限 500 分，約 24 小時內入帳；至 12月31日）。</li><li><span class="d60-tag">積分</span> 【積分換領及卡面集印所，至 12月31日】卡面集印所 12月1日至31日：每單消費折實滿 <strong>$50</strong> 獲 1 個印花，儲齊 3 個免費解鎖當期限定卡 Face（759 Online App 內進行）。</li><li><span class="d60-tag">折扣</span> 【勁抵價今日最後一日】勁抵價今日最後一日，至 12月30日。Bio Pastis 蛋糕會員 77 折期間限定：開心果白朱古力蛋糕 <strong>$121.7</strong>、巴斯克芝士／提拉米蘇／檸檬蛋糕 <strong>$106.3</strong>。荃灣廣場分店購物送撲克牌 1 副，送完即止。</li><li><span class="d60-tag">積分</span> 【勁抵價今日最後一日】卡面集印所、買麵包儲印花、App 積分換領至 12月31日。</li></ul></article><article class="d60-mcard" data-platform="city&#x27;super"><h4 class="d60-mhead">city&#x27;s super｜4 項優惠</h4><ul class="d60-mlist"><li><span class="d60-tag">新會員</span> 【新會員 E-Shop 迎新，至 12月31日】新註冊 super e 會員於網上商店網頁版單一購物滿 <strong>$300</strong> 即減 <strong>$50</strong>（須輸入新會員專屬迎新優惠碼；僅限網頁版）。</li><li><span class="d60-tag">回贈</span> 【DBS 星期三回贈今日適用】DBS COMPASS VISA 星期三 8% 回贈今日適用，今日最後一日：簽賬滿 <strong>$300</strong> 經 DBS Card+ App 一扣即享，每曆月首 <strong>$2,000</strong> 合資格交易，須於交易日後 15 日內在 App 點按扣減。</li><li><span class="d60-tag">折扣</span> 【DBS 星期三回贈今日適用】EPS 實體店單筆淨額滿 <strong>$800</strong> 減 <strong>$50</strong>，至 2027年1月5日，名額有限，人工收銀台適用。賀年糕券 E-Shop 早鳥 9 折至 2027年1月3日：<strong>$169.2</strong> 起，換領期 2027年2月1日至3日。</li><li><span class="d60-tag">折扣</span> 【DBS 星期三回贈今日適用】American Express Platinum 指定正價貨品 97 折，至 12月31日。</li></ul></article><article class="d60-mcard" data-platform="SOGO"><h4 class="d60-mhead">SOGO｜15 項優惠</h4><ul class="d60-mlist"><li><span class="d28-tag">會員</span> 【Step Into Christmas Magic，11月24日至 2027年1月3日】SOGO Rewards 會員單一購物滿淨值 <strong>$800</strong> 可獲抽獎／扭蛋機會 1 次（獎品包括迪士尼樂園門票、酒店住宿套票、電子現金券等）。</li><li><span class="d28-tag">換領</span> 【Step Into Christmas Magic，11月24日至 2027年1月3日】任何消費可換領迪士尼主題購物袋。</li><li><span class="d60-tag">換領</span> 【Step Into Christmas Magic，11月24日至 2027年1月3日】追蹤官方社交平台可換領每週限定主題貼紙（第 4 款米奇與好友聖誕款 12月21日至27日）。</li><li><span class="d60-tag">換領</span> 【Step Into Christmas Magic，11月24日至 2027年1月3日】11–1 月生日會員出示生日證明，憑 App 電子券於啟德店換領生日限定貼紙；G/F Art Wall 插畫師下一場 2027年1月1日至3日下午 2 時至 6 時。</li><li><span class="d28-tag">換領</span> 【Step Into Christmas Magic，11月24日至 2027年1月3日】啟德店掃描指定二維碼完成尋寶任務可換領「魔雪奇緣世界」小白精美禮品。</li><li><span class="d60-tag">優惠</span> 【Step Into Christmas Magic，11月24日至 2027年1月3日】飄雪表演下一場 2027年1月1日至3日（啟德店 G/F 戶外廣場）。</li><li><span class="d28-tag">回贈</span> 【滙豐信用卡最紅購物優惠，10月23日至 2027年1月3日】累積合資格簽賬滿 <strong>$3,500</strong> 享額外 6%「獎賞錢」回贈，最高額外 <strong>$700</strong>「獎賞錢」或 9,000 飛行里數（EveryMile 卡最多額外 <strong>$450</strong>「獎賞錢」）；須先於滙豐 Reward+ 應用程式登記。</li><li><span class="d32-tag">折扣</span> 【萌貓控冬日必搶，銅鑼灣店 9/F，即日起至 2027年1月3日】飛貓商店日系貓咪圖案手巾、手挽袋、抱枕、隨行杯、雨傘等生活精品驚喜價；A-Fontane Mofusand 全棉 1150 針卡通床品、法蘭絨毯優惠價；精選生活及床品低至 3 折。</li><li><span class="d32-tag">換領</span> 【萌貓控冬日必搶，銅鑼灣店 9/F，即日起至 2027年1月3日】即日單一購物滿 <strong>$200</strong> 得印花 1 個，集齊 5 個可以超值優惠價換購特選貨品（銅鑼灣店 9/F 至 SOGO CLUB 13/F 或啟德店 7/F 至 9/F 換領）。</li><li><span class="d34-tag">送禮</span> 【冬日贈品及餐飲】Camicissima 免費獲贈價值 <strong>$199</strong> 精美羊毛保暖襪 1 對（11 月 23 日至 12 月 29 日；SOGO Rewards 會員；憑 App 電子換領券，讚好及追蹤 @sogo_fashion_style IG，親臨銅鑼灣店 5/F Camicissima 專櫃完成神秘任務；數量有限）。</li><li><span class="d34-tag">折扣</span> 【冬日贈品及餐飲】SOGO Café 堂食或外賣 9 折（5 月 1 日至 12 月 31 日；啟德指定屋苑住戶，出示有效住戶證；崇光雙子匯 1 期 1 樓 106 號；不可與其他優惠同時使用）。</li><li><span class="d60-tag">優惠券</span> 【冬日 BB 購物節】冬日 BB 購物節至 2027年1月5日：銅鑼灣店 7/F 及啟德店 6/F 嬰兒部，HIMAWARI 親子會卡會員單一淨值滿 <strong>$2,000</strong> 減 <strong>$160</strong>、滿 <strong>$1,000</strong> 減 <strong>$60</strong>；首 200 名新登記會員滿 <strong>$500</strong> 送保溫袋 1 個。</li><li><span class="d60-tag">換領</span> 【貼紙換領至 1月3日】第 5 週 Duffy 與好友主題貼紙換領進行中，至 2027年1月3日：追蹤指定社交媒體並出示證明，憑 App 電子券換 1 張。</li><li><span class="d60-tag">換領</span> 【貼紙換領至 1月3日】Step Into Christmas Magic 至 2027年1月3日：會員單一消費滿 <strong>$800</strong> 抽獎 1 次；任何消費憑即日發票同 App 電子券換迪士尼主題購物袋 1 個。</li><li><span class="d60-tag">換領</span> 【貼紙換領至 1月3日】Holiday Beauty Delights 至 2027年1月3日：啟德店美妝部會員每滿 <strong>$500</strong> 得電子印花 1 個，集齊 6 個或 10 個換禮品。運動部暖心換購至 2027年1月5日。</li></ul></article></div>
-<p class="no-result hidden" id="marketNone60">無符合篩選條件的超市優惠。</p>
-</div></section>
-<section class="d60-sec"><h3 class="d60-sec-h"><button type="button" class="d60-toggle" aria-expanded="true" data-body="body60-table"><span>表格一</span><span class="d60-arrow" aria-hidden="true">▼</span></button></h3><div class="d60-body" id="body60-table">
-<div class="d60-tablewrap"><table class="d60-table" id="table60"><colgroup><col style="width:144px"><col style="width:104px"><col style="width:88px"><col style="width:76px"><col style="width:72px"><col style="width:70px"></colgroup><thead><tr><th scope="col">超市／類別／商品</th><th scope="col">優惠價</th><th scope="col">參考價</th><th scope="col">參考來源</th><th scope="col">期間</th><th scope="col">條款</th></tr></thead><tbody><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>50 Megumi 50惠養潤育髮精華素 EX 160毫升</td><td>$239</td><td>$399.9</td><td>Watsons網店 - 12/30</td><td>只限 12月30日</td><td>今日出位價，門店同步；不可與其他萬寧優惠同時使用；每位顧客最多買 24 件；售完即止；2 件送洗髮露補充裝</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>Herbs Generation 草姬健胃丸天然強胃配方 24粒</td><td>$199</td><td>$203</td><td>HKTV Mall - 12/28</td><td>只限 12月30日</td><td>今日出位價，門店同步；不可與其他萬寧優惠同時使用；每位顧客最多買 24 件；售完即止</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>Dr.Wu 玻尿酸保濕精華乳 50毫升</td><td>$160</td><td>$164</td><td>HKTV Mall - 12/30</td><td>只限 12月30日</td><td>今日出位價，門店同步；不可與其他萬寧優惠同時使用；每位顧客最多買 24 件；售完即止</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>DR.WU 玻尿酸保濕精華液 15毫升</td><td>$160</td><td>$148</td><td>HKTV Mall - 12/30</td><td>只限 12月30日</td><td>今日出位價，門店同步；不可與其他萬寧優惠同時使用；每位顧客最多買 24 件；售完即止</td></tr><tr data-platform="萬寧" data-cat="母嬰"><td><strong>萬寧</strong><br><span class="d60-cattag">母嬰</span><br>GNC 兒童 DHA 軟糖 120粒</td><td>$139；2 件 $218；2 件比較：優惠總價 $218；參考總價 $358（萬寧網店 $179 × 2）</td><td>$179（自家價）</td><td>萬寧網店 - 12/28</td><td>只限 12月30日</td><td>今日出位價，門店同步；不可與其他萬寧優惠同時使用；每位顧客最多買 24 件；售完即止</td></tr><tr data-platform="萬寧" data-cat="食品"><td><strong>萬寧</strong><br><span class="d60-cattag">食品</span><br>Anlene 安怡關節適高鈣低脂奶粉 800克</td><td>$109</td><td>$165</td><td>HKTV Mall - 12/28</td><td>只限 12月30日</td><td>今日出位價，門店同步；不可與其他萬寧優惠同時使用；每位顧客最多買 24 件；售完即止；網店剩餘少量</td></tr><tr data-platform="萬寧" data-cat="食品"><td><strong>萬寧</strong><br><span class="d60-cattag">食品</span><br>Anlene 安怡腸衛適高鈣低脂奶粉 800克</td><td>$109</td><td>$158</td><td>HKTV Mall - 12/28</td><td>只限 12月30日</td><td>今日出位價，門店同步；不可與其他萬寧優惠同時使用；每位顧客最多買 24 件；售完即止；網店缺貨</td></tr><tr data-platform="萬寧" data-cat="食品"><td><strong>萬寧</strong><br><span class="d60-cattag">食品</span><br>KITKAT 迷你朱古力家庭裝 127.6克</td><td>加 $16 換購</td><td>$24.9</td><td>惠康網店 - 12/28</td><td>12月25日至31日</td><td>超值換購，數量有限</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>片仔癀牙火清抗敏牙膏 35克 3件</td><td>加 $16.5 換購</td><td>$50.7（自家價）</td><td>萬寧網店 - 12/26</td><td>12月25日至31日</td><td>超值換購，數量有限</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>NARD 修護沐浴露（薰衣草麝香）500毫升</td><td>加 $35 換購</td><td>$79（自家價）</td><td>萬寧網店 - 12/29</td><td>12月25日至31日</td><td>超值換購，數量有限</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>Kose Cosmeport 高絲 Coenrich 藥用美白特潤蜜桃清香護手霜（傑尼龜）80克</td><td>$55，買 1 送 1；2 件比較：優惠總價 $55；參考總價 $110（萬寧網店 $55 × 2）</td><td>$55（自家價）</td><td>萬寧網店 - 12/26</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網顯示；結束日未列明</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>Vaseline 凡士林水光豐盈精華唇蜜（櫻桃果蜜）10毫升</td><td>$69.9，買 2 件 75 折；2 件比較：優惠總價 $104.85；參考總價 $139.8（萬寧網店 $69.9 × 2）</td><td>$69.9（自家價）</td><td>萬寧網店 - 12/26</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網顯示；結束日未列明</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>AHC 醫美科研雙效精華限定套裝 1套</td><td>$599，買 1 送 1；2 件比較：優惠總價 $599；參考總價 $1198（萬寧網店 $599 × 2）</td><td>$599（自家價）</td><td>萬寧網店 - 12/27</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網顯示；結束日未列明</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>AESTURA 365 CERA-HA 全效屏障保濕安瓶 30毫升</td><td>$159（店方標示原價 $220）；送精華，贈品規格未列明</td><td>$220（自家價）</td><td>萬寧網店 - 12/30</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網顯示；結束日未列明</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>MIRAE 未來美專業院線 PDRN 外泌體新生面膜 3片</td><td>$69.9，買 2 送 1；3 件比較：優惠總價 $139.8；參考總價 $171（HKTV Mall $57 × 3）</td><td>$57</td><td>HKTV Mall - 12/26</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網顯示；結束日未列明</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>AESTURA 365 全效屏障微囊修護霜 80毫升</td><td>$159（店方標示原價 $220）；送精華，贈品規格未列明</td><td>$220（自家價）</td><td>萬寧網店 - 12/27</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網顯示；結束日未列明</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>Colgate 高露潔聖誕閃耀限量版牙膏 95克</td><td>$19.90（店方標示原價 $49.90）</td><td>$19.8</td><td>HKTV Mall - 12/29</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網人氣熱賣今日顯示；結束日未列明；買滿 $188 送陶瓷杯／毛毯（詳情以官網為準）；官網顯示缺貨</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>Vaseline 凡士林無香特潤修護精華雪融霜兩件裝 360克 x 2件</td><td>$162（店方標示原價 $179）</td><td>$179（自家價）</td><td>萬寧網店 - 12/26</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網人氣熱賣今日顯示；結束日未列明</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>Listerine 李施德林全護漱口水 500毫升</td><td>$44（店方標示原價 $48.80）；2 件比較：優惠總價 $44；參考總價 $70（HKTV Mall $35 × 2）</td><td>$35</td><td>HKTV Mall - 12/28</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網人氣熱賣今日顯示；結束日未列明；買 1 送 1；官網顯示缺貨</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>L'Oreal Paris 巴黎歐萊雅花蜜奢養膠原乳霜套裝（滋潤型）1套</td><td>$319（店方標示原價 $425）</td><td>$285</td><td>Watsons網店 - 12/29</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網人氣熱賣今日顯示；結束日未列明</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>Rene Furterer 馥綠德雅活力强韌洗髮露 500毫升</td><td>$190</td><td>$138</td><td>HKTV Mall - 12/26</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網人氣熱賣今日顯示；結束日未列明</td></tr><tr data-platform="萬寧" data-cat="食品"><td><strong>萬寧</strong><br><span class="d60-cattag">食品</span><br>NE:AR Shake It 高蛋白瘦身奶昔（朱古力味）45克 x 5包</td><td>$179（店方標示原價 $199）</td><td>$199（自家價）</td><td>萬寧網店 - 12/27</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網人氣熱賣今日顯示；結束日未列明</td></tr><tr data-platform="萬寧" data-cat="食品"><td><strong>萬寧</strong><br><span class="d60-cattag">食品</span><br>Vita Green 維特健靈活關強肌羊奶粉 600克</td><td>$399（店方標示原價 $439）</td><td>$382</td><td>HKTV Mall - 12/30</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網人氣熱賣今日顯示；結束日未列明；買 2 件 9 折</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>Colgate 高露潔全效專業深層牙齦修護牙膏（清涼薄荷）95克</td><td>$54.90</td><td>$54.9</td><td>Watsons網店 - 12/28</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>買滿 6 件送原箱卷紙；買滿 4 件送不鏽鋼隨行杯／保溫水壺</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>Viartril-S 維固力葡萄糖胺 500毫克 90粒</td><td>$439</td><td>$439</td><td>Watsons網店 - 12/29</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>送 Move Well 體驗裝</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>G-NiiB 微生態敏肌配方 28包</td><td>$559；3 件比較：優惠總價 $1,475.76；參考總價 $1644（HKTV Mall $548 × 3）</td><td>$548</td><td>HKTV Mall - 12/30</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>買 3 件 88 折；3 件送 G-NiiB 免疫卓越配方</td></tr><tr data-platform="萬寧" data-cat="母嬰"><td><strong>萬寧</strong><br><span class="d60-cattag">母嬰</span><br>Aveeno Baby 嬰兒天然燕麥水凝保濕面霜 60克</td><td>$149；2 件比較：優惠總價 $149；參考總價 $219.8（HKTV Mall $109.9 × 2）</td><td>$109.9</td><td>HKTV Mall - 12/30</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網限定；買 1 送 1；買滿 $1,200 送電磁爐；送試用裝；買滿 $199 送 $20 現金券；剩餘少量</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>Hair Recipe 髮的食譜無花果白茶控油蓬鬆洗髮露 510克</td><td>$99；3 件比較：優惠總價 $198；參考總價 $297（Watsons網店 $99 × 3）</td><td>$99</td><td>Watsons網店 - 12/28</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網限定；買 2 送 1；買滿 $399 送洗髮露；買 2 件滿 $128 送燕麥豆奶</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>Kose Cosmeport Grace One 終極抗皺美白淨斑組合 1盒</td><td>$239</td><td>$465（自家價）</td><td>萬寧網店 - 12/30</td><td>12月4日至31日</td><td>yuu 會員價</td></tr><tr data-platform="萬寧" data-cat="家居"><td><strong>萬寧</strong><br><span class="d60-cattag">家居</span><br>Mannings Guardian 家居消毒濕紙巾 80片 x 24包（原箱）</td><td>$432</td><td>未能核實</td><td>他台無同款價錢</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網限定；9 折；買滿 $60 送 $15 現金券；缺貨</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>Certainty 一定妥超特吸成人褲中碼 10片 x 6片（原箱）</td><td>$370（店方標示原價 $516）</td><td>$516（自家價）</td><td>萬寧網店 - 12/28</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網限定；買滿 $249 送即食燕麥片；買滿 $250 送 $50 現金券；滿 $399 送 $100 現金券；剩餘少量產品</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>Kotex 高潔絲清爽透氣特長護墊 40片 x 12包（原箱）</td><td>$204（店方標示原價 $246）</td><td>$220</td><td>Watsons網店 - 12/28</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網限定；買滿 $299 送花菇鮑魚；買滿 $139 送潔膚液；買滿 $168 送蘋果茉莉飲品 x 2；剩餘少量產品</td></tr><tr data-platform="萬寧" data-cat="食品"><td><strong>萬寧</strong><br><span class="d60-cattag">食品</span><br>Isocal 愛素寶 100 Mini 高能量營養品（香蕉味）100毫升 x 12包（原箱）</td><td>$244.80</td><td>$244.8</td><td>Watsons網店 - 12/29</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網限定</td></tr><tr data-platform="萬寧" data-cat="母嬰"><td><strong>萬寧</strong><br><span class="d60-cattag">母嬰</span><br>Huggies Natural 好奇天然透氣學習褲加大碼 40片 x 4包（原箱）</td><td>$567（店方標示原價 $756；照價 75 折）</td><td>$604.8</td><td>Watsons網店 - 12/29</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網限定；買滿 $899 送萬寧 $200 禮券；送萬寧 $50 禮券</td></tr><tr data-platform="萬寧" data-cat="母嬰"><td><strong>萬寧</strong><br><span class="d60-cattag">母嬰</span><br>Pampers 幫寶適一級幫紙尿褲（大碼）52片 x 3包（原箱）</td><td>$438</td><td>$438</td><td>Watsons網店 - 12/30</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網限定；買 2 件 75 折；買滿 $2,000 送玩具反斗城禮品卡</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>Mannings Guardian 法國玫瑰水療磨砂沐浴露 500毫升</td><td>$59.90（店方標示原價 $64.90）；第 2 件半價；2 件比較：優惠總價 $89.85；參考總價 $129.8（萬寧網店 $64.9 × 2）</td><td>$64.9（自家價）</td><td>萬寧網店 - 12/27</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網限定；第 2 件半價；買滿 $99 送紅棗薑飲；買滿 $60 送 $15 現金券</td></tr><tr data-platform="萬寧" data-cat="家居"><td><strong>萬寧</strong><br><span class="d60-cattag">家居</span><br>Mannings Guardian LINE FRIENDS Brown 柔軟印花面紙 180張 x 3包</td><td>$14（店方標示原價 $15.90）；2 件 $23；2 件比較：優惠總價 $23；參考總價 $31.8（萬寧網店 $15.9 × 2）</td><td>$15.9（自家價）</td><td>萬寧網店 - 12/27</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網限定；2 件 $23；9 折；買滿 $60 送 $15 現金券</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>Mannings Guardian Line Friends 櫻花+薰衣草+杏仁奶沐浴套裝 1000毫升 x 3支</td><td>$43（店方標示原價 $52.90）</td><td>$52.9（自家價）</td><td>萬寧網店 - 12/27</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網限定；買滿 $99 送紅棗薑飲；買滿 $60 送 $15 現金券</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>Pears 梨牌潤膚露 200毫升</td><td>$16（店方標示原價 $26.80）</td><td>$16</td><td>Watsons網店 - 12/28</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網限定；買滿 $300 送面膜；送修護霜旅行裝</td></tr><tr data-platform="萬寧" data-cat="個人護理"><td><strong>萬寧</strong><br><span class="d60-cattag">個人護理</span><br>Tiger Balm 虎標溫感膏藥布 9片</td><td>$56（店方標示原價 $77）</td><td>$56</td><td>Watsons網店 - 12/29</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網限定；送 Move Well 體驗裝 x 2；剩餘少量產品</td></tr><tr data-platform="萬寧" data-cat="食品"><td><strong>萬寧</strong><br><span class="d60-cattag">食品</span><br>Little Freddie 有機紅粉佳人蘋果希臘式乳酪 100克 x 5包</td><td>$96（店方標示原價 $109.90）；4 件比較：優惠總價 $288；參考總價 $439.6（Watsons網店 $109.9 × 4）</td><td>$109.9</td><td>Watsons網店 - 12/29</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網限定；買 3 送 1；買滿 $399 送果蓉＋餐盤；買滿 $150 送果蓉；買滿 $1,200 送電磁爐；剩餘少量產品</td></tr><tr data-platform="萬寧" data-cat="食品"><td><strong>萬寧</strong><br><span class="d60-cattag">食品</span><br>HiPP 喜寶有機米糊純米 200克</td><td>$56（店方標示原價 $58）；4 件比較：優惠總價 $168；參考總價 $156（HKTV Mall $39 × 4）</td><td>$39</td><td>HKTV Mall - 12/30</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>官網限定；買 3 送 1；買滿 $1,200 送電磁爐；送試用裝</td></tr><tr data-platform="惠康" data-cat="食品"><td><strong>惠康</strong><br><span class="d60-cattag">食品</span><br>三全黃金比例大餃 245克 ＜三鮮／番茄牛肉／牛肉大蔥＞</td><td>$15／包</td><td>$36（自家價）</td><td>惠康網店 - 12/29</td><td>12月25日至31日</td><td>惠康門市及網店；部分貨品只限指定分店</td></tr><tr data-platform="惠康" data-cat="食品"><td><strong>惠康</strong><br><span class="d60-cattag">食品</span><br>豆苗 200克</td><td>$16.9／盒</td><td>$28（自家價）</td><td>惠康網店 - 12/29</td><td>12月28日至31日</td><td>部分貨品只限指定分店</td></tr><tr data-platform="惠康" data-cat="食品"><td><strong>惠康</strong><br><span class="d60-cattag">食品</span><br>大裝雪香梨</td><td>$15.9／3 個，平均 $5.3／個；3 件比較：優惠總價 $15.9；參考總價 $24（惠康網店 $8 × 3）</td><td>$8（自家價）</td><td>惠康網店 - 12/29</td><td>12月28日至31日</td><td>部分貨品只限指定分店</td></tr><tr data-platform="惠康" data-cat="食品"><td><strong>惠康</strong><br><span class="d60-cattag">食品</span><br>樂事大波浪薯片 60克</td><td>$24／2 件，平均 $12／件；2 件比較：優惠總價 $24；參考總價 $24（PnS網購 $12 × 2）</td><td>$12</td><td>PnS網購 - 12/29</td><td>12月25日至31日</td><td>惠康門市及網店</td></tr><tr data-platform="惠康" data-cat="食品"><td><strong>惠康</strong><br><span class="d60-cattag">食品</span><br>淘大瑤柱頂級糯米雞／至尊鮮蝦餃皇／蟹籽燒賣皇 ＜瑤柱頂級糯米雞／至尊鮮蝦餃皇／蟹籽燒賣皇＞</td><td>買 1 送 1，平均 $15／包；2 件比較：優惠總價 $30；參考總價 $46（PnS網購 $23 × 2）</td><td>$23</td><td>PnS網購 - 12/30</td><td>12月25日至31日</td><td>無</td></tr><tr data-platform="惠康" data-cat="家居"><td><strong>惠康</strong><br><span class="d60-cattag">家居</span><br>潔厠得浴室潔廁泡沫</td><td>$20.5／件</td><td>$24.9（自家價）</td><td>惠康網店 - 12/28</td><td>12月25日至31日</td><td>無</td></tr><tr data-platform="惠康" data-cat="食品"><td><strong>惠康</strong><br><span class="d60-cattag">食品</span><br>雀巢 MEGA 朱古力脆皮雪糕批 4支裝</td><td>加 $25 換購</td><td>$33</td><td>PnS網購 - 12/27</td><td>12月25日至31日</td><td>買任何產品換購</td></tr><tr data-platform="惠康" data-cat="家居"><td><strong>惠康</strong><br><span class="d60-cattag">家居</span><br>不銹鋼雪平鍋 20厘米連蓋</td><td>$59／件</td><td>未能核實</td><td>他台無同款價錢</td><td>至 2027年1月21日</td><td>無</td></tr><tr data-platform="惠康" data-cat="食品"><td><strong>惠康</strong><br><span class="d60-cattag">食品</span><br>二寶 nimm2 維他命香橙及檸檬夾心果汁糖 50克</td><td>$10／3 件；3 件比較：優惠總價 $10；參考總價 $24（百佳 $8 × 3）</td><td>$8</td><td>百佳 - 12/25</td><td>至 12月31日</td><td>無</td></tr><tr data-platform="惠康" data-cat="家居"><td><strong>惠康</strong><br><span class="d60-cattag">家居</span><br>潔厠得強效威力免刷洗潔廁液</td><td>$29／2 件，平均 $14.5／件；2 件比較：優惠總價 $29；參考總價 $32（PnS網購 $16 × 2）</td><td>$16</td><td>PnS網購 - 12/30</td><td>12月18日至31日</td><td>堅係正；規格未列明；買潔厠得／威猛先生產品滿 $69 送維達面紙 6包裝，贈品價值未能核實</td></tr><tr data-platform="惠康" data-cat="家居"><td><strong>惠康</strong><br><span class="d60-cattag">家居</span><br>皇冠尊尚 4層衞生紙 10卷裝</td><td>$75／2 條，平均 $37.5／條；2 件比較：優惠總價 $75；參考總價 $75（PnS網購 $37.5 × 2）；送麗仕小氣泡沐浴露 700克，贈品總值 $23（麗仕小氣泡沐浴露 700克 $23）</td><td>$37.5</td><td>PnS網購 - 12/30</td><td>12月18日至31日</td><td>堅係正</td></tr><tr data-platform="惠康" data-cat="家居"><td><strong>惠康</strong><br><span class="d60-cattag">家居</span><br>Casus Grill 環保無火燒烤爐</td><td>$99／件</td><td>$99</td><td>HKTV Mall - 12/27</td><td>12月11日至31日</td><td>只限指定銷售分店</td></tr><tr data-platform="惠康" data-cat="食品"><td><strong>惠康</strong><br><span class="d60-cattag">食品</span><br>MEADOWS 美國急凍穀飼牛肋肉條 454克</td><td>$65／件</td><td>$79（自家價）</td><td>惠康網店 - 12/29</td><td>官網顯示，結束日未列明（12月30日查官網）</td><td>只限惠康網店新客戶；只限頭 2 件；不可與其他優惠同時使用；官網顯示暫時缺貨</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>BONTA DIVINA 提拉米蘇布丁 ＜提拉米蘇／焦糖燉蛋布丁／意式焦糖奶凍＞</td><td>$28／排</td><td>$43.9</td><td>惠康網店 - 12/30</td><td>至 12月31日</td><td>有售貨品之百佳店舖</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>法國總統牌芝士片 200克</td><td>$52／2 包，平均 $26／包；2 件比較：優惠總價 $52；參考總價 $52（惠康網店 $26 × 2）</td><td>$26</td><td>惠康網店 - 12/28</td><td>至 12月31日</td><td>有售貨品之百佳店舖及 PNS 網購</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>灣仔碼頭皇帝菜豬肉水餃 9 隻裝 ＜皇帝菜豬肉／西洋菜豬肉＞</td><td>$12／包</td><td>$20.9</td><td>惠康網店 - 12/29</td><td>至 12月31日</td><td>有售貨品之百佳店舖及 PNS 網購</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>灣仔碼頭粒粒小雲吞 50 粒裝</td><td>易賞價 $26／包</td><td>未能核實</td><td>他台同款口味未核實</td><td>至 12月31日</td><td>易賞錢會員；有售貨品之百佳店舖及 PNS 網購</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>灣仔碼頭水餃家庭裝 42 隻裝</td><td>$51／包</td><td>$51</td><td>惠康網店 - 12/28</td><td>至 12月31日</td><td>有售貨品之百佳店舖及 PNS 網購</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>佳之選急凍挪威大西洋三文魚扒 2塊裝</td><td>$40／包</td><td>未能核實</td><td>他台無同款價錢</td><td>至 12月31日</td><td>本周精選</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>可口可樂／玉泉／雪碧／芬達汽水／梳打水 330毫升 8罐裝 ＜可口可樂／玉泉／雪碧／芬達／梳打水＞</td><td>$56／2 排；2 件比較：優惠總價 $56；參考總價 $60（惠康網店 $30 × 2）</td><td>$30</td><td>惠康網店 - 12/28</td><td>至 12月31日</td><td>本周精選；再送雪碧檸檬茶味汽水 500毫升 2 支</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>IF 100% 椰青水 350毫升</td><td>買 2 送 1，平均 $7／支；3 件比較：優惠總價 $21；參考總價 $25.5（惠康網店 $8.5 × 3）</td><td>$8.5</td><td>惠康網店 - 12/29</td><td>至 12月31日</td><td>無</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>道地無糖茶 500毫升</td><td>買 2 送 1，平均 $6.7／支；3 件比較：優惠總價 $20；參考總價 $20.1（惠康網店 $6.7 × 3）</td><td>$6.7</td><td>惠康網店 - 12/28</td><td>至 12月31日</td><td>無</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>卡樂 B 粟一燒 60–80克</td><td>買 2 送 1，平均 $7／包；3 件比較：優惠總價 $21；參考總價 $31.5（惠康網店 $10.5 × 3）</td><td>$10.5</td><td>惠康網店 - 12/29</td><td>至 12月31日</td><td>無</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>屈臣氏蘇打水 330毫升 12罐裝</td><td>$30／箱</td><td>$32</td><td>惠康網店 - 12/29</td><td>至 12月31日</td><td>易賞錢會員專享</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>可口可樂／雪碧／芬達汽水 2公升 ＜可口可樂／雪碧／芬達＞</td><td>$20／2 支，平均 $10／支；2 件比較：優惠總價 $20；參考總價 $32（惠康 $16 × 2）</td><td>$16</td><td>惠康 - 12/25</td><td>12月25日至31日</td><td>易賞錢會員價</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>丹麥藍罐曲奇 125克</td><td>$15／盒</td><td>$26.5</td><td>惠康網店 - 12/28</td><td>12月25日至31日</td><td>易賞錢會員價</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>卡樂 B 蝦條 90克</td><td>買 2 送 1，平均 $10／包；3 件比較：優惠總價 $30；參考總價 $44.85（惠康 $14.95 × 3）</td><td>$14.95</td><td>惠康 - 12/25</td><td>12月25日至31日</td><td>易賞錢會員價</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>道地鴨屎香檸檬／柚子／蜜桃茶 250毫升 6包裝</td><td>加 $10 換購</td><td>$14</td><td>Watsons網店 - 12/29</td><td>12月25日至31日</td><td>百加樂換購，買任何產品滿 $100</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>農心薯仔麵 100克 4包裝</td><td>加 $17.5 換購</td><td>$23.95</td><td>HKTV Mall - 12/29</td><td>12月25日至31日</td><td>百加樂換購，買任何產品滿 $100</td></tr><tr data-platform="百佳" data-cat="家居"><td><strong>PnS</strong><br><span class="d60-cattag">家居</span><br>威露士 9x 殺菌洗衣珠 65粒裝</td><td>加 $75 換購</td><td>$94.8</td><td>HKTV Mall - 12/25</td><td>12月25日至31日</td><td>百加樂換購，買任何產品滿 $100</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>Häagen-Dazs 雪糕家庭裝 420–473毫升</td><td>$56／盒</td><td>$95</td><td>惠康網店 - 12/26</td><td>12月8日開始，結束日未列明（12月30日查官網）</td><td>聖誕精選；門市及 PNS 網購</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>奔富 BIN 8 赤霞珠切粒子紅酒 750毫升</td><td>$249／支；買滿 $300 享 85 折；2 件比較：優惠總價 $423.3；參考總價 $378（HKTV Mall $189 × 2）</td><td>$189</td><td>HKTV Mall - 12/29</td><td>12月8日開始，結束日未列明（12月30日查官網）</td><td>買滿 $300 享 85 折（至 12月31日）</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>中華百頁豆腐 600 克</td><td>$27／盒</td><td>未能核實</td><td>他台無同款價錢</td><td>即日起至 12月31日</td><td>樂賞會會員專享</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>SELECT 佳之選錫蘭紅茶包 100 包裝</td><td>$20／盒</td><td>$27（自家價）</td><td>PnS網店 - 12/29</td><td>即日起至 12月31日</td><td>樂賞會會員專享</td></tr><tr data-platform="百佳" data-cat="食品"><td><strong>PnS</strong><br><span class="d60-cattag">食品</span><br>桂格高鈣即食燕麥片袋裝 600 克</td><td>$20／包</td><td>$26.9</td><td>AEON - 12/28</td><td>即日起至 12月31日</td><td>樂賞會會員專享</td></tr><tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d60-cattag">食品</span><br>日本金菇</td><td>$10／3 包，平均 $3.3／包；3 件比較：優惠總價 $10；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>只限 12月30日</td><td>周三新鮮日；AEON STYLE 啟德除外</td></tr><tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d60-cattag">食品</span><br>TOPVALU 粉絲 80克</td><td>$6／3 件，平均 $2／件；3 件比較：優惠總價 $6；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>只限 12月30日</td><td>周三新鮮日；AEON STYLE 啟德除外</td></tr><tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d60-cattag">食品</span><br>明輝蝦片 20克</td><td>$3／包</td><td>$3.98</td><td>PnS網店 - 12/28</td><td>只限 12月30日</td><td>周三新鮮日；AEON STYLE 啟德除外</td></tr><tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d60-cattag">食品</span><br>可口可樂 500毫升</td><td>$5／支</td><td>$9</td><td>惠康網店 - 12/25</td><td>只限 12月30日</td><td>周三新鮮日；AEON STYLE 啟德除外</td></tr><tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d60-cattag">食品</span><br>日本紅鱈蟹鉗約 500克</td><td>$179</td><td>未能核實</td><td>他台規格未核實</td><td>至 2027年1月6日</td><td>日本食品節</td></tr><tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d60-cattag">食品</span><br>日本豚腩肉火鍋片約 200克</td><td>$42.9</td><td>$37</td><td>PnS網店 - 12/30</td><td>至 2027年1月6日</td><td>日本食品節</td></tr><tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d60-cattag">食品</span><br>北川製菓冬甩</td><td>買 1 送 1，$14.9／2 件；2 件比較：優惠總價 $14.9；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>至 2027年1月6日</td><td>日本食品節，各款</td></tr><tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d60-cattag">食品</span><br>九州和牛牛肩</td><td>$99／100克</td><td>未能核實</td><td>他台無同款價錢</td><td>至 2027年1月6日</td><td>日本食品節</td></tr><tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d60-cattag">食品</span><br>日本廣島蠔 3L 約 2磅</td><td>$199</td><td>$218</td><td>HKTV Mall - 12/27</td><td>至 2027年1月6日</td><td>日本食品節</td></tr><tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d60-cattag">食品</span><br>日本熊本熊紅士多啤梨約 250克</td><td>$138／2 包；2 件比較：優惠總價 $138；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>至 2027年1月6日</td><td>日本食品節</td></tr><tr data-platform="AEON" data-cat="食品"><td><strong>AEON</strong><br><span class="d60-cattag">食品</span><br>TOPVALU 新潟縣日本年糕 300克</td><td>$23.9</td><td>$25.9（自家價）</td><td>AEON - 12/25</td><td>至 2027年1月6日</td><td>日本食品節</td></tr><tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d60-cattag">個人護理</span><br>高露潔貝齒漱口水</td><td>加 $12.5 換購</td><td>未能核實</td><td>他台無同款價錢</td><td>12月24日至31日</td><td>冬日狂賞祭指定分店，易賞錢會員買任何產品換購；規格未列明</td></tr><tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d60-cattag">個人護理</span><br>CeraVe 長效滋潤護手霜 50毫升</td><td>加 $35 換購</td><td>$55</td><td>萬寧網店 - 12/30</td><td>12月24日至31日</td><td>冬日狂賞祭指定分店，易賞錢會員買任何產品換購</td></tr><tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d60-cattag">個人護理</span><br>曼 Body basics 螺旋藻 240毫克 120 粒</td><td>$79 換購</td><td>$149（自家價）</td><td>PnS - 12/30</td><td>結束日未列明（12月30日查官網）</td><td>易賞錢會員買任何產品換購</td></tr><tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d60-cattag">個人護理</span><br>京都念慈菴枇杷潤喉糖 60克 ＜烏梅味／蘋果桂圓味／超涼薄荷味＞</td><td>$19.9 換購</td><td>$23.9</td><td>惠康網店 - 12/30</td><td>12月24日至31日</td><td>冬日狂賞祭指定分店，易賞錢會員買任何產品換購</td></tr><tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d60-cattag">個人護理</span><br>QOLLABS 雙重醣脂阻隔大餐丸 2 粒</td><td>$9.9 換購</td><td>$22.9（自家價）</td><td>Watsons網店 - 12/29</td><td>至 12月31日</td><td>易賞錢會員買任何產品換購</td></tr><tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d60-cattag">個人護理</span><br>珮夫人草本清熱潤 4 包裝</td><td>$9.9 換購</td><td>$15</td><td>惠康網店 - 12/30</td><td>至 12月31日</td><td>易賞錢會員買任何產品換購</td></tr><tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d60-cattag">個人護理</span><br>娥羅納英 H 軟膏 50克</td><td>$38 換購</td><td>$54</td><td>萬寧網店 - 12/30</td><td>至 12月31日</td><td>易賞錢會員買任何產品換購</td></tr><tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d60-cattag">個人護理</span><br>曼 Body basics 維他命 E 400IU 60 粒</td><td>$45 換購</td><td>$165（自家價）</td><td>Watsons網店 - 12/29</td><td>至 12月31日</td><td>易賞錢會員買任何產品換購</td></tr><tr data-platform="屈臣氏" data-cat="食品"><td><strong>屈臣氏</strong><br><span class="d60-cattag">食品</span><br>LABNOSH 蛋白飲品</td><td>$55／2 件；2 件比較：優惠總價 $55；參考總價未能核實</td><td>未能核實</td><td>他台無同款價錢</td><td>12月23日至2027年1月14日</td><td>門市及網店同步</td></tr><tr data-platform="屈臣氏" data-cat="食品"><td><strong>屈臣氏</strong><br><span class="d60-cattag">食品</span><br>LEAN BODY 蛋白飲品 12 件裝</td><td>$385</td><td>$390</td><td>萬寧網店 - 12/25</td><td>至 12月31日</td><td>門市及網店同步</td></tr><tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d60-cattag">個人護理</span><br>維固力孖裝</td><td>$760（店方標示原價 $1,015）</td><td>$760</td><td>萬寧網店 - 12/27</td><td>限時優惠，結束日未列明（12月30日查官網）</td><td>門市及網店同步</td></tr><tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d60-cattag">個人護理</span><br>屈臣氏花形或貓爪形泡沫潔手液</td><td>$19.9</td><td>$19.9（自家價）</td><td>Watsons網店 - 12/29</td><td>期間未列明（12月30日查官網）</td><td>自家品牌限時優惠；規格未列明</td></tr><tr data-platform="屈臣氏" data-cat="個人護理"><td><strong>屈臣氏</strong><br><span class="d60-cattag">個人護理</span><br>SKYLINE 舒適免洗襪</td><td>$23／件</td><td>$29（自家價）</td><td>Watsons網店 - 12/30</td><td>期間未列明（12月30日查官網）</td><td>自家品牌限時優惠；規格未列明</td></tr><tr data-platform="HKTVmall" data-cat="個人護理"><td><strong>HKTV Mall</strong><br><span class="d60-cattag">個人護理</span><br>Dior Snow 美白套裝</td><td>$598（店方標示原價 $980）</td><td>未能核實</td><td>他台無同款價錢</td><td>期間未列明（12月30日查官網）</td><td>HKTV Mall 網店；結束日未列明</td></tr><tr data-platform="HKTVmall" data-cat="個人護理"><td><strong>HKTV Mall</strong><br><span class="d60-cattag">個人護理</span><br>Dior 2026 Médallion 潤唇膏</td><td>$1,075（店方標示原價 $1,200）</td><td>未能核實</td><td>他台無同款價錢</td><td>期間未列明（12月30日查官網）</td><td>HKTV Mall 網店；結束日未列明；官網顯示暫時缺貨</td></tr><tr data-platform="DON DON DONKI" data-cat="食品"><td><strong>DON DON DONKI</strong><br><span class="d60-cattag">食品</span><br>GLICO 東京／日本限定 POCKY 朱古力棒 ＜東京甘酒／宇治抹茶／五郎島金時甜薯／信州巨峰／甜王草莓／佐藤錦櫻桃／瀨戶內伊予柑／夕張蜜瓜＞</td><td>$189.9／件，買 2 件 88 折；2 件比較：優惠總價 $334.2；參考總價未能核實</td><td>未能核實</td><td>他台規格未列明</td><td>12月25日至31日</td><td>只限尖沙咀（美麗華）店</td></tr><tr data-platform="759 阿信屋" data-cat="食品"><td><strong>759 阿信屋</strong><br><span class="d60-cattag">食品</span><br>Bio Pastis 開心果白朱古力蛋糕 750克</td><td>$121.70（會員 77 折）</td><td>$158（自家價）</td><td>759 - 12/30</td><td>期間限定，售完即止（12月30日查官網）</td><td>759 會員價；各分店供應款式及數量不同</td></tr><tr data-platform="759 阿信屋" data-cat="食品"><td><strong>759 阿信屋</strong><br><span class="d60-cattag">食品</span><br>Bio Pastis 巴斯克芝士蛋糕 580克 ＜巴斯克芝士／提拉米蘇（無酒精）＞</td><td>$106.30（會員 77 折）</td><td>$138（自家價）</td><td>759 - 12/30</td><td>期間限定，售完即止（12月30日查官網）</td><td>759 會員價；各分店供應款式及數量不同</td></tr><tr data-platform="759 阿信屋" data-cat="食品"><td><strong>759 阿信屋</strong><br><span class="d60-cattag">食品</span><br>Bio Pastis 檸檬蛋糕 600克</td><td>$106.30（會員 77 折）</td><td>未能核實</td><td>自家正價未核實</td><td>期間限定，售完即止（12月30日查官網）</td><td>759 會員價；各分店供應款式及數量不同</td></tr><tr data-platform="city'super" data-cat="食品"><td><strong>city's super</strong><br><span class="d60-cattag">食品</span><br>北海道帶子蘿蔔糕券 750克</td><td>$214.2</td><td>$238（自家價）</td><td>city&#x27;s super網店 - 12/30</td><td>至 2027年1月3日</td><td>換領期 2027年2月1日至3日，須揀自取分店</td></tr><tr data-platform="city'super" data-cat="食品"><td><strong>city's super</strong><br><span class="d60-cattag">食品</span><br>沖繩黑糖紅棗年糕券</td><td>$169.2</td><td>$188（自家價）</td><td>city&#x27;s super網店 - 12/30</td><td>至 2027年1月3日</td><td>換領期 2027年2月1日至3日，須揀自取分店</td></tr><tr data-platform="city'super" data-cat="食品"><td><strong>city's super</strong><br><span class="d60-cattag">食品</span><br>傳統芋頭糕券</td><td>$178.2</td><td>$198（自家價）</td><td>city&#x27;s super網店 - 12/30</td><td>至 2027年1月3日</td><td>換領期 2027年2月1日至3日，須揀自取分店</td></tr></tbody></table></div>
-<p class="no-result hidden" id="tableNone60">無符合篩選條件的產品。</p>
-</div></section>
-<footer class="notes"><p>價錢以門市／網店當日為準。數量有限，售完即止。</p></footer>
-</section>
-<section class="pane pane-text" aria-label="文字"><div class="pre-scroll"><pre class="plain" id="plainText60">12月30日（星期三）
 
-搜查 10 個平台：百佳、惠康、萬寧、AEON、屈臣氏、HKTV Mall、DON DON DONKI、759 阿信屋、SOGO、city&#x27;s super。10 個今日都有特別優惠。
-
-今日重點：
-- 萬寧今日出位價只限今日，門店同步：50 Megumi 育髮精華素 $239、草姬健胃丸 $199、Dr.Wu 精華乳同精華液各 $160、GNC 兒童 DHA 軟糖 $139、安怡奶粉兩款各 $109。開心星期三只限今日：買任何 3 件產品滿 $188 送 Casablanca Minions 毛毯，自家品牌滿 $60 送 $15 現金券。醫學美容產品買滿 $188 享 88 折至 12月31日。
-- 惠康今期優惠至 12月31日：三全黃金比例大餃 245克 $15／包、豆苗 200克 $16.9／盒、大裝雪香梨 $15.9／3 個、樂事大波浪薯片 60克 $24／2 件。長者優惠今日星期三適用：自家品牌 9 折。恒生信用卡網購滿 $1,000 額外 $100 +FUN 至 12月31日。
-- 百佳灣仔碼頭水餃 9 隻裝 $12／包、家庭裝 $51／包、法國總統牌芝士片 $52／2 包至 12月31日。BONTA DIVINA 布丁 $28／排至 12月31日。長者優惠今日星期三適用：指定自家品牌 9 折。PNS 網購碼 DECHD12 滿 $600 享 92 折至 12月31日。
-- HKTV Mall 今日星期三 VIP 專享：Diamond VIP 同 Gold VIP 買滿 $500 享 95 折，輸入當日專用碼，以結帳頁為準。著數疊疊賞第 4 星期券可用至 12月31日，只限已登記者。街市即日餸 PayMe 滿 $500 減 $35，至 2027年1月31日。
-- AEON 周三新鮮日只限今日：日本金菇 $10／3 包、TOPVALU 粉絲 80克 $6／3 件、明輝蝦片 20克 $3、可口可樂 500毫升 $5，AEON STYLE 啟德除外。日本食品節至 2027年1月6日，會員買廣告商品 3 倍積分。
-- 屈臣氏冬日狂賞祭指定分店滿 $888 享 88 折、滿 $1,488 送 20 吋行李箱，至 12月31日。網店碼 100LESS2 滿 $999 減 $100、XMAS26 滿 $499 送指定飲品，至 12月31日。指定高露潔同 Hetras 產品第 2 件半價至 12月31日。
-- 759 阿信屋勁抵價今日最後一日，至 12月30日。Bio Pastis 蛋糕會員 77 折期間限定，$106.3 起。荃灣廣場分店購物送撲克牌 1 副，送完即止。積分換領至 12月31日。
-- city&#x27;s super DBS COMPASS VISA 星期三 8% 回贈今日適用，簽賬滿 $300 經 App 一扣即享，今日最後一日。EPS 實體店滿 $800 減 $50 至 2027年1月5日。賀年糕券 E-Shop 早鳥 9 折至 2027年1月3日，$169.2 起。
-- SOGO 第 5 週 Duffy 與好友主題貼紙換領進行中，至 2027年1月3日。Step Into Christmas Magic 至 2027年1月3日：會員滿 $800 抽獎 1 次。Holiday Beauty Delights 至 2027年1月3日，啟德店美妝部滿 $500 得電子印花 1 個。
-- DONKI Sanrio characters 周邊任何 2 件 8 折，至 12月31日。GLICO POCKY 朱古力棒 $189.9／件，買 2 件 88 折，至 12月31日。安信卡單筆滿 $300 回 $30，至 2027年2月28日。
-
-AI推薦組合：
-組合 1：萬寧「今日出位價」組合（門店同步，同一張發票）
-原因：Dr.Wu 精華加安怡奶粉，今日出位價一次買齊，滿 $188 另送毛毯（3 件產品）。
-- Dr.Wu 玻尿酸保濕精華乳 50毫升 1 件 $160。
-- DR.WU 玻尿酸保濕精華液 15毫升 1 件 $160。
-- Anlene 安怡關節適高鈣低脂奶粉 800克 1 件 $109。
-合共：優惠總價 $429；參考價合共 $477；慳 $48。
-有效期只限 12月30日（出位價最短）。
-
-組合 2：AEON「周三新鮮日」組合（同一張發票）
-原因：金菇加粉絲加蝦片加可樂，周三新鮮日一次買齊。
-- 日本金菇 3 包 $10。
-- TOPVALU 粉絲 80克 3 件 $6。
-- 明輝蝦片 20克 1 包 $3。
-- 可口可樂 500毫升 1 支 $5。
-合共：優惠總價 $24；參考價合共未能核實（日本金菇同 TOPVALU 粉絲參考價未能核實）；慳未能核實。
-有效期只限 12月30日。
-
-組合 3：惠康「今期精選」組合（同一張發票）
-原因：水餃加豆苗加雪香梨，今期精選一次買齊。
-- 三全黃金比例大餃 245克 1 包 $15。
-- 豆苗 200克 1 盒 $16.9。
-- 大裝雪香梨 3 個 $15.9。
-合共：優惠總價 $47.8；參考價合共 $88；慳 $40.2。
-有效期至 12月31日。
-
-超市優惠：
-萬寧｜43 項優惠
-- [折扣] 【日韓頭髮護理，官網顯示，結束日未列明】精選人氣日韓頭髮護理產品買第 2 件半價。
-- [滿額送] 【日韓頭髮護理，官網顯示，結束日未列明】買 2 件滿 $128，送維他奶鈣思寶高鈣燕麥豆奶 1 公升 1 件。
-- [滿額送] 【日韓頭髮護理，官網顯示，結束日未列明】買滿 $399，送 Lilyeve 防脫育髮 3D 豐盈洗髮露 200 毫升 1 件。
-- [折扣] 【本週購物攻略，官網顯示，結束日未列明】唇部／手部／身體護膚產品買滿 $88 照價 9 折（不包括醫學美容、嬰兒護膚、化妝專櫃、配藥處、出位價及換購品）。
-- [折扣] 【本週購物攻略，官網顯示，結束日未列明】面膜／眼膜買滿 $188 照價 88 折。
-- [折扣] 【本週購物攻略，官網顯示，結束日未列明】精選唇部護理、唇部／手部護膚套裝、精選護膚品、低敏護膚品買 2 件 75 折。
-- [買贈] 【本週購物攻略，官網顯示，結束日未列明】精選面膜及眼膜買 2 送 1。
-- [折扣] 【本週購物攻略，官網顯示，結束日未列明】精選 REJURAN 買 2 件 8 折。
-- [優惠碼] 【電子優惠券，官網限定】碼 BIOESSENCE20：買 Bio-essence 護膚產品 1 件減 $20（至 12月31日）。
-- [優惠碼] 【電子優惠券，官網限定】碼 ROHM40：買 Rohto 樂敦產品 1 件減 $40（11月27日至 2027年3月31日）。
-- [優惠碼] 【電子優惠券，官網限定】碼 26XMAS120：買滿 $1,588 減 $120（12 月 4 日至 31 日；僅限會員）。
-- [回贈] 【滙豐信用卡回贈，12月1日至2027年2月28日】滙豐信用卡額外高達 10%「獎賞錢」回贈（須於 Reward+ 登記；累積合資格簽賬滿 $1,000，單一簽賬淨額最少 $500；星期一至四額外 5%，星期五至日額外 10%；全期最多 $450「獎賞錢」或 7,000 飛行里數）。
-- [滿額送] 【品牌優惠】Dove 多芬沐浴產品滿 $69 送贈品；沐浴／頭髮護理產品滿 $89 送贈品；沐浴／頭髮護理／止汗香體產品滿 $149 送 $20 萬寧電子現金券、滿 $199 送 $25 萬寧電子現金券（官網限定；各級贈品詳情見橫額細字）。
-- [買贈] 【品牌優惠】Friso 荷蘭美素佳兒金裝 800 克買 5 件送 VTech 好動小馬駒 1 件。
-- [買贈] 【品牌優惠】Huggies 獨家送 Huggies Natural Care 純水嬰兒濕紙巾 20 片裝 x 2（購買門檻未列明）。
-- [滿額送] 【品牌優惠】Kotex／Plenitud 產品滿 $168 送清心婦寶果汁 250 毫升 x 2。
-- [滿額送] 【品牌優惠】買滿指定品牌產品滿 $399 送精美禮品隨機 2 件（每張訂單只限獲贈一次，數量有限，送完即止）。
-- [滿額送] 【品牌優惠】L&#x27;Oréal Paris 買滿 $199 送金緻系列精華油 23 毫升 2 支（結束日未列明）。
-- [滿額送] 【品牌優惠】Maybelline 買滿 $99 送月光柔霧定妝粉餅（官網顯示，結束日未列明）。
-- [買贈] 【品牌優惠】美贊臣 Enfinitas／Gentle Care 買滿 $9,999，送 Dyson Hot+Cool AM09 冷暖風扇（只限送貨上門；結束日未列明）。
-- [滿額送] 【品牌優惠】OLAY 買滿 $888，送 $100 萬寧電子現金券（結束日未列明）。
-- [滿額送] 【品牌優惠】Oral-B 買滿 $399，送萬寧電子現金券 $100（官網顯示，結束日未列明）。
-- [滿額送] 【品牌優惠】OLIVE YOUNG 買滿 $288／$599 送贈品（贈品未列明；結束日未列明）。
-- [滿額送] 【品牌優惠】Pampers 買滿 $1,000，送萬寧電子現金券 $200（11 月 27 日至 12 月 31 日）。
-- [滿額送] 【品牌優惠】WELLAGE 買滿 $298／$398／$498 分級送贈品（贈品未列明；結束日未列明）。
-- [折扣] 【品牌優惠】Essential 買任何產品滿 $99 贈 LINE FRIENDS 水杯（官網顯示，結束日未列明）。
-- [滿額送] 【品牌優惠】lilyeve 買滿 $399 送防脫育髮洗髮露 200 毫升，滿 $599 即減 $50（結束日未列明）。
-- [折扣] 【品牌優惠】DERMA LAB 精選精華 85 折，買滿 $550／$750／$1,000 分級送贈品（贈品未列明；結束日未列明）。
-- [折扣] 【品牌優惠】Avène 精選精華任選 2 件 75 折，買滿 $550 即減 $50（官網顯示，結束日未列明）。
-- [滿額送] 【品牌優惠】LIFE NUTRITION 康寧樂怡全線買滿 $600 送 $50 電子現金券，買滿 $1,000 送 $100（結束日未列明）。
-- [送禮] 【品牌優惠】買滿指定品牌產品滿 $399 送精美禮品 2 件（隨機；每張訂單只限獲贈一次；數量有限，送完即止）。
-- [滿額送] 【品牌優惠】Merries 買任何產品滿 $800 送指定禮品（官網顯示，結束日未列明）。
-- [滿額送] 【品牌優惠】WAKEMAKE 淨價滿 $899 送輕巧便攜多功能彩妝盒（另有較高門檻贈品，門檻未列明）。
-- [折扣] 【品牌優惠】AHC 買指定護膚產品 2 件送 $30 萬寧電子現金券；買滿 $198／$349 送贈品；買滿 $599 送電子現金券 $50（官網限定，結束日未列明）。
-- [折扣] 【品牌優惠】Curél 珂潤買滿 $400 送深層高效保濕噴霧 45克 1 件及身體護理贈品 1 件（官網顯示，結束日未列明）。
-- [優惠碼] 【其他優惠】網店新會員碼 JOINUS45 滿 $388 減 $45（至 12月31日）。
-- [優惠] 【其他優惠】冬季 BB 購物節（官網限定；結束日未列明）：買精選嬰兒產品滿指定門檻，驚喜贈品價值高達 $2,836（每張發票計；數量有限，送完即止）。
-- [滿額送] 【其他優惠】李錦記花膠鮑魚買滿 $199 送電子現金券 $18；買滿 $299 再送 $38（結束日未列明）。
-- [優惠] 【開心星期三只限今日】今日出位價只限今日，門店同步：50 Megumi 育髮精華素 $239、草姬健胃丸 $199、Dr.Wu 精華乳同精華液各 $160、GNC 兒童 DHA 軟糖 $139、安怡奶粉兩款各 $109。不可與其他萬寧優惠同時使用，每位顧客最多買 24 件，售完即止。
-- [滿額送] 【開心星期三只限今日】開心星期三只限今日：買任何 3 件產品滿 $188 送 Casablanca Minions 四季纖柔絨毛毯 1 張，每位顧客限 1 份，送完即止，不適用於官方網店。自家品牌產品滿 $60 送 $15 現金優惠券。yuu 會員買單件自家品牌／注目品牌產品享 9 折。
-- [折扣] 【開心星期三只限今日】精選醫學美容產品買滿 $188 享 88 折，12月23日至31日。超值換購至 12月31日：加 $16 換 KITKAT 家庭裝、加 $16.5 換片仔癀牙膏、加 $35 換 NARD 沐浴露。
-- [回贈] 【開心星期三只限今日】滙豐信用卡今日星期三額外 5%「獎賞錢」回贈適用（星期一至四 5%、星期五至日 10%；須於 Reward+ 登記，累積合資格簽賬滿 $1,000，單一簽賬淨額最少 $500，至 2027年2月28日）。
-- [優惠碼] 【開心星期三只限今日】碼 26XMAS120 滿 $1,588 減 $120，今日官網仍顯示，結束日未列明。新會員碼 JOINUS45 首次網購滿 $388 減 $45，至 12月31日。
-
-惠康｜5 項優惠
-- [積分] 【foodpanda】上 foodpanda 惠康掃貨賺 3 倍 yuu 分。
-- [回贈] 【恒生信用卡購物激賞，11月6日至12月31日】門市逢星期五、六、日及公眾假期，單一淨簽滿 $500 額外 $40 +FUN；網購滿 $1,000 額外 $100 +FUN；須於恒生 App 登記。今日星期三：門市賞不適用，網購適用。
-- [折扣] 【長者優惠今日適用】今期優惠至 12月31日：三全黃金比例大餃 245克 $15／包、豆苗 200克 $16.9／盒、大裝雪香梨 $15.9／3 個、樂事大波浪薯片 60克 $24／2 件。淘大點心三款買 1 送 1 至 12月31日。
-- [折扣] 【長者優惠今日適用】長者優惠今日星期三適用：長者咭／樂悠咭持有人買自家品牌享 9 折。
-- [回贈] 【長者優惠今日適用】恒生信用卡網購滿 $1,000 額外 $100 +FUN，至 12月31日，須於恒生 App 登記。門市賞逢星期五、六、日及公眾假期適用，今日星期三不適用。
-
-百佳｜30 項優惠
-- [折扣] 【12 月月度優惠，12月1日至12月31日】門市買滿 $120（包括 1 件佳之選產品）減 $10。
-- [會員] 【12 月月度優惠，12月1日至12月31日】易賞錢會員門市買滿 $270 減 $17（經 App「百佳月月賞」領券）。
-- [優惠碼] 【12 月月度優惠，12月1日至12月31日】落佳拎滿 $250，碼 DECCNC12 減 $20。
-- [優惠碼] 【12 月月度優惠，12月1日至12月31日】快趣送滿 $250，碼 DECHDE12 減 $20。
-- [優惠] 【聖誕及樂賞會，11月27日至12月31日】聖誕全佳賞大抽獎：單一消費滿 $50 可登記抽獎（頭獎 Hutchgo 東京六天雙人之旅，價值近 $30,000；總值逾 $185 萬）；登記送券：SELECT 佳之選滿 $50 減 $5、李錦記滿 $50 減 $5、珍珍滿 $50 減 $5、維他／維他奶／鈣思寶常溫飲品滿 $50 減 $2（消費 11月27日至12月31日，登記至 2027年1月7日；每張發票最多 3 次抽獎機會）。
-- [折扣] 【聖誕及樂賞會，11月27日至12月31日】滙豐 easy／白金 Visa 易賞錢會員日每月 2、12、22 日享 92 折，今日星期三不適用，下一日 2027年1月2日（門市滿 $100 或 PNS 網購滿 $800，最高減 $64）。
-- [買贈] 【聖誕及樂賞會，11月27日至12月31日】舒適達指定牙膏買 4 支送日用品禮包（亮麗專業抗菌洗衣液 1.8 公升補充裝、威威除菌濃縮洗潔精 500 毫升、得寶迷你紙手巾 18 包裝、唯潔雅／維達面紙、得寶 3 層印花衛生紙 10 卷裝 2 條；店方標示總值 $168.9，未經獨立核實；牙膏單價未列明；門市適用，單一發票計）。
-- [滿額送] 【聖誕及樂賞會，11月27日至12月31日】嘉頓餅乾加 $1 多 1 件，買滿 $40 再送總值 $35 贈品（贈品身份未列明，未能核實）。
-- [會員] 【聖誕及樂賞會，11月27日至12月31日】樂賞會迎新：長者帶樂悠咭到門市登記加入樂賞會，任何消費即送 SELECT 佳之選燕麥片 200 克 1 包（隨機一款），另送唯潔雅抽取式面紙 3 包或珍寶四層紙手巾 10 小包 1 款（贈品價值未列明）。
-- [換領] 【易賞錢會員獎賞】SELECT 佳之選電子印花：買 SELECT 產品單一發票每滿 $50 賺 1 個印花；儲滿 5 個換 $20 門市電子優惠券 1 張（印花派發期至 12月31日；券換領及使用期至 2027年1月14日）。
-- [換領] 【易賞錢會員獎賞】易賞錢「好賞換」：200 分起免費換屈臣氏潔手乳、SELECT 三摺式抹手紙、金必氏愉快動物餅等 7 款產品（推廣期至 12月31日；兌換期至 2027年1月7日）。
-- [優惠] 【易賞錢會員獎賞】易賞錢「解鎖夢想大抽獎」：於百佳／屈臣氏／豐澤／屈臣氏酒窖以香港 Visa 卡單一消費滿 $100，於易賞錢 App 登記抽獎，贏 GEELY EX2 電動車、400 萬 Asia Miles、總值 $171 萬禮券（11月6日至12月31日）。
-- [優惠] 【易賞錢會員獎賞】易賞錢 VIP 會員網購日每月 8、18、28 日，今日星期三不適用，下一日 2027年1月8日（VIP 會員 PNS 網購滿 $800 享 92 折，每日最高減 $225）。
-- [折扣] 【PNS 網購優惠，至 12月31日】PNS 網購送貨 92 折。
-- [免運費] 【PNS 網購優惠，至 12月31日】買滿 $399 免運費。
-- [優惠碼] 【PNS 網購優惠，至 12月31日】新客 App 首單碼 PNSAPP 享 9 折及免運費（至 12月31日）。
-- [優惠碼] 【PNS 網購優惠，至 12月31日】「落佳拎」店取首單滿 $100，碼 CNC26 減 $20（至 12月31日）。
-- [優惠碼] 【PNS 網購優惠，至 12月31日】AlipayHK 網店送貨訂單滿 $1,200 並以 AlipayHK 付款，碼 ALIPAY40 減 $40（至 12 月 31 日）。
-- [滿額送] 【PNS 網購優惠，至 12月31日】買維達旗艦店產品滿 $168 送維達卷裝廚房紙巾 4 卷裝（結束日未列明）。
-- [滿額送] 【PNS 網購優惠，至 12月31日】買維達旗艦店產品滿 $278 再送維達 4D 立體壓花袋裝面紙 5 包裝（結束日未列明）。
-- [滿額送] 【PNS 網購優惠，至 12月31日】買維達旗艦店產品滿 $589 再送維達 4D 立體壓花袋裝面紙原箱（結束日未列明）。
-- [回贈] 【AlipayHK 滿額減，12月1日至2027年1月31日】AlipayHK App 掃碼領券，門市單一消費滿 $200 並以 AlipayHK 全單支付即減 $20（領券後 3 日內須用；數量有限）。
-- [折扣] 【Waitrose 30 週年，至2027年3月31日】買 Waitrose 產品滿 $300 即減 $30（指定門店或 PNS 網購；至 2027 年 3 月 31 日）。
-- [送禮] 【Waitrose 30 週年，至2027年3月31日】GREAT 門市買任何 Waitrose 產品並向店員道「Happy 30th Anniversary」免費獲贈 Waitrose 朱古力一份（至 2027 年 1 月 2 日；數量有限）。
-- [優惠] 【快閃特賣場，天水圍 +WOO】天水圍 +WOO 嘉湖 1 期 2 樓 220 號舖快閃特賣場，全場低至 2 折（11 月 20 日起，結束日未公佈；每日 08:00–20:00；具名價錢：不倒翁黑胡椒牛骨湯拉碗麵 $2；卡樂 B 宅卡 B 薯條禮盒裝 $23；CROWN 咖啡味夾心薄餅 $6；碧浪超抗菌洗衣液補充裝原箱 $37；CASTLE 專業 5 合 1 抗菌洗衣珠 150 粒裝 $42）。
-- [折扣] 【長者優惠今日適用】灣仔碼頭水餃 9 隻裝 $12／包、家庭裝 42 隻裝 $51／包、粒粒小雲吞易賞價 $26／包、法國總統牌芝士片 200克 $52／2 包，至 12月31日。BONTA DIVINA 布丁 $28／排至 12月31日。
-- [折扣] 【長者優惠今日適用】長者優惠今日星期三適用：長者咭／樂悠咭持有人買指定自家品牌享 9 折。易賞錢會員價至 12月31日：汽水 2公升 $20／2 支、丹麥藍罐曲奇 125克 $15／盒。
-- [換領] 【長者優惠今日適用】百加樂換購至 12月31日：買任何產品滿 $100，加 $10 換道地茶 6包裝、加 $17.5 換農心薯仔麵 4包裝、加 $75 換威露士洗衣珠 65粒裝。
-- [優惠券] 【長者優惠今日適用】$15 票尾優惠券可用至 12月31日：門市單一消費滿 $150 可用 1 張。精選紅白酒滿 $300 享 85 折、滿 $600 享 8 折，至 12月31日。
-- [優惠碼] 【長者優惠今日適用】PNS 網購 12 月碼至 12月31日：送貨滿 $600 輸入 DECHD12 享 92 折，最高減 $100；滿 $350 輸入 DECFREE12 免運費；落佳拎滿 $250 輸入 DECCNC12 減 $20。
-
-AEON｜9 項優惠
-- [折扣] 【會員慳到盡，12月1日至31日】憑 AEON 會員卡於店內購物，多款精選商品享有 9 折（星期一、二品類：蔬菜、豆腐及納豆、啤酒；星期四、五品類：急凍肉類、海產、堅果、急凍食品；今日星期三不適用上述品類勁減）。
-- [優惠] 【會員慳到盡，12月1日至31日】關東煮優惠至 12月31日，詳情未能核實。
-- [回贈] 【AEON 信用卡紫賞生活回贈，至 2027年2月28日】AEON 信用卡手機支付享 15X 積分，6% 回贈。
-- [優惠券] 【AEON Mobile 網購滿額減，至 12月31日】網購送貨折實滿 $690 即減 $90（只適用於 AEON Mobile 網購）。
-- [優惠券] 【AEON Mobile 網購滿額減，至 12月31日】門店自取折實滿 $250 即減 $25（只適用於 AEON Mobile 網購）。
-- [折扣] 【聖誕及新年外賣餐單，11月1日至 2027年1月1日】聖誕及新年外賣訂購至 2027年1月1日，取貨至 2027年1月6日，須於取貨日 5 天前訂購；會員 85 折、非會員 9 折。
-- [免運費] 【聖誕及新年外賣餐單，11月1日至 2027年1月1日】滿 $2,000 免 $200 送貨費（沙田、大埔、新界北除外；12 月 24 及 25 日取貨不享早鳥折扣）。
-- [折扣] 【周三新鮮日只限今日】周三新鮮日只限今日：日本金菇 $10／3 包、TOPVALU 粉絲 80克 $6／3 件、明輝蝦片 20克 $3、可口可樂 500毫升 $5。AEON STYLE 啟德除外，旺角及油塘只提供部分商品。
-- [折扣] 【周三新鮮日只限今日】日本食品節至 2027年1月6日，會員買廣告商品 3 倍積分。會員精選商品 9 折至 12月31日。賀年年糕券推廣至 2027年1月24日。
-
-屈臣氏｜23 項優惠
-- [滿額送] 【12 月優惠，12月4日起】屈臣氏自家品牌產品滿 $60 送 $20 品牌優惠券；滿 $488 送 $50 品牌優惠券 2 張（易賞錢會員；$20 券下次買品牌產品滿 $40 時用；結束日未列明）。
-- [優惠碼] 【12 月優惠，12月4日起】AlipayHK 滿 $200 減 $20（至 12 月 31 日；每位用戶每月限參與 1 次；券領後 3 日內適用）。
-- [優惠券] 【12 月優惠，12月4日起】PayMe 滿 $40 減 $5 快閃優惠券（第二階段 12月6日至31日；領券後即日內適用；易賞錢會員限定）。
-- [滿額送] 【12 月優惠，12月4日起】冬季 BB 展：網店買精選嬰幼兒產品滿 $888，送好奇天然紙尿片（2片）＋保兒加營素試用裝連 $30 優惠券（12月4日至31日；易賞錢會員）。
-- [滿額送] 【12 月優惠，12月4日起】冬季 BB 展：網店買滿 $2,388 輸入 BB2388，送法國名家 400W HEPA FILTER 直立式吸塵機（12月4日至31日；易賞錢會員）。
-- [優惠券] 【12 月優惠，12月4日起】屈臣氏酒窖 PayMe 滿 $200 減 $20 快閃優惠券（至 12月31日；領券後即日內適用；每月每人限用 3 張）。
-- [折扣] 【冬季瘋狂購物節，11月26日起，結束日未列明】易賞錢會員滿 $588 減 $60。
-- [滿額送] 【冬季瘋狂購物節，11月26日起，結束日未列明】易賞錢會員滿 $1,488 送 20 吋行李箱（店方標示價值 $499）。
-- [買贈] 【冬季瘋狂購物節，11月26日起，結束日未列明】精選 QUALITY 1ST 面膜買 2 送 1。
-- [折扣] 【冬季瘋狂購物節，11月26日起，結束日未列明】CeraVe 兩件 75 折。
-- [買贈] 【冬季瘋狂購物節，11月26日起，結束日未列明】日韓護髮買 1 送 1。
-- [買贈] 【冬季瘋狂購物節，11月26日起，結束日未列明】Kotex／Laurier 買 2 送 2。
-- [換領] 【冬季瘋狂購物節，11月26日起，結束日未列明】加 $9.9 換培傅仁草本。
-- [換領] 【冬季瘋狂購物節，11月26日起，結束日未列明】加 $13.9 換 Huggies 嬰兒濕巾。
-- [優惠] 【冬季瘋狂購物節，11月26日起，結束日未列明】馬百良安宮牛黃丸 $2,499／2 件。
-- [折扣] 【冬季瘋狂購物節，11月26日起，結束日未列明】天壽丸 9 折。
-- [優惠] 【冬季瘋狂購物節，11月26日起，結束日未列明】保心安油 $72.9。
-- [折扣] 【冬季瘋狂購物節，11月26日起，結束日未列明】金門一條根貼布／藥膏買 2 件 7 折。
-- [折扣] 【運動營養，進行中】運動營養限時優惠，門市及網店同步，結束日未列明：LABNOSH 蛋白飲品 $55／2 件；LEAN BODY 蛋白飲品 12 件裝 $385；維固力孖裝 $746。
-- [優惠券] 【運動營養，進行中】買任何運動營養產品滿 $138 送 $20 健康產品優惠券，下次買精選健康產品滿 $60 可用。
-- [折扣] 【冬日狂賞祭至 12月31日】冬日狂賞祭指定分店至 12月31日：消費滿 $888 享 88 折；滿 $1,488 送 20 吋行李箱 1 個，數量有限。指定高露潔同 Hetras 產品第 2 件半價至 12月31日。
-- [換領] 【冬日狂賞祭至 12月31日】易賞錢會員買任何產品換購至 12月31日：珮夫人草本清熱潤 4 包裝 $9.9、高露潔貝齒漱口水 $12.5、京都念慈菴潤喉糖 $19.9、CeraVe 護手霜 $35。
-- [優惠碼] 【冬日狂賞祭至 12月31日】網店碼 100LESS2 滿 $999 減 $100、XMAS26 滿 $499 送指定飲品 1 件，至 12月31日。AlipayHK 門市滿 $200 減 $20，至 12月31日。
-
-HKTV Mall｜9 項優惠
-- [優惠碼] 【其他碼】碼 MYSAVE50 滿 $350 減 $50（至 2027年1月31日）。
-- [優惠碼] 【其他碼】碼 GMIHK185 即減 $253，加 $185 換購 Gemini 電熱水壺（結束日未經官方再核實；每次付款只可用 1 個碼）。
-- [折扣] 【星期五 VIP 專享，逢星期五】VIP 訂單多於 $500 享 95 折，輸入當日專用碼（逢星期五；今日星期三不適用，下一日 2027年1月1日星期五，以結帳頁為準）。
-- [折扣] 【旅遊及日常優惠】雙 11／Black Friday 多買優惠專區指定商品買 2 件起享多買折扣，系統自動計算（截止日未列明）。
-- [免運費] 【旅遊及日常優惠】普通會員滿 $288 免運費，VIP 會員滿 $188，Gold VIP 滿 $88，Diamond VIP 滿 $1，未達門檻收 $40 運費，自取免運費。
-- [會員] 【星期三 VIP 專享】今日星期三 VIP 專享：Diamond VIP 同 Gold VIP 買滿 $500 享 95 折，輸入當日專用碼，以結帳頁為準。
-- [優惠券] 【星期三 VIP 專享】著數疊疊賞第 4 星期券可用至 12月31日，只限已登記者：全場滿 $300 減 $50、紅白香檳清酒滿 $300 減 $50、街市即日餸滿 $100 減 $25。
-- [優惠碼] 【星期三 VIP 專享】指定馬來西亞產品買滿 $350 輸入碼 MYSAVE50 減 $50，至 2027年1月31日。街市即日餸 PayMe 滿 $500 即減 $35，至 2027年1月31日。
-- [會員] 【星期三 VIP 專享】VIP 星期五購物日今日星期三不適用，下一日 2027年1月1日星期五：VIP 訂單多於 $500 享 95 折，輸入當日專用碼，以結帳頁為準。
-
-DON DON DONKI｜6 項優惠
-- [回贈] 【會員及信用卡】安信 EarnMORE／WeWa 卡單筆滿 $300 回 $30（至 2027年2月28日；須先在 OmyCard App 登記，每人全期最高回 $60）。
-- [優惠] 【會員及信用卡】DONKI App 會員生日月份可獲生日禮物或現金券，金額以 App 券面為準，結束日未列明。
-- [折扣] 【會員及信用卡】每晚 20:30 後熟食／刺身陸續 8 折、7 折甚至半價（各分店陸續貼減價貼紙）。
-- [折扣] 【Sanrio 周邊兩件 8 折】Sanrio characters 周邊商品任何 2 件 8 折，至 12月31日，全線香港分店，數量有限。
-- [折扣] 【Sanrio 周邊兩件 8 折】GLICO 東京／日本限定 POCKY 朱古力棒 $189.9／件，買 2 件 88 折，至 12月31日，適用分店未列明。
-- [回贈] 【Sanrio 周邊兩件 8 折】安信 EarnMORE 卡單筆滿 $300 回 $30，至 2027年2月28日，須於 OmyCard App 登記。
-
-759 阿信屋｜6 項優惠
-- [滿額送] 【買麵包儲印花，12月3日至31日】買 759 麵包工房麵包，每包 1 個電子印花；儲滿 6 個送免費電子換領券 1 張，憑券免費換可口可樂綾鷹綠茶 650 毫升或 Asahi 十六茶麥茶 660 毫升 1 枝（印花換領期至 12 月 31 日；免費電子換領券有效期至 2027 年 1 月 7 日）。
-- [積分] 【積分換領及卡面集印所，至 12月31日】850 分起換梳打餅及 San Carlo 薯片，950 分換意粉醬及意大利粉（App 內點擊兌換）。
-- [積分] 【積分換領及卡面集印所，至 12月31日】門市綁定實體會員卡送 500 分（只限 2026年8月12日或之後下載 App 並以新電話／新電郵註冊的新電子會員，每人上限 500 分，約 24 小時內入帳；至 12月31日）。
-- [積分] 【積分換領及卡面集印所，至 12月31日】卡面集印所 12月1日至31日：每單消費折實滿 $50 獲 1 個印花，儲齊 3 個免費解鎖當期限定卡 Face（759 Online App 內進行）。
-- [折扣] 【勁抵價今日最後一日】勁抵價今日最後一日，至 12月30日。Bio Pastis 蛋糕會員 77 折期間限定：開心果白朱古力蛋糕 $121.7、巴斯克芝士／提拉米蘇／檸檬蛋糕 $106.3。荃灣廣場分店購物送撲克牌 1 副，送完即止。
-- [積分] 【勁抵價今日最後一日】卡面集印所、買麵包儲印花、App 積分換領至 12月31日。
-
-city&#x27;s super｜4 項優惠
-- [新會員] 【新會員 E-Shop 迎新，至 12月31日】新註冊 super e 會員於網上商店網頁版單一購物滿 $300 即減 $50（須輸入新會員專屬迎新優惠碼；僅限網頁版）。
-- [回贈] 【DBS 星期三回贈今日適用】DBS COMPASS VISA 星期三 8% 回贈今日適用，今日最後一日：簽賬滿 $300 經 DBS Card+ App 一扣即享，每曆月首 $2,000 合資格交易，須於交易日後 15 日內在 App 點按扣減。
-- [折扣] 【DBS 星期三回贈今日適用】EPS 實體店單筆淨額滿 $800 減 $50，至 2027年1月5日，名額有限，人工收銀台適用。賀年糕券 E-Shop 早鳥 9 折至 2027年1月3日：$169.2 起，換領期 2027年2月1日至3日。
-- [折扣] 【DBS 星期三回贈今日適用】American Express Platinum 指定正價貨品 97 折，至 12月31日。
-
-SOGO｜15 項優惠
-- [會員] 【Step Into Christmas Magic，11月24日至 2027年1月3日】SOGO Rewards 會員單一購物滿淨值 $800 可獲抽獎／扭蛋機會 1 次（獎品包括迪士尼樂園門票、酒店住宿套票、電子現金券等）。
-- [換領] 【Step Into Christmas Magic，11月24日至 2027年1月3日】任何消費可換領迪士尼主題購物袋。
-- [換領] 【Step Into Christmas Magic，11月24日至 2027年1月3日】追蹤官方社交平台可換領每週限定主題貼紙（第 4 款米奇與好友聖誕款 12月21日至27日）。
-- [換領] 【Step Into Christmas Magic，11月24日至 2027年1月3日】11–1 月生日會員出示生日證明，憑 App 電子券於啟德店換領生日限定貼紙；G/F Art Wall 插畫師下一場 2027年1月1日至3日下午 2 時至 6 時。
-- [換領] 【Step Into Christmas Magic，11月24日至 2027年1月3日】啟德店掃描指定二維碼完成尋寶任務可換領「魔雪奇緣世界」小白精美禮品。
-- [優惠] 【Step Into Christmas Magic，11月24日至 2027年1月3日】飄雪表演下一場 2027年1月1日至3日（啟德店 G/F 戶外廣場）。
-- [回贈] 【滙豐信用卡最紅購物優惠，10月23日至 2027年1月3日】累積合資格簽賬滿 $3,500 享額外 6%「獎賞錢」回贈，最高額外 $700「獎賞錢」或 9,000 飛行里數（EveryMile 卡最多額外 $450「獎賞錢」）；須先於滙豐 Reward+ 應用程式登記。
-- [折扣] 【萌貓控冬日必搶，銅鑼灣店 9/F，即日起至 2027年1月3日】飛貓商店日系貓咪圖案手巾、手挽袋、抱枕、隨行杯、雨傘等生活精品驚喜價；A-Fontane Mofusand 全棉 1150 針卡通床品、法蘭絨毯優惠價；精選生活及床品低至 3 折。
-- [換領] 【萌貓控冬日必搶，銅鑼灣店 9/F，即日起至 2027年1月3日】即日單一購物滿 $200 得印花 1 個，集齊 5 個可以超值優惠價換購特選貨品（銅鑼灣店 9/F 至 SOGO CLUB 13/F 或啟德店 7/F 至 9/F 換領）。
-- [送禮] 【冬日贈品及餐飲】Camicissima 免費獲贈價值 $199 精美羊毛保暖襪 1 對（11 月 23 日至 12 月 29 日；SOGO Rewards 會員；憑 App 電子換領券，讚好及追蹤 @sogo_fashion_style IG，親臨銅鑼灣店 5/F Camicissima 專櫃完成神秘任務；數量有限）。
-- [折扣] 【冬日贈品及餐飲】SOGO Café 堂食或外賣 9 折（5 月 1 日至 12 月 31 日；啟德指定屋苑住戶，出示有效住戶證；崇光雙子匯 1 期 1 樓 106 號；不可與其他優惠同時使用）。
-- [優惠券] 【冬日 BB 購物節】冬日 BB 購物節至 2027年1月5日：銅鑼灣店 7/F 及啟德店 6/F 嬰兒部，HIMAWARI 親子會卡會員單一淨值滿 $2,000 減 $160、滿 $1,000 減 $60；首 200 名新登記會員滿 $500 送保溫袋 1 個。
-- [換領] 【貼紙換領至 1月3日】第 5 週 Duffy 與好友主題貼紙換領進行中，至 2027年1月3日：追蹤指定社交媒體並出示證明，憑 App 電子券換 1 張。
-- [換領] 【貼紙換領至 1月3日】Step Into Christmas Magic 至 2027年1月3日：會員單一消費滿 $800 抽獎 1 次；任何消費憑即日發票同 App 電子券換迪士尼主題購物袋 1 個。
-- [換領] 【貼紙換領至 1月3日】Holiday Beauty Delights 至 2027年1月3日：啟德店美妝部會員每滿 $500 得電子印花 1 個，集齊 6 個或 10 個換禮品。運動部暖心換購至 2027年1月5日。
-
-表格一：
-萬寧｜個人護理｜50 Megumi 50惠養潤育髮精華素 EX 160毫升｜$239｜$399.9｜Watsons網店 - 12/30｜只限 12月30日｜今日出位價，門店同步；不可與其他萬寧優惠同時使用；每位顧客最多買 24 件；售完即止；2 件送洗髮露補充裝
-萬寧｜個人護理｜Herbs Generation 草姬健胃丸天然強胃配方 24粒｜$199｜$203｜HKTV Mall - 12/28｜只限 12月30日｜今日出位價，門店同步；不可與其他萬寧優惠同時使用；每位顧客最多買 24 件；售完即止
-萬寧｜個人護理｜Dr.Wu 玻尿酸保濕精華乳 50毫升｜$160｜$164｜HKTV Mall - 12/30｜只限 12月30日｜今日出位價，門店同步；不可與其他萬寧優惠同時使用；每位顧客最多買 24 件；售完即止
-萬寧｜個人護理｜DR.WU 玻尿酸保濕精華液 15毫升｜$160｜$148｜HKTV Mall - 12/30｜只限 12月30日｜今日出位價，門店同步；不可與其他萬寧優惠同時使用；每位顧客最多買 24 件；售完即止
-萬寧｜母嬰｜GNC 兒童 DHA 軟糖 120粒｜$139；2 件 $218；2 件比較：優惠總價 $218；參考總價 $358（萬寧網店 $179 × 2）｜$179（自家價）｜萬寧網店 - 12/28｜只限 12月30日｜今日出位價，門店同步；不可與其他萬寧優惠同時使用；每位顧客最多買 24 件；售完即止
-萬寧｜食品｜Anlene 安怡關節適高鈣低脂奶粉 800克｜$109｜$165｜HKTV Mall - 12/28｜只限 12月30日｜今日出位價，門店同步；不可與其他萬寧優惠同時使用；每位顧客最多買 24 件；售完即止；網店剩餘少量
-萬寧｜食品｜Anlene 安怡腸衛適高鈣低脂奶粉 800克｜$109｜$158｜HKTV Mall - 12/28｜只限 12月30日｜今日出位價，門店同步；不可與其他萬寧優惠同時使用；每位顧客最多買 24 件；售完即止；網店缺貨
-萬寧｜食品｜KITKAT 迷你朱古力家庭裝 127.6克｜加 $16 換購｜$24.9｜惠康網店 - 12/28｜12月25日至31日｜超值換購，數量有限
-萬寧｜個人護理｜片仔癀牙火清抗敏牙膏 35克 3件｜加 $16.5 換購｜$50.7（自家價）｜萬寧網店 - 12/26｜12月25日至31日｜超值換購，數量有限
-萬寧｜個人護理｜NARD 修護沐浴露（薰衣草麝香）500毫升｜加 $35 換購｜$79（自家價）｜萬寧網店 - 12/29｜12月25日至31日｜超值換購，數量有限
-萬寧｜個人護理｜Kose Cosmeport 高絲 Coenrich 藥用美白特潤蜜桃清香護手霜（傑尼龜）80克｜$55，買 1 送 1；2 件比較：優惠總價 $55；參考總價 $110（萬寧網店 $55 × 2）｜$55（自家價）｜萬寧網店 - 12/26｜官網顯示，結束日未列明（12月30日查官網）｜官網顯示；結束日未列明
-萬寧｜個人護理｜Vaseline 凡士林水光豐盈精華唇蜜（櫻桃果蜜）10毫升｜$69.9，買 2 件 75 折；2 件比較：優惠總價 $104.85；參考總價 $139.8（萬寧網店 $69.9 × 2）｜$69.9（自家價）｜萬寧網店 - 12/26｜官網顯示，結束日未列明（12月30日查官網）｜官網顯示；結束日未列明
-萬寧｜個人護理｜AHC 醫美科研雙效精華限定套裝 1套｜$599，買 1 送 1；2 件比較：優惠總價 $599；參考總價 $1198（萬寧網店 $599 × 2）｜$599（自家價）｜萬寧網店 - 12/27｜官網顯示，結束日未列明（12月30日查官網）｜官網顯示；結束日未列明
-萬寧｜個人護理｜AESTURA 365 CERA-HA 全效屏障保濕安瓶 30毫升｜$159（店方標示原價 $220）；送精華，贈品規格未列明｜$220（自家價）｜萬寧網店 - 12/30｜官網顯示，結束日未列明（12月30日查官網）｜官網顯示；結束日未列明
-萬寧｜個人護理｜MIRAE 未來美專業院線 PDRN 外泌體新生面膜 3片｜$69.9，買 2 送 1；3 件比較：優惠總價 $139.8；參考總價 $171（HKTV Mall $57 × 3）｜$57｜HKTV Mall - 12/26｜官網顯示，結束日未列明（12月30日查官網）｜官網顯示；結束日未列明
-萬寧｜個人護理｜AESTURA 365 全效屏障微囊修護霜 80毫升｜$159（店方標示原價 $220）；送精華，贈品規格未列明｜$220（自家價）｜萬寧網店 - 12/27｜官網顯示，結束日未列明（12月30日查官網）｜官網顯示；結束日未列明
-萬寧｜個人護理｜Colgate 高露潔聖誕閃耀限量版牙膏 95克｜$19.90（店方標示原價 $49.90）｜$19.8｜HKTV Mall - 12/29｜官網顯示，結束日未列明（12月30日查官網）｜官網人氣熱賣今日顯示；結束日未列明；買滿 $188 送陶瓷杯／毛毯（詳情以官網為準）；官網顯示缺貨
-萬寧｜個人護理｜Vaseline 凡士林無香特潤修護精華雪融霜兩件裝 360克 x 2件｜$162（店方標示原價 $179）｜$179（自家價）｜萬寧網店 - 12/26｜官網顯示，結束日未列明（12月30日查官網）｜官網人氣熱賣今日顯示；結束日未列明
-萬寧｜個人護理｜Listerine 李施德林全護漱口水 500毫升｜$44（店方標示原價 $48.80）；2 件比較：優惠總價 $44；參考總價 $70（HKTV Mall $35 × 2）｜$35｜HKTV Mall - 12/28｜官網顯示，結束日未列明（12月30日查官網）｜官網人氣熱賣今日顯示；結束日未列明；買 1 送 1；官網顯示缺貨
-萬寧｜個人護理｜L&#x27;Oreal Paris 巴黎歐萊雅花蜜奢養膠原乳霜套裝（滋潤型）1套｜$319（店方標示原價 $425）｜$285｜Watsons網店 - 12/29｜官網顯示，結束日未列明（12月30日查官網）｜官網人氣熱賣今日顯示；結束日未列明
-萬寧｜個人護理｜Rene Furterer 馥綠德雅活力强韌洗髮露 500毫升｜$190｜$138｜HKTV Mall - 12/26｜官網顯示，結束日未列明（12月30日查官網）｜官網人氣熱賣今日顯示；結束日未列明
-萬寧｜食品｜NE:AR Shake It 高蛋白瘦身奶昔（朱古力味）45克 x 5包｜$179（店方標示原價 $199）｜$199（自家價）｜萬寧網店 - 12/27｜官網顯示，結束日未列明（12月30日查官網）｜官網人氣熱賣今日顯示；結束日未列明
-萬寧｜食品｜Vita Green 維特健靈活關強肌羊奶粉 600克｜$399（店方標示原價 $439）｜$382｜HKTV Mall - 12/30｜官網顯示，結束日未列明（12月30日查官網）｜官網人氣熱賣今日顯示；結束日未列明；買 2 件 9 折
-萬寧｜個人護理｜Colgate 高露潔全效專業深層牙齦修護牙膏（清涼薄荷）95克｜$54.90｜$54.9｜Watsons網店 - 12/28｜官網顯示，結束日未列明（12月30日查官網）｜買滿 6 件送原箱卷紙；買滿 4 件送不鏽鋼隨行杯／保溫水壺
-萬寧｜個人護理｜Viartril-S 維固力葡萄糖胺 500毫克 90粒｜$439｜$439｜Watsons網店 - 12/29｜官網顯示，結束日未列明（12月30日查官網）｜送 Move Well 體驗裝
-萬寧｜個人護理｜G-NiiB 微生態敏肌配方 28包｜$559；3 件比較：優惠總價 $1,475.76；參考總價 $1644（HKTV Mall $548 × 3）｜$548｜HKTV Mall - 12/30｜官網顯示，結束日未列明（12月30日查官網）｜買 3 件 88 折；3 件送 G-NiiB 免疫卓越配方
-萬寧｜母嬰｜Aveeno Baby 嬰兒天然燕麥水凝保濕面霜 60克｜$149；2 件比較：優惠總價 $149；參考總價 $219.8（HKTV Mall $109.9 × 2）｜$109.9｜HKTV Mall - 12/30｜官網顯示，結束日未列明（12月30日查官網）｜官網限定；買 1 送 1；買滿 $1,200 送電磁爐；送試用裝；買滿 $199 送 $20 現金券；剩餘少量
-萬寧｜個人護理｜Hair Recipe 髮的食譜無花果白茶控油蓬鬆洗髮露 510克｜$99；3 件比較：優惠總價 $198；參考總價 $297（Watsons網店 $99 × 3）｜$99｜Watsons網店 - 12/28｜官網顯示，結束日未列明（12月30日查官網）｜官網限定；買 2 送 1；買滿 $399 送洗髮露；買 2 件滿 $128 送燕麥豆奶
-萬寧｜個人護理｜Kose Cosmeport Grace One 終極抗皺美白淨斑組合 1盒｜$239｜$465（自家價）｜萬寧網店 - 12/30｜12月4日至31日｜yuu 會員價
-萬寧｜家居｜Mannings Guardian 家居消毒濕紙巾 80片 x 24包（原箱）｜$432｜未能核實｜他台無同款價錢｜官網顯示，結束日未列明（12月30日查官網）｜官網限定；9 折；買滿 $60 送 $15 現金券；缺貨
-萬寧｜個人護理｜Certainty 一定妥超特吸成人褲中碼 10片 x 6片（原箱）｜$370（店方標示原價 $516）｜$516（自家價）｜萬寧網店 - 12/28｜官網顯示，結束日未列明（12月30日查官網）｜官網限定；買滿 $249 送即食燕麥片；買滿 $250 送 $50 現金券；滿 $399 送 $100 現金券；剩餘少量產品
-萬寧｜個人護理｜Kotex 高潔絲清爽透氣特長護墊 40片 x 12包（原箱）｜$204（店方標示原價 $246）｜$220｜Watsons網店 - 12/28｜官網顯示，結束日未列明（12月30日查官網）｜官網限定；買滿 $299 送花菇鮑魚；買滿 $139 送潔膚液；買滿 $168 送蘋果茉莉飲品 x 2；剩餘少量產品
-萬寧｜食品｜Isocal 愛素寶 100 Mini 高能量營養品（香蕉味）100毫升 x 12包（原箱）｜$244.80｜$244.8｜Watsons網店 - 12/29｜官網顯示，結束日未列明（12月30日查官網）｜官網限定
-萬寧｜母嬰｜Huggies Natural 好奇天然透氣學習褲加大碼 40片 x 4包（原箱）｜$567（店方標示原價 $756；照價 75 折）｜$604.8｜Watsons網店 - 12/29｜官網顯示，結束日未列明（12月30日查官網）｜官網限定；買滿 $899 送萬寧 $200 禮券；送萬寧 $50 禮券
-萬寧｜母嬰｜Pampers 幫寶適一級幫紙尿褲（大碼）52片 x 3包（原箱）｜$438｜$438｜Watsons網店 - 12/30｜官網顯示，結束日未列明（12月30日查官網）｜官網限定；買 2 件 75 折；買滿 $2,000 送玩具反斗城禮品卡
-萬寧｜個人護理｜Mannings Guardian 法國玫瑰水療磨砂沐浴露 500毫升｜$59.90（店方標示原價 $64.90）；第 2 件半價；2 件比較：優惠總價 $89.85；參考總價 $129.8（萬寧網店 $64.9 × 2）｜$64.9（自家價）｜萬寧網店 - 12/27｜官網顯示，結束日未列明（12月30日查官網）｜官網限定；第 2 件半價；買滿 $99 送紅棗薑飲；買滿 $60 送 $15 現金券
-萬寧｜家居｜Mannings Guardian LINE FRIENDS Brown 柔軟印花面紙 180張 x 3包｜$14（店方標示原價 $15.90）；2 件 $23；2 件比較：優惠總價 $23；參考總價 $31.8（萬寧網店 $15.9 × 2）｜$15.9（自家價）｜萬寧網店 - 12/27｜官網顯示，結束日未列明（12月30日查官網）｜官網限定；2 件 $23；9 折；買滿 $60 送 $15 現金券
-萬寧｜個人護理｜Mannings Guardian Line Friends 櫻花+薰衣草+杏仁奶沐浴套裝 1000毫升 x 3支｜$43（店方標示原價 $52.90）｜$52.9（自家價）｜萬寧網店 - 12/27｜官網顯示，結束日未列明（12月30日查官網）｜官網限定；買滿 $99 送紅棗薑飲；買滿 $60 送 $15 現金券
-萬寧｜個人護理｜Pears 梨牌潤膚露 200毫升｜$16（店方標示原價 $26.80）｜$16｜Watsons網店 - 12/28｜官網顯示，結束日未列明（12月30日查官網）｜官網限定；買滿 $300 送面膜；送修護霜旅行裝
-萬寧｜個人護理｜Tiger Balm 虎標溫感膏藥布 9片｜$56（店方標示原價 $77）｜$56｜Watsons網店 - 12/29｜官網顯示，結束日未列明（12月30日查官網）｜官網限定；送 Move Well 體驗裝 x 2；剩餘少量產品
-萬寧｜食品｜Little Freddie 有機紅粉佳人蘋果希臘式乳酪 100克 x 5包｜$96（店方標示原價 $109.90）；4 件比較：優惠總價 $288；參考總價 $439.6（Watsons網店 $109.9 × 4）｜$109.9｜Watsons網店 - 12/29｜官網顯示，結束日未列明（12月30日查官網）｜官網限定；買 3 送 1；買滿 $399 送果蓉＋餐盤；買滿 $150 送果蓉；買滿 $1,200 送電磁爐；剩餘少量產品
-萬寧｜食品｜HiPP 喜寶有機米糊純米 200克｜$56（店方標示原價 $58）；4 件比較：優惠總價 $168；參考總價 $156（HKTV Mall $39 × 4）｜$39｜HKTV Mall - 12/30｜官網顯示，結束日未列明（12月30日查官網）｜官網限定；買 3 送 1；買滿 $1,200 送電磁爐；送試用裝
-惠康｜食品｜三全黃金比例大餃 245克 ＜三鮮／番茄牛肉／牛肉大蔥＞｜$15／包｜$36（自家價）｜惠康網店 - 12/29｜12月25日至31日｜惠康門市及網店；部分貨品只限指定分店
-惠康｜食品｜豆苗 200克｜$16.9／盒｜$28（自家價）｜惠康網店 - 12/29｜12月28日至31日｜部分貨品只限指定分店
-惠康｜食品｜大裝雪香梨｜$15.9／3 個，平均 $5.3／個；3 件比較：優惠總價 $15.9；參考總價 $24（惠康網店 $8 × 3）｜$8（自家價）｜惠康網店 - 12/29｜12月28日至31日｜部分貨品只限指定分店
-惠康｜食品｜樂事大波浪薯片 60克｜$24／2 件，平均 $12／件；2 件比較：優惠總價 $24；參考總價 $24（PnS網購 $12 × 2）｜$12｜PnS網購 - 12/29｜12月25日至31日｜惠康門市及網店
-惠康｜食品｜淘大瑤柱頂級糯米雞／至尊鮮蝦餃皇／蟹籽燒賣皇 ＜瑤柱頂級糯米雞／至尊鮮蝦餃皇／蟹籽燒賣皇＞｜買 1 送 1，平均 $15／包；2 件比較：優惠總價 $30；參考總價 $46（PnS網購 $23 × 2）｜$23｜PnS網購 - 12/30｜12月25日至31日｜無
-惠康｜家居｜潔厠得浴室潔廁泡沫｜$20.5／件｜$24.9（自家價）｜惠康網店 - 12/28｜12月25日至31日｜無
-惠康｜食品｜雀巢 MEGA 朱古力脆皮雪糕批 4支裝｜加 $25 換購｜$33｜PnS網購 - 12/27｜12月25日至31日｜買任何產品換購
-惠康｜家居｜不銹鋼雪平鍋 20厘米連蓋｜$59／件｜未能核實｜他台無同款價錢｜至 2027年1月21日｜無
-惠康｜食品｜二寶 nimm2 維他命香橙及檸檬夾心果汁糖 50克｜$10／3 件；3 件比較：優惠總價 $10；參考總價 $24（百佳 $8 × 3）｜$8｜百佳 - 12/25｜至 12月31日｜無
-惠康｜家居｜潔厠得強效威力免刷洗潔廁液｜$29／2 件，平均 $14.5／件；2 件比較：優惠總價 $29；參考總價 $32（PnS網購 $16 × 2）｜$16｜PnS網購 - 12/30｜12月18日至31日｜堅係正；規格未列明；買潔厠得／威猛先生產品滿 $69 送維達面紙 6包裝，贈品價值未能核實
-惠康｜家居｜皇冠尊尚 4層衞生紙 10卷裝｜$75／2 條，平均 $37.5／條；2 件比較：優惠總價 $75；參考總價 $75（PnS網購 $37.5 × 2）；送麗仕小氣泡沐浴露 700克，贈品總值 $23（麗仕小氣泡沐浴露 700克 $23）｜$37.5｜PnS網購 - 12/30｜12月18日至31日｜堅係正
-惠康｜家居｜Casus Grill 環保無火燒烤爐｜$99／件｜$99｜HKTV Mall - 12/27｜12月11日至31日｜只限指定銷售分店
-惠康｜食品｜MEADOWS 美國急凍穀飼牛肋肉條 454克｜$65／件｜$79（自家價）｜惠康網店 - 12/29｜官網顯示，結束日未列明（12月30日查官網）｜只限惠康網店新客戶；只限頭 2 件；不可與其他優惠同時使用；官網顯示暫時缺貨
-PnS｜食品｜BONTA DIVINA 提拉米蘇布丁 ＜提拉米蘇／焦糖燉蛋布丁／意式焦糖奶凍＞｜$28／排｜$43.9｜惠康網店 - 12/30｜至 12月31日｜有售貨品之百佳店舖
-PnS｜食品｜法國總統牌芝士片 200克｜$52／2 包，平均 $26／包；2 件比較：優惠總價 $52；參考總價 $52（惠康網店 $26 × 2）｜$26｜惠康網店 - 12/28｜至 12月31日｜有售貨品之百佳店舖及 PNS 網購
-PnS｜食品｜灣仔碼頭皇帝菜豬肉水餃 9 隻裝 ＜皇帝菜豬肉／西洋菜豬肉＞｜$12／包｜$20.9｜惠康網店 - 12/29｜至 12月31日｜有售貨品之百佳店舖及 PNS 網購
-PnS｜食品｜灣仔碼頭粒粒小雲吞 50 粒裝｜易賞價 $26／包｜未能核實｜他台同款口味未核實｜至 12月31日｜易賞錢會員；有售貨品之百佳店舖及 PNS 網購
-PnS｜食品｜灣仔碼頭水餃家庭裝 42 隻裝｜$51／包｜$51｜惠康網店 - 12/28｜至 12月31日｜有售貨品之百佳店舖及 PNS 網購
-PnS｜食品｜佳之選急凍挪威大西洋三文魚扒 2塊裝｜$40／包｜未能核實｜他台無同款價錢｜至 12月31日｜本周精選
-PnS｜食品｜可口可樂／玉泉／雪碧／芬達汽水／梳打水 330毫升 8罐裝 ＜可口可樂／玉泉／雪碧／芬達／梳打水＞｜$56／2 排；2 件比較：優惠總價 $56；參考總價 $60（惠康網店 $30 × 2）｜$30｜惠康網店 - 12/28｜至 12月31日｜本周精選；再送雪碧檸檬茶味汽水 500毫升 2 支
-PnS｜食品｜IF 100% 椰青水 350毫升｜買 2 送 1，平均 $7／支；3 件比較：優惠總價 $21；參考總價 $25.5（惠康網店 $8.5 × 3）｜$8.5｜惠康網店 - 12/29｜至 12月31日｜無
-PnS｜食品｜道地無糖茶 500毫升｜買 2 送 1，平均 $6.7／支；3 件比較：優惠總價 $20；參考總價 $20.1（惠康網店 $6.7 × 3）｜$6.7｜惠康網店 - 12/28｜至 12月31日｜無
-PnS｜食品｜卡樂 B 粟一燒 60–80克｜買 2 送 1，平均 $7／包；3 件比較：優惠總價 $21；參考總價 $31.5（惠康網店 $10.5 × 3）｜$10.5｜惠康網店 - 12/29｜至 12月31日｜無
-PnS｜食品｜屈臣氏蘇打水 330毫升 12罐裝｜$30／箱｜$32｜惠康網店 - 12/29｜至 12月31日｜易賞錢會員專享
-PnS｜食品｜可口可樂／雪碧／芬達汽水 2公升 ＜可口可樂／雪碧／芬達＞｜$20／2 支，平均 $10／支；2 件比較：優惠總價 $20；參考總價 $32（惠康 $16 × 2）｜$16｜惠康 - 12/25｜12月25日至31日｜易賞錢會員價
-PnS｜食品｜丹麥藍罐曲奇 125克｜$15／盒｜$26.5｜惠康網店 - 12/28｜12月25日至31日｜易賞錢會員價
-PnS｜食品｜卡樂 B 蝦條 90克｜買 2 送 1，平均 $10／包；3 件比較：優惠總價 $30；參考總價 $44.85（惠康 $14.95 × 3）｜$14.95｜惠康 - 12/25｜12月25日至31日｜易賞錢會員價
-PnS｜食品｜道地鴨屎香檸檬／柚子／蜜桃茶 250毫升 6包裝｜加 $10 換購｜$14｜Watsons網店 - 12/29｜12月25日至31日｜百加樂換購，買任何產品滿 $100
-PnS｜食品｜農心薯仔麵 100克 4包裝｜加 $17.5 換購｜$23.95｜HKTV Mall - 12/29｜12月25日至31日｜百加樂換購，買任何產品滿 $100
-PnS｜家居｜威露士 9x 殺菌洗衣珠 65粒裝｜加 $75 換購｜$94.8｜HKTV Mall - 12/25｜12月25日至31日｜百加樂換購，買任何產品滿 $100
-PnS｜食品｜Häagen-Dazs 雪糕家庭裝 420–473毫升｜$56／盒｜$95｜惠康網店 - 12/26｜12月8日開始，結束日未列明（12月30日查官網）｜聖誕精選；門市及 PNS 網購
-PnS｜食品｜奔富 BIN 8 赤霞珠切粒子紅酒 750毫升｜$249／支；買滿 $300 享 85 折；2 件比較：優惠總價 $423.3；參考總價 $378（HKTV Mall $189 × 2）｜$189｜HKTV Mall - 12/29｜12月8日開始，結束日未列明（12月30日查官網）｜買滿 $300 享 85 折（至 12月31日）
-PnS｜食品｜中華百頁豆腐 600 克｜$27／盒｜未能核實｜他台無同款價錢｜即日起至 12月31日｜樂賞會會員專享
-PnS｜食品｜SELECT 佳之選錫蘭紅茶包 100 包裝｜$20／盒｜$27（自家價）｜PnS網店 - 12/29｜即日起至 12月31日｜樂賞會會員專享
-PnS｜食品｜桂格高鈣即食燕麥片袋裝 600 克｜$20／包｜$26.9｜AEON - 12/28｜即日起至 12月31日｜樂賞會會員專享
-AEON｜食品｜日本金菇｜$10／3 包，平均 $3.3／包；3 件比較：優惠總價 $10；參考總價未能核實｜未能核實｜他台無同款價錢｜只限 12月30日｜周三新鮮日；AEON STYLE 啟德除外
-AEON｜食品｜TOPVALU 粉絲 80克｜$6／3 件，平均 $2／件；3 件比較：優惠總價 $6；參考總價未能核實｜未能核實｜他台無同款價錢｜只限 12月30日｜周三新鮮日；AEON STYLE 啟德除外
-AEON｜食品｜明輝蝦片 20克｜$3／包｜$3.98｜PnS網店 - 12/28｜只限 12月30日｜周三新鮮日；AEON STYLE 啟德除外
-AEON｜食品｜可口可樂 500毫升｜$5／支｜$9｜惠康網店 - 12/25｜只限 12月30日｜周三新鮮日；AEON STYLE 啟德除外
-AEON｜食品｜日本紅鱈蟹鉗約 500克｜$179｜未能核實｜他台規格未核實｜至 2027年1月6日｜日本食品節
-AEON｜食品｜日本豚腩肉火鍋片約 200克｜$42.9｜$37｜PnS網店 - 12/30｜至 2027年1月6日｜日本食品節
-AEON｜食品｜北川製菓冬甩｜買 1 送 1，$14.9／2 件；2 件比較：優惠總價 $14.9；參考總價未能核實｜未能核實｜他台無同款價錢｜至 2027年1月6日｜日本食品節，各款
-AEON｜食品｜九州和牛牛肩｜$99／100克｜未能核實｜他台無同款價錢｜至 2027年1月6日｜日本食品節
-AEON｜食品｜日本廣島蠔 3L 約 2磅｜$199｜$218｜HKTV Mall - 12/27｜至 2027年1月6日｜日本食品節
-AEON｜食品｜日本熊本熊紅士多啤梨約 250克｜$138／2 包；2 件比較：優惠總價 $138；參考總價未能核實｜未能核實｜他台無同款價錢｜至 2027年1月6日｜日本食品節
-AEON｜食品｜TOPVALU 新潟縣日本年糕 300克｜$23.9｜$25.9（自家價）｜AEON - 12/25｜至 2027年1月6日｜日本食品節
-屈臣氏｜個人護理｜高露潔貝齒漱口水｜加 $12.5 換購｜未能核實｜他台無同款價錢｜12月24日至31日｜冬日狂賞祭指定分店，易賞錢會員買任何產品換購；規格未列明
-屈臣氏｜個人護理｜CeraVe 長效滋潤護手霜 50毫升｜加 $35 換購｜$55｜萬寧網店 - 12/30｜12月24日至31日｜冬日狂賞祭指定分店，易賞錢會員買任何產品換購
-屈臣氏｜個人護理｜曼 Body basics 螺旋藻 240毫克 120 粒｜$79 換購｜$149（自家價）｜PnS - 12/30｜結束日未列明（12月30日查官網）｜易賞錢會員買任何產品換購
-屈臣氏｜個人護理｜京都念慈菴枇杷潤喉糖 60克 ＜烏梅味／蘋果桂圓味／超涼薄荷味＞｜$19.9 換購｜$23.9｜惠康網店 - 12/30｜12月24日至31日｜冬日狂賞祭指定分店，易賞錢會員買任何產品換購
-屈臣氏｜個人護理｜QOLLABS 雙重醣脂阻隔大餐丸 2 粒｜$9.9 換購｜$22.9（自家價）｜Watsons網店 - 12/29｜至 12月31日｜易賞錢會員買任何產品換購
-屈臣氏｜個人護理｜珮夫人草本清熱潤 4 包裝｜$9.9 換購｜$15｜惠康網店 - 12/30｜至 12月31日｜易賞錢會員買任何產品換購
-屈臣氏｜個人護理｜娥羅納英 H 軟膏 50克｜$38 換購｜$54｜萬寧網店 - 12/30｜至 12月31日｜易賞錢會員買任何產品換購
-屈臣氏｜個人護理｜曼 Body basics 維他命 E 400IU 60 粒｜$45 換購｜$165（自家價）｜Watsons網店 - 12/29｜至 12月31日｜易賞錢會員買任何產品換購
-屈臣氏｜食品｜LABNOSH 蛋白飲品｜$55／2 件；2 件比較：優惠總價 $55；參考總價未能核實｜未能核實｜他台無同款價錢｜12月23日至2027年1月14日｜門市及網店同步
-屈臣氏｜食品｜LEAN BODY 蛋白飲品 12 件裝｜$385｜$390｜萬寧網店 - 12/25｜至 12月31日｜門市及網店同步
-屈臣氏｜個人護理｜維固力孖裝｜$760（店方標示原價 $1,015）｜$760｜萬寧網店 - 12/27｜限時優惠，結束日未列明（12月30日查官網）｜門市及網店同步
-屈臣氏｜個人護理｜屈臣氏花形或貓爪形泡沫潔手液｜$19.9｜$19.9（自家價）｜Watsons網店 - 12/29｜期間未列明（12月30日查官網）｜自家品牌限時優惠；規格未列明
-屈臣氏｜個人護理｜SKYLINE 舒適免洗襪｜$23／件｜$29（自家價）｜Watsons網店 - 12/30｜期間未列明（12月30日查官網）｜自家品牌限時優惠；規格未列明
-HKTV Mall｜個人護理｜Dior Snow 美白套裝｜$598（店方標示原價 $980）｜未能核實｜他台無同款價錢｜期間未列明（12月30日查官網）｜HKTV Mall 網店；結束日未列明
-HKTV Mall｜個人護理｜Dior 2026 Médallion 潤唇膏｜$1,075（店方標示原價 $1,200）｜未能核實｜他台無同款價錢｜期間未列明（12月30日查官網）｜HKTV Mall 網店；結束日未列明；官網顯示暫時缺貨
-DON DON DONKI｜食品｜GLICO 東京／日本限定 POCKY 朱古力棒 ＜東京甘酒／宇治抹茶／五郎島金時甜薯／信州巨峰／甜王草莓／佐藤錦櫻桃／瀨戶內伊予柑／夕張蜜瓜＞｜$189.9／件，買 2 件 88 折；2 件比較：優惠總價 $334.2；參考總價未能核實｜未能核實｜他台規格未列明｜12月25日至31日｜只限尖沙咀（美麗華）店
-759 阿信屋｜食品｜Bio Pastis 開心果白朱古力蛋糕 750克｜$121.70（會員 77 折）｜$158（自家價）｜759 - 12/30｜期間限定，售完即止（12月30日查官網）｜759 會員價；各分店供應款式及數量不同
-759 阿信屋｜食品｜Bio Pastis 巴斯克芝士蛋糕 580克 ＜巴斯克芝士／提拉米蘇（無酒精）＞｜$106.30（會員 77 折）｜$138（自家價）｜759 - 12/30｜期間限定，售完即止（12月30日查官網）｜759 會員價；各分店供應款式及數量不同
-759 阿信屋｜食品｜Bio Pastis 檸檬蛋糕 600克｜$106.30（會員 77 折）｜未能核實｜自家正價未核實｜期間限定，售完即止（12月30日查官網）｜759 會員價；各分店供應款式及數量不同
-city&#x27;s super｜食品｜北海道帶子蘿蔔糕券 750克｜$214.2｜$238（自家價）｜city&#x27;s super網店 - 12/30｜至 2027年1月3日｜換領期 2027年2月1日至3日，須揀自取分店
-city&#x27;s super｜食品｜沖繩黑糖紅棗年糕券｜$169.2｜$188（自家價）｜city&#x27;s super網店 - 12/30｜至 2027年1月3日｜換領期 2027年2月1日至3日，須揀自取分店
-city&#x27;s super｜食品｜傳統芋頭糕券｜$178.2｜$198（自家價）｜city&#x27;s super網店 - 12/30｜至 2027年1月3日｜換領期 2027年2月1日至3日，須揀自取分店
-
-價錢以門市／網店當日為準。數量有限，售完即止。</pre></div></section>
-</div>
-</div><!-- /panel-60 -->
 
 
 <div class="day-panel hidden-panel" id="panel-watch" role="tabpanel" aria-labelledby="tab-watch">
-<div class="d62-wrap">
+<div class="d63-wrap">
 <h2>指定產品減價</h2>
 <p>呢度儲住你指定要留意嘅產品同全線系列。每日準備簡報嗰陣，會逐項查 10 個平台嘅現價同有無做減價；全線系列會查全線有無減價同邊啲款減。有減價嘅排前面。</p>
-<p><strong>滿漢大餐杯麵（全部口味）</strong>：惠康全線有減價（大碗四口味 $18，2件 $30；單包裝 $17，2件 $20；原箱 $180）。百佳單包裝 $19，買2件減 $18（1月1日至7日）；大碗 $22，買2件減 $6；原箱 $215。AEON 同 city's super 正價無減。HKTV Mall 今日價未能核實，唔沿用舊價。萬寧、屈臣氏、DON DON DONKI、759 阿信屋、SOGO 查唔到。更新日期 1月1日。</p>
+<p><strong>滿漢大餐杯麵（全部口味）</strong>：惠康全線有減價（大碗四口味 $18，2件 $30；單包裝 $17，2件 $20；原箱 $180）。百佳單包裝 $19，買2件減 $18（1月1日至7日）；大碗 $22，買2件減 $6；原箱 $215。HKTV Mall 麻辣鍋 204克 x2 $29.9、紅燒豬肉 199克 $17.9（今日核實），珍味同紅燒牛肉未能核實。AEON 同 city's super 正價無減。萬寧、屈臣氏、DON DON DONKI、759 阿信屋、SOGO 查唔到。更新日期 1月2日。</p>
 <table>
 <thead><tr><th>產品／系列</th><th>平台</th><th>現價</th><th>正常價</th><th>減幅／機制</th><th>期間</th><th>更新日期</th></tr></thead>
-<tbody><tr><td>統一滿漢大餐紅燒牛肉大碗麵 187克（包裝隨機發放）</td><td>惠康</td><td>$18；2件$30（平均 $15）</td><td>$32（店方劃線價）</td><td>特價，減 $14；2件價</td><td>未列明</td><td>1月1日</td></tr><tr><td>統一滿漢大餐珍味牛肉大碗麵 192克（包裝隨機發放）</td><td>惠康</td><td>$18；2件$30（平均 $15）</td><td>$32（店方劃線價）</td><td>特價，減 $14；2件價</td><td>未列明</td><td>1月1日</td></tr><tr><td>統一滿漢大餐麻辣鍋牛肉大碗麵 204克（包裝隨機發放）</td><td>惠康</td><td>$18；2件$30（平均 $15）</td><td>$32（店方劃線價）</td><td>特價，減 $14；2件價</td><td>未列明</td><td>1月1日</td></tr><tr><td>統一滿漢大餐紅燒豬肉麵 199克</td><td>惠康</td><td>$18；2件$30（平均 $15）</td><td>$32（店方劃線價）</td><td>特價，減 $14；2件價</td><td>未列明</td><td>1月1日</td></tr><tr><td>統一滿漢大餐 紅燒牛肉麵單包裝 193克</td><td>惠康</td><td>$17；2件$20（平均 $10）</td><td>$17</td><td>2件價（單買正價；較昨日 $12 升 $5）</td><td>未列明</td><td>1月1日</td></tr><tr><td>統一滿漢大餐珍味牛肉麵單包裝 195克</td><td>惠康</td><td>$17；2件$20（平均 $10）</td><td>$17</td><td>2件價（單買正價；較昨日 $12 升 $5）</td><td>未列明</td><td>1月1日</td></tr><tr><td>原箱統一滿漢大餐 紅燒牛肉碗麵 12 X 187克</td><td>惠康</td><td>$180（平均 $15/碗）</td><td>未能核實</td><td>原箱價</td><td>未列明</td><td>1月1日</td></tr><tr><td>原箱統一滿漢大餐 珍味牛肉碗麵 12 X 192克</td><td>惠康</td><td>$180（平均 $15/碗）</td><td>未能核實</td><td>原箱價</td><td>未列明</td><td>1月1日</td></tr><tr><td>原箱統一滿漢大餐 麻辣牛肉碗麵 12 X 204克</td><td>惠康</td><td>$180（平均 $15/碗）</td><td>未能核實</td><td>原箱價</td><td>未列明</td><td>1月1日</td></tr><tr><td>滿漢大餐 紅燒牛肉即食麵 193克（單包裝）</td><td>百佳/PnS</td><td>$19；買2件減$18（2件$20，平均 $10）</td><td>$19</td><td>買2件減$18（較昨日 $14 升 $5，2件總價同為 $20）</td><td>1月1日至1月7日</td><td>1月1日</td></tr><tr><td>滿漢大餐 珍味牛肉即食麵 195克（單包裝）</td><td>百佳/PnS</td><td>$19；買2件減$18（2件$20，平均 $10）</td><td>$19</td><td>買2件減$18（較昨日 $14 升 $5，2件總價同為 $20）</td><td>1月1日至1月7日</td><td>1月1日</td></tr><tr><td>滿漢大餐 大碗麵紅燒牛肉味 187克</td><td>百佳/PnS</td><td>$22；買2件減$6（2件$38，平均 $19）</td><td>$22</td><td>買2件減$6（較昨日 $20 正價升 $2）</td><td>1月1日至1月7日</td><td>1月1日</td></tr><tr><td>滿漢大餐 大碗麵-珍味牛肉 192克</td><td>百佳/PnS</td><td>$22；買2件減$6（2件$38，平均 $19）</td><td>$22</td><td>買2件減$6（較昨日 $20 正價升 $2）</td><td>1月1日至1月7日</td><td>1月1日</td></tr><tr><td>滿漢大餐 大碗麵紅燒牛肉味 12件 12 X 187克</td><td>百佳/PnS</td><td>$215（平均約 $17.92/碗）</td><td>未能核實</td><td>原箱價（較昨日 $225 降 $10）</td><td>未列明</td><td>1月1日</td></tr><tr><td>滿漢大餐 大碗麵-珍味牛肉 12件 12 X 192克</td><td>百佳/PnS</td><td>$215（平均約 $17.92/碗）</td><td>未能核實</td><td>原箱價（較昨日 $225 降 $10）</td><td>未列明</td><td>1月1日</td></tr><tr><td>滿漢大餐 麻辣鍋牛肉大碗麵 12件 12 X 204克</td><td>百佳/PnS</td><td>$215（平均約 $17.92/碗）</td><td>未能核實</td><td>原箱價（較昨日 $225 降 $10）</td><td>未列明</td><td>1月1日</td></tr><tr><td>統一滿漢大餐 紅燒牛肉麵（碗麵）187克</td><td>AEON</td><td>$20.9</td><td>$20.9</td><td>正價，無減價（格價易資料日期 2026-12-30；AEON 官方網店查唔到產品頁）</td><td>未列明</td><td>1月1日</td></tr><tr><td>統一 滿漢大餐紅燒牛肉麵 192克</td><td>city's super</td><td>$26</td><td>$26</td><td>正價，無減價，有存貨</td><td>未列明</td><td>1月1日</td></tr><tr><td>統一 滿漢大餐麻辣鍋牛肉麵 204克</td><td>city's super</td><td>$26</td><td>$26</td><td>正價，無減價，有存貨</td><td>未列明</td><td>1月1日</td></tr><tr><td>滿漢大餐 珍味牛肉麵 192克</td><td>HKTV Mall</td><td>未能核實</td><td>未能核實</td><td>產品頁 crawl 日期 2026-12-23（當時跟貼價 $17.9），今日價未能核實，唔沿用舊價</td><td>未列明</td><td>1月1日</td></tr><tr><td>滿漢大餐 麻辣鍋牛肉麵 204克 x 2</td><td>HKTV Mall</td><td>未能核實</td><td>未能核實</td><td>產品頁 crawl 日期 2026-12-14（當時跟貼價 $29.9），今日價未能核實，唔沿用舊價</td><td>未列明</td><td>1月1日</td></tr><tr><td>統一滿漢大餐紅燒豬肉麵 199克（新舊包裝隨機發送）</td><td>HKTV Mall</td><td>未能核實</td><td>未能核實</td><td>產品頁 crawl 日期 2026-11-28（當時 $16.9），今日價未能核實，唔沿用舊價</td><td>未列明</td><td>1月1日</td></tr><tr><td>滿漢大餐 紅燒牛肉麵 187克</td><td>HKTV Mall</td><td>未能核實</td><td>未能核實</td><td>產品頁 crawl 日期 2026-12-13（昨日記錄），今日價未能核實，唔沿用舊價</td><td>未列明</td><td>1月1日</td></tr><tr><td>統一滿漢大餐紅燒豬肉麵 199克</td><td>city's super</td><td>未能核實</td><td>未能核實</td><td>產品頁今日仍跳回首頁，今日價同存貨未能核實</td><td>未列明</td><td>1月1日</td></tr><tr><td>滿漢大餐杯麵（全部口味）</td><td>萬寧</td><td>未能核實</td><td>未能核實</td><td>查唔到：官方網站限定搜尋無滿漢大餐產品</td><td>未列明</td><td>1月1日</td></tr><tr><td>滿漢大餐杯麵（全部口味）</td><td>屈臣氏</td><td>未能核實</td><td>未能核實</td><td>查唔到：官方網站限定搜尋無滿漢大餐產品</td><td>未列明</td><td>1月1日</td></tr><tr><td>滿漢大餐杯麵（全部口味）</td><td>DON DON DONKI</td><td>未能核實</td><td>未能核實</td><td>查唔到：網上搜尋無香港售賣／現價記錄</td><td>未列明</td><td>1月1日</td></tr><tr><td>滿漢大餐杯麵（全部口味）</td><td>759阿信屋</td><td>未能核實</td><td>未能核實</td><td>查唔到：搜尋無現價記錄（門市有無售未能核實）</td><td>未列明</td><td>1月1日</td></tr><tr><td>滿漢大餐杯麵（全部口味）</td><td>SOGO</td><td>未能核實</td><td>未能核實</td><td>查唔到：官方網站限定搜尋無滿漢大餐產品</td><td>未列明</td><td>1月1日</td></tr></tbody>
+<tbody><tr><td>統一滿漢大餐紅燒牛肉大碗麵 187克（包裝隨機發放）</td><td>惠康</td><td>$18；2件$30（平均 $15）</td><td>$32（店方劃線價）</td><td>【減價】特價減 $14；2件價</td><td>未列明</td><td>1月2日</td></tr><tr><td>統一滿漢大餐珍味牛肉大碗麵 192克（包裝隨機發放）</td><td>惠康</td><td>$18；2件$30（平均 $15）</td><td>$32（店方劃線價）</td><td>【減價】特價減 $14；2件價</td><td>未列明</td><td>1月2日</td></tr><tr><td>統一滿漢大餐麻辣鍋牛肉大碗麵 204克（包裝隨機發放）</td><td>惠康</td><td>$18；2件$30（平均 $15）</td><td>$32（店方劃線價）</td><td>【減價】特價減 $14；2件價</td><td>未列明</td><td>1月2日</td></tr><tr><td>統一滿漢大餐紅燒豬肉麵 199克</td><td>惠康</td><td>$18；2件$30（平均 $15）</td><td>$32（店方劃線價）</td><td>【減價】特價減 $14；2件價</td><td>未列明</td><td>1月2日</td></tr><tr><td>統一滿漢大餐 紅燒牛肉麵單包裝 193克</td><td>惠康</td><td>$17；2件$20（平均 $10）</td><td>$17</td><td>【減價】2件價（單買正價）</td><td>未列明</td><td>1月2日</td></tr><tr><td>統一滿漢大餐珍味牛肉麵單包裝 195克</td><td>惠康</td><td>$17；2件$20（平均 $10）</td><td>$17</td><td>【減價】2件價（單買正價）</td><td>未列明</td><td>1月2日</td></tr><tr><td>原箱統一滿漢大餐 紅燒牛肉碗麵 12 X 187克</td><td>惠康</td><td>$180（平均 $15/碗）</td><td>未能核實</td><td>【減價】原箱價</td><td>未列明</td><td>1月2日</td></tr><tr><td>原箱統一滿漢大餐 珍味牛肉碗麵 12 X 192克</td><td>惠康</td><td>$180（平均 $15/碗）</td><td>未能核實</td><td>【減價】原箱價</td><td>未列明</td><td>1月2日</td></tr><tr><td>原箱統一滿漢大餐 麻辣牛肉碗麵 12 X 204克</td><td>惠康</td><td>$180（平均 $15/碗）</td><td>未能核實</td><td>【減價】原箱價</td><td>未列明</td><td>1月2日</td></tr><tr><td>滿漢大餐 紅燒牛肉即食麵 193克（單包裝）</td><td>百佳/PnS</td><td>$19；買2件減$18（2件$20，平均 $10）</td><td>$19</td><td>【減價】買2件減$18，InStock</td><td>1月1日至1月7日</td><td>1月2日</td></tr><tr><td>滿漢大餐 珍味牛肉即食麵 195克（單包裝）</td><td>百佳/PnS</td><td>$19；買2件減$18（2件$20，平均 $10）</td><td>$19</td><td>【減價】買2件減$18，InStock</td><td>1月1日至1月7日</td><td>1月2日</td></tr><tr><td>滿漢大餐 大碗麵紅燒牛肉味 187克</td><td>百佳/PnS</td><td>$22；買2件減$6（2件$38，平均 $19）</td><td>$22</td><td>【減價】買2件減$6，InStock</td><td>1月1日至1月7日</td><td>1月2日</td></tr><tr><td>滿漢大餐 大碗麵-珍味牛肉 192克</td><td>百佳/PnS</td><td>$22；買2件減$6（2件$38，平均 $19）</td><td>$22</td><td>【減價】買2件減$6，InStock</td><td>1月1日至1月7日</td><td>1月2日</td></tr><tr><td>滿漢大餐 大碗麵紅燒牛肉味 12件 12 X 187克</td><td>百佳/PnS</td><td>$215（平均約 $17.92/碗）</td><td>未能核實</td><td>【減價】原箱價</td><td>未列明</td><td>1月2日</td></tr><tr><td>滿漢大餐 大碗麵-珍味牛肉 12件 12 X 192克</td><td>百佳/PnS</td><td>$215（平均約 $17.92/碗）</td><td>未能核實</td><td>【減價】原箱價</td><td>未列明</td><td>1月2日</td></tr><tr><td>滿漢大餐 麻辣鍋牛肉大碗麵 12件 12 X 204克</td><td>百佳/PnS</td><td>$215（平均約 $17.92/碗）</td><td>未能核實</td><td>【減價】原箱價</td><td>未列明</td><td>1月2日</td></tr><tr><td>滿漢大餐 麻辣鍋牛肉麵 204克 x 2</td><td>HKTV Mall</td><td>$29.9（平均 $14.95/碗）</td><td>未能核實</td><td>【減價】特價跟貼價（頁示超市A $38／超市B $30），InStock，crawl 2027-01-02</td><td>未列明</td><td>1月2日</td></tr><tr><td>統一滿漢大餐紅燒豬肉麵 199克（新舊包裝隨機發送）</td><td>HKTV Mall</td><td>$17.9</td><td>未能核實</td><td>【減價】特價跟貼價（頁示超市A $22／超市B $18），InStock，crawl 2027-01-02</td><td>未列明</td><td>1月2日</td></tr><tr><td>統一滿漢大餐 紅燒牛肉麵（碗麵）187克</td><td>AEON</td><td>$20.9</td><td>$20.9</td><td>正價，無減價（格價易資料日期 2026-12-31；官方網店查唔到產品頁）</td><td>未列明</td><td>1月2日</td></tr><tr><td>統一 滿漢大餐紅燒牛肉麵 192克</td><td>city's super</td><td>$26</td><td>$26</td><td>正價，無減價，有存貨</td><td>未列明</td><td>1月2日</td></tr><tr><td>統一 滿漢大餐麻辣鍋牛肉麵 204克</td><td>city's super</td><td>$26</td><td>$26</td><td>正價，無減價，有存貨</td><td>未列明</td><td>1月2日</td></tr><tr><td>滿漢大餐 珍味牛肉麵 192克</td><td>HKTV Mall</td><td>未能核實</td><td>未能核實</td><td>產品頁 crawl 2026-12-23（當時跟貼價 $17.9），今日價未能核實，唔沿用舊價</td><td>未列明</td><td>1月2日</td></tr><tr><td>滿漢大餐 紅燒牛肉麵 187克</td><td>HKTV Mall</td><td>未能核實</td><td>未能核實</td><td>今日無可核實產品頁（昨日記錄 crawl 2026-12-13），唔沿用舊價</td><td>未列明</td><td>1月2日</td></tr><tr><td>統一滿漢大餐紅燒豬肉麵 199克</td><td>city's super</td><td>未能核實</td><td>未能核實</td><td>產品頁今日跳回首頁，價同存貨未能核實（Obscura 另遇 bot check，未繞過）</td><td>未列明</td><td>1月2日</td></tr><tr><td>滿漢大餐杯麵（全部口味）</td><td>萬寧</td><td>未能核實</td><td>未能核實</td><td>查唔到：site:mannings.com.hk 搜尋今日無結果</td><td>未列明</td><td>1月2日</td></tr><tr><td>滿漢大餐杯麵（全部口味）</td><td>屈臣氏</td><td>未能核實</td><td>未能核實</td><td>查唔到：site:watsons.com.hk 搜尋今日無結果</td><td>未列明</td><td>1月2日</td></tr><tr><td>滿漢大餐杯麵（全部口味）</td><td>DON DON DONKI</td><td>未能核實</td><td>未能核實</td><td>查唔到：搜尋無香港售賣／現價記錄</td><td>未列明</td><td>1月2日</td></tr><tr><td>滿漢大餐杯麵（全部口味）</td><td>759阿信屋</td><td>未能核實</td><td>未能核實</td><td>查唔到：搜尋無現價記錄（門市有無售未能核實）</td><td>未列明</td><td>1月2日</td></tr><tr><td>滿漢大餐杯麵（全部口味）</td><td>SOGO</td><td>未能核實</td><td>未能核實</td><td>查唔到：site:sogo.com.hk 搜尋今日無結果</td><td>未列明</td><td>1月2日</td></tr></tbody>
 </table>
 <p>價錢以門市／網店當日為準。數量有限，售完即止。</p>
 </div>
@@ -3016,7 +3256,7 @@ city&#x27;s super｜食品｜傳統芋頭糕券｜$178.2｜$198（自家價）�
     window.scrollTo(0,0);
   }
   tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.getAttribute('data-day')); }); });
-  show('62');
+  show('63');
 })();
 </script>
 
@@ -3054,101 +3294,7 @@ city&#x27;s super｜食品｜傳統芋頭糕券｜$178.2｜$198（自家價）�
 
 
 
-<script>
-(function(){
-  var compare = document.getElementById('compare60');
-  if (!compare) return;
-  var bH = document.getElementById('btnHtml60'), bT = document.getElementById('btnText60');
-  var acts = document.getElementById('textActions60'), note = document.getElementById('viewNote60');
-  var plain = document.getElementById('plainText60'), msg = document.getElementById('copyMsg60');
-  function setMode(m){
-    compare.className = 'compare mode-' + m;
-    bH.setAttribute('aria-pressed', m==='html'?'true':'false');
-    bT.setAttribute('aria-pressed', m==='text'?'true':'false');
-    acts.style.display = (m==='html') ? 'none' : 'flex';
-    note.textContent = m==='html' ? '兩個檢視內容相同。切去「文字」即可睇純文字。' : '文字：純文字全文，可複製或下載成 .txt。';
-  }
-  bH.addEventListener('click', function(){ setMode('html'); });
-  bT.addEventListener('click', function(){ setMode('text'); });
-  function flash(t){ msg.textContent = t; setTimeout(function(){ msg.textContent=''; }, 2600); }
-  document.getElementById('btnCopy60').addEventListener('click', function(){
-    var txt = plain.textContent;
-    function fb(){ var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); flash('已複製文字全文。'); }catch(e){ flash('複製失敗，請長按文字自行複製。'); } document.body.removeChild(ta); }
-    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ flash('已複製文字全文。'); }, fb); } else { fb(); }
-  });
-  document.getElementById('btnDl60').addEventListener('click', function(){
-    var blob = new Blob([plain.textContent], {type:'text/plain;charset=utf-8'});
-    var url = URL.createObjectURL(blob); var a=document.createElement('a');
-    a.href=url; a.download='每日優惠-12月30日-文字.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000); flash('已下載文字 .txt。');
-  });
-  // collapsible sections
-  Array.prototype.forEach.call(document.querySelectorAll('#panel-60 .d60-toggle'), function(btn){
-    btn.addEventListener('click', function(){
-      var body = document.getElementById(btn.getAttribute('data-body'));
-      var open = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-      if (body) body.classList.toggle('hidden-body', open);
-      var arrow = btn.querySelector('.d60-arrow');
-      if (arrow) arrow.textContent = open ? '▶' : '▼';
-    });
-  });
-  function expandBody(id){
-    var body = document.getElementById(id);
-    if (body && body.classList.contains('hidden-body')){
-      body.classList.remove('hidden-body');
-      Array.prototype.forEach.call(document.querySelectorAll('#panel-60 .d60-toggle'), function(b){
-        if (b.getAttribute('data-body') === id){ b.setAttribute('aria-expanded','true'); var a=b.querySelector('.d60-arrow'); if(a) a.textContent='▼'; }
-      });
-    }
-  }
-  // filters
-  var curPlat = 'all', curCat = 'all';
-  var rows = Array.prototype.slice.call(document.querySelectorAll('#table60 tbody tr'));
-  var cards = Array.prototype.slice.call(document.querySelectorAll('#panel-60 .d60-mcard'));
-  var countEl = document.getElementById('count60');
-  var tableNone = document.getElementById('tableNone60');
-  var marketNone = document.getElementById('marketNone60');
-  function applyFilters(){
-    var shownRows = 0, shownCards = 0;
-    rows.forEach(function(r){
-      var ok = (curPlat==='all' || r.getAttribute('data-platform')===curPlat) && (curCat==='all' || r.getAttribute('data-cat')===curCat);
-      r.style.display = ok ? '' : 'none';
-      if (ok) shownRows++;
-    });
-    cards.forEach(function(c){
-      var ok = (curPlat==='all' || c.getAttribute('data-platform')===curPlat);
-      c.style.display = ok ? '' : 'none';
-      if (ok) shownCards++;
-    });
-    if (tableNone) tableNone.classList.toggle('hidden', shownRows>0);
-    if (marketNone) marketNone.classList.toggle('hidden', shownCards>0);
-    if (countEl) countEl.innerHTML = '表格一顯示 <strong>' + shownRows + '</strong> 項；超市優惠顯示 <strong>' + shownCards + '</strong> 張卡。';
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('#panel-60 .d60-pf'), function(btn){
-    btn.addEventListener('click', function(){
-      curPlat = btn.getAttribute('data-pf');
-      Array.prototype.forEach.call(document.querySelectorAll('#panel-60 .d60-pf'), function(b){ b.setAttribute('aria-pressed', b===btn?'true':'false'); });
-      applyFilters();
-    });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('#panel-60 .d60-cf'), function(btn){
-    btn.addEventListener('click', function(){
-      curCat = btn.getAttribute('data-cf') === '全部' ? 'all' : btn.getAttribute('data-cf');
-      Array.prototype.forEach.call(document.querySelectorAll('#panel-60 .d60-cf'), function(b){ b.setAttribute('aria-pressed', b===btn?'true':'false'); });
-      applyFilters();
-      expandBody('body60-table');
-      var target = null;
-      if (curCat !== 'all'){
-        for (var i=0;i<rows.length;i++){ if (rows[i].style.display!=='none'){ target = rows[i]; break; } }
-      }
-      if (target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
-      else { var h = document.getElementById('body60-table'); if (h) h.scrollIntoView({behavior:'smooth', block:'start'}); }
-    });
-  });
-  applyFilters();
-})();
-</script>
+
 <script>
 (function(){
   var compare = document.getElementById('compare61');
@@ -3334,6 +3480,101 @@ city&#x27;s super｜食品｜傳統芋頭糕券｜$178.2｜$198（自家價）�
       }
       if (target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
       else { var h = document.getElementById('body62-table'); if (h) h.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+  applyFilters();
+})();
+</script>
+<script>
+(function(){
+  var compare = document.getElementById('compare63');
+  if (!compare) return;
+  var bH = document.getElementById('btnHtml63'), bT = document.getElementById('btnText63');
+  var acts = document.getElementById('textActions63'), note = document.getElementById('viewNote63');
+  var plain = document.getElementById('plainText63'), msg = document.getElementById('copyMsg63');
+  function setMode(m){
+    compare.className = 'compare mode-' + m;
+    bH.setAttribute('aria-pressed', m==='html'?'true':'false');
+    bT.setAttribute('aria-pressed', m==='text'?'true':'false');
+    acts.style.display = (m==='html') ? 'none' : 'flex';
+    note.textContent = m==='html' ? '兩個檢視內容相同。切去「文字」即可睇純文字。' : '文字：純文字全文，可複製或下載成 .txt。';
+  }
+  bH.addEventListener('click', function(){ setMode('html'); });
+  bT.addEventListener('click', function(){ setMode('text'); });
+  function flash(t){ msg.textContent = t; setTimeout(function(){ msg.textContent=''; }, 2600); }
+  document.getElementById('btnCopy63').addEventListener('click', function(){
+    var txt = plain.textContent;
+    function fb(){ var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); flash('已複製文字全文。'); }catch(e){ flash('複製失敗，請長按文字自行複製。'); } document.body.removeChild(ta); }
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ flash('已複製文字全文。'); }, fb); } else { fb(); }
+  });
+  document.getElementById('btnDl63').addEventListener('click', function(){
+    var blob = new Blob([plain.textContent], {type:'text/plain;charset=utf-8'});
+    var url = URL.createObjectURL(blob); var a=document.createElement('a');
+    a.href=url; a.download='每日優惠-1月2日-文字.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000); flash('已下載文字 .txt。');
+  });
+  // collapsible sections
+  Array.prototype.forEach.call(document.querySelectorAll('#panel-63 .d63-toggle'), function(btn){
+    btn.addEventListener('click', function(){
+      var body = document.getElementById(btn.getAttribute('data-body'));
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (body) body.classList.toggle('hidden-body', open);
+      var arrow = btn.querySelector('.d63-arrow');
+      if (arrow) arrow.textContent = open ? '▶' : '▼';
+    });
+  });
+  function expandBody(id){
+    var body = document.getElementById(id);
+    if (body && body.classList.contains('hidden-body')){
+      body.classList.remove('hidden-body');
+      Array.prototype.forEach.call(document.querySelectorAll('#panel-63 .d63-toggle'), function(b){
+        if (b.getAttribute('data-body') === id){ b.setAttribute('aria-expanded','true'); var a=b.querySelector('.d63-arrow'); if(a) a.textContent='▼'; }
+      });
+    }
+  }
+  // filters
+  var curPlat = 'all', curCat = 'all';
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#table63 tbody tr'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#panel-63 .d63-mcard'));
+  var countEl = document.getElementById('count63');
+  var tableNone = document.getElementById('tableNone63');
+  var marketNone = document.getElementById('marketNone63');
+  function applyFilters(){
+    var shownRows = 0, shownCards = 0;
+    rows.forEach(function(r){
+      var ok = (curPlat==='all' || r.getAttribute('data-platform')===curPlat) && (curCat==='all' || r.getAttribute('data-cat')===curCat);
+      r.style.display = ok ? '' : 'none';
+      if (ok) shownRows++;
+    });
+    cards.forEach(function(c){
+      var ok = (curPlat==='all' || c.getAttribute('data-platform')===curPlat);
+      c.style.display = ok ? '' : 'none';
+      if (ok) shownCards++;
+    });
+    if (tableNone) tableNone.classList.toggle('hidden', shownRows>0);
+    if (marketNone) marketNone.classList.toggle('hidden', shownCards>0);
+    if (countEl) countEl.innerHTML = '表格一顯示 <strong>' + shownRows + '</strong> 項；超市優惠顯示 <strong>' + shownCards + '</strong> 張卡。';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#panel-63 .d63-pf'), function(btn){
+    btn.addEventListener('click', function(){
+      curPlat = btn.getAttribute('data-pf');
+      Array.prototype.forEach.call(document.querySelectorAll('#panel-63 .d63-pf'), function(b){ b.setAttribute('aria-pressed', b===btn?'true':'false'); });
+      applyFilters();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#panel-63 .d63-cf'), function(btn){
+    btn.addEventListener('click', function(){
+      curCat = btn.getAttribute('data-cf') === '全部' ? 'all' : btn.getAttribute('data-cf');
+      Array.prototype.forEach.call(document.querySelectorAll('#panel-63 .d63-cf'), function(b){ b.setAttribute('aria-pressed', b===btn?'true':'false'); });
+      applyFilters();
+      expandBody('body63-table');
+      var target = null;
+      if (curCat !== 'all'){
+        for (var i=0;i<rows.length;i++){ if (rows[i].style.display!=='none'){ target = rows[i]; break; } }
+      }
+      if (target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+      else { var h = document.getElementById('body63-table'); if (h) h.scrollIntoView({behavior:'smooth', block:'start'}); }
     });
   });
   applyFilters();
